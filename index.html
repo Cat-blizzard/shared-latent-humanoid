@@ -403,7 +403,7 @@
                 <div class="pose">
                   <img src="media/renders/sim_g1_cruise_matched.png" alt="Unitree G1 nominal CRUISE gait" loading="lazy" />
                 </div>
-                <div class="step-tag"><span>Pillar 1</span> Tangent Adapter on S¹⁵</div>
+                <div class="step-tag"><span>01</span> Tangent Adapter on S¹⁵</div>
                 <p>
                   A <b>144,656-param MLP</b> predicts a tangent step on <b>T<sub>z</sub>S¹⁵</b>, clips its geodesic
                   norm at <b>ρ<sub>max</sub> = 0.9522 rad</b>, and maps back via Exp<sub>z</sub>(δ<sub>t</sub>) to
@@ -415,7 +415,7 @@
                 <div class="pose contain">
                   <img src="media/renders/s15_shaded_sphere.png" alt="Unit hypersphere S15 tangent-space modulation" loading="lazy" />
                 </div>
-                <div class="step-tag"><span>Pillar 2</span> Causal D1 Monitor &amp; FSM</div>
+                <div class="step-tag"><span>02</span> Causal D1 Monitor &amp; FSM</div>
                 <p>
                   A <b>five-head nominal ensemble</b> predicts 64-D proprioception s<sub>t+1</sub> without force
                   sensors. Variance-equalized <b>0.10 s / 1.50 s</b> signed residuals are Ledoit–Wolf whitened and
@@ -427,7 +427,7 @@
                 <div class="pose">
                   <img src="media/renders/sim_b1_fork_overview.png" alt="B1-proc two-fork stair and ramp course" loading="lazy" />
                 </div>
-                <div class="step-tag"><span>Pillar 3</span> Event-Driven L2 Replanning</div>
+                <div class="step-tag"><span>03</span> Event-Driven L2 Replanning</div>
                 <p>
                   After <b>75 ticks (1.50 s)</b> above τ<sub>hold</sub> off stairs/inclines, the FSM enters
                   <b>HOLD</b> and escalates to <b>L2</b>—swapping exact <b>Pareto-RCSP (&lt; 1 ms)</b> with ten local
@@ -497,13 +497,10 @@
                 <strong>FALLBACK</strong> (unit-tested only; never triggered in live runs), while a 150-tick (3.0 s)
                 HOLD timeout ensures escalation even if planar speed does not settle below 0.08 m/s.
               </p>
-              <div class="fsm-pills" aria-label="Five FSM states">
-                <span>CRUISE (g=0)</span>
-                <span class="accent">ROBUST (g=1)</span>
-                <span>HOLD (v=0)</span>
-                <span class="accent">ESCALATE → L2</span>
-                <span>FALLBACK</span>
-              </div>
+              <p class="fsm-flow" aria-label="Five FSM states">
+                <span>CRUISE (g=0)</span> → <strong class="accent">ROBUST (g=1)</strong> → <span>HOLD (v=0)</span> →
+                <strong class="accent">ESCALATE → L2</strong> · <span>FALLBACK</span>
+              </p>
             </div>
           </div>
 

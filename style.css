@@ -24,7 +24,7 @@
   --header: clamp(74px, 5.8vw, 98px);
   --ease: cubic-bezier(0.22, 0.74, 0.33, 1);
   color-scheme: light;
-  font: 16px/1.5 "Inter Tight", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans SC", sans-serif;
+  font: 17px/1.58 "Inter Tight", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans SC", sans-serif;
   color: var(--ink);
   background: var(--bg);
   scroll-behavior: smooth;
@@ -115,9 +115,9 @@ svg {
 
 .mono {
   font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 12px;
-  font-weight: 550;
-  letter-spacing: 0.08em;
+  font-size: 14px;
+  font-weight: 540;
+  letter-spacing: 0.045em;
   text-transform: uppercase;
   color: var(--muted);
 }
@@ -155,7 +155,7 @@ svg {
 }
 .brand-title {
   font-weight: 700;
-  font-size: 15.5px;
+  font-size: 17px;
   letter-spacing: -0.02em;
 }
 .brand-sep {
@@ -165,7 +165,7 @@ svg {
 }
 .brand-inst {
   font-weight: 480;
-  font-size: 14px;
+  font-size: 15.5px;
   color: var(--muted);
 }
 
@@ -173,12 +173,12 @@ svg {
   margin-left: auto;
   display: flex;
   align-items: center;
-  gap: clamp(2px, 0.5vw, 10px);
+  gap: clamp(4px, 0.6vw, 12px);
 }
 #links a {
-  padding: 8px clamp(8px, 0.85vw, 16px);
-  font-size: clamp(13.5px, 1vw, 15.5px);
-  font-weight: 500;
+  padding: 8px clamp(9px, 0.9vw, 16px);
+  font-size: clamp(15px, 1.08vw, 17px);
+  font-weight: 510;
   color: var(--muted);
 }
 #links a:hover,
@@ -226,9 +226,9 @@ svg {
   color: #fff;
 }
 .pill.small {
-  height: 38px;
-  padding: 0 16px;
-  font-size: 13.5px;
+  height: 42px;
+  padding: 0 18px;
+  font-size: 15px;
   background: #fff;
   color: var(--ink);
   border: 1px solid #d5d7dc;
@@ -270,9 +270,9 @@ svg {
   position: relative;
   isolation: isolate;
   background: #fff;
-  --foot: clamp(154px, 13.2vw, 224px);
-  height: clamp(max(670px, 51vw), 100svh, 66vw);
-  max-height: 1160px;
+  --foot: clamp(168px, 14.5vw, 240px);
+  height: clamp(max(690px, 52vw), 100svh, 68vw);
+  max-height: 1180px;
   display: grid;
   grid-template-rows: minmax(0, 1fr) var(--foot);
   overflow: clip;
@@ -417,9 +417,9 @@ svg {
 }
 .sim-chip {
   top: 4%;
-  font: 520 clamp(10.5px, 0.82vw, 13px)/1.4 "JetBrains Mono", ui-monospace, monospace;
+  font: 520 clamp(13px, 0.92vw, 14.5px)/1.4 "JetBrains Mono", ui-monospace, monospace;
   text-transform: uppercase;
-  letter-spacing: 0.075em;
+  letter-spacing: 0.045em;
 }
 .sim-chip i {
   width: 6px;
@@ -431,8 +431,8 @@ svg {
   color: #aeb3bc;
 }
 .sim-chip svg {
-  width: 15px;
-  height: 15px;
+  width: 16px;
+  height: 16px;
 }
 .sim-chip:hover,
 .stage:hover .lens {
@@ -440,40 +440,40 @@ svg {
 }
 .lens {
   bottom: 4.5%;
-  font-size: clamp(13px, 1vw, 15.5px);
+  font-size: clamp(15px, 1.12vw, 17px);
 }
 .lens svg {
-  width: 18px;
-  height: 18px;
+  width: 19px;
+  height: 19px;
 }
 
 #aboutScene {
   position: absolute;
   z-index: 5;
-  top: calc(4% + 36px);
+  top: calc(4% + 38px);
   right: 0;
-  width: min(390px, 95%);
+  width: min(440px, 95%);
   background: rgba(255, 255, 255, 0.96);
   border: 1px solid var(--hair);
   border-radius: 20px;
   box-shadow: 0 18px 54px rgba(25, 27, 32, 0.14);
   backdrop-filter: blur(16px);
-  padding: 22px 24px;
-  font-size: 14.5px;
-  line-height: 1.56;
+  padding: 24px 26px;
+  font-size: 16px;
+  line-height: 1.62;
   color: var(--muted);
 }
 #aboutScene b {
   display: block;
   color: var(--ink);
-  font-size: 15.5px;
+  font-size: 17px;
 }
 #aboutScene p {
   margin-top: 10px;
 }
 #aboutScene code {
   font-family: "JetBrains Mono", ui-monospace, monospace;
-  font-size: 12.5px;
+  font-size: 14px;
   color: var(--ink);
 }
 #explainClose {
@@ -495,9 +495,9 @@ svg {
   display: flex;
   align-items: center;
   gap: 8px;
-  font: 520 clamp(10.5px, 0.8vw, 13px)/1.2 "JetBrains Mono", ui-monospace, monospace;
+  font: 520 clamp(13px, 0.92vw, 14.5px)/1.2 "JetBrains Mono", ui-monospace, monospace;
   text-transform: uppercase;
-  letter-spacing: 0.09em;
+  letter-spacing: 0.045em;
   color: var(--muted);
   white-space: nowrap;
 }
@@ -506,12 +506,12 @@ svg {
   height: 1.35em;
 }
 #translate {
-  font: 520 12px/1.3 "Inter Tight", sans-serif;
+  font: 540 14px/1.3 "Inter Tight", sans-serif;
   border: 1px solid var(--hair);
-  padding: 2.5px 8px;
-  border-radius: 7px;
+  padding: 3px 10px;
+  border-radius: 8px;
   letter-spacing: 0;
-  min-width: 40px;
+  min-width: 44px;
   margin-left: 4px;
   color: var(--ink);
 }
@@ -522,9 +522,9 @@ svg {
 }
 
 #request {
-  margin: 0.28em 0 0.2em;
+  margin: 0.28em 0 0.22em;
   font-weight: 590;
-  font-size: clamp(19px, 1.85vw, 34px);
+  font-size: clamp(20px, 1.9vw, 34px);
   line-height: 1.22;
   letter-spacing: -0.025em;
   color: var(--ink);
@@ -537,7 +537,7 @@ svg {
   display: flex;
   align-items: center;
   gap: 9px;
-  font-size: clamp(13px, 0.98vw, 16px);
+  font-size: clamp(15px, 1.1vw, 17.5px);
   color: var(--muted);
 }
 .decision i {
@@ -584,7 +584,7 @@ svg {
   height: 38%;
 }
 .clock {
-  font: 520 clamp(10.5px, 0.8vw, 13px)/1.2 "JetBrains Mono", ui-monospace, monospace;
+  font: 520 clamp(13.5px, 0.92vw, 15px)/1.2 "JetBrains Mono", ui-monospace, monospace;
   color: var(--muted);
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
@@ -626,8 +626,8 @@ svg {
 .stops span {
   position: absolute;
   top: calc(100% + 22px);
-  font-size: clamp(12.5px, 0.98vw, 16px);
-  font-weight: 520;
+  font-size: clamp(14.5px, 1.08vw, 17px);
+  font-weight: 540;
   color: var(--muted);
   line-height: 1.15;
 }
@@ -708,8 +708,8 @@ svg {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 8px 28px;
-  font-size: clamp(16px, 1.3vw, 20px);
+  gap: 8px 30px;
+  font-size: clamp(18px, 1.45vw, 22px);
   font-weight: 540;
   letter-spacing: -0.015em;
 }
@@ -724,20 +724,20 @@ svg {
   flex-wrap: wrap;
   justify-content: center;
   gap: 6px 24px;
-  font-size: 15px;
+  font-size: 16.5px;
   color: var(--muted);
 }
 .affiliations code {
   font-family: "JetBrains Mono", ui-monospace, monospace;
-  font-size: 13px;
+  font-size: 15px;
 }
 .notes {
   margin-top: 10px;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 6px 20px;
-  font-size: 13px;
+  gap: 6px 22px;
+  font-size: 15px;
   color: var(--soft);
 }
 
@@ -758,8 +758,8 @@ svg {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font: 550 12.5px/1.2 "JetBrains Mono", ui-monospace, monospace;
-  letter-spacing: 0.08em;
+  font: 550 14.5px/1.2 "JetBrains Mono", ui-monospace, monospace;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--muted);
 }
@@ -790,8 +790,8 @@ svg {
 .lede {
   margin-top: 18px;
   max-width: 64ch;
-  font-size: clamp(16.5px, 1.35vw, 20px);
-  line-height: 1.58;
+  font-size: clamp(18px, 1.48vw, 22px);
+  line-height: 1.62;
   color: var(--muted);
 }
 
@@ -806,7 +806,7 @@ svg {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 15px;
+  font-size: 16.5px;
   font-weight: 560;
   color: var(--blue);
   padding-bottom: 8px;
@@ -885,7 +885,7 @@ svg {
   grid-template-columns: auto 1fr auto;
   align-items: center;
   gap: 14px;
-  font: 520 12px/1 "JetBrains Mono", ui-monospace, monospace;
+  font: 520 14px/1 "JetBrains Mono", ui-monospace, monospace;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
@@ -917,9 +917,9 @@ svg {
   background: var(--surface-2);
 }
 .toggle button {
-  padding: 5px 12px;
+  padding: 6px 14px;
   border-radius: 999px;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--muted);
 }
@@ -939,9 +939,9 @@ svg {
   grid-template-columns: 12px 1fr auto;
   align-items: center;
   gap: 14px;
-  padding: 12px 0;
+  padding: 13px 0;
   text-align: left;
-  font-size: clamp(16px, 1.25vw, 20px);
+  font-size: clamp(17.5px, 1.35vw, 21.5px);
   letter-spacing: -0.02em;
   font-weight: 500;
   color: #848c9e;
@@ -958,7 +958,7 @@ svg {
   background: transparent;
 }
 #cues button small {
-  font: 500 12.5px/1 "JetBrains Mono", ui-monospace, monospace;
+  font: 500 14px/1 "JetBrains Mono", ui-monospace, monospace;
   color: #9ba2b1;
   font-variant-numeric: tabular-nums;
 }
@@ -979,7 +979,7 @@ svg {
 }
 #simHint {
   margin-top: 16px;
-  font-size: 13.5px;
+  font-size: 15px;
   color: var(--soft);
 }
 
@@ -1004,9 +1004,9 @@ svg {
   margin-bottom: 24px;
 }
 .selector button {
-  padding: 8px 15px;
+  padding: 9px 17px;
   border-radius: 999px;
-  font-size: 13.5px;
+  font-size: 15px;
   font-weight: 560;
   color: var(--dark-muted);
   border: 1px solid var(--dark-line);
@@ -1050,11 +1050,11 @@ svg {
   grid-template-columns: 12px 1fr auto;
   align-items: center;
   gap: 14px;
-  padding: 9px 0;
+  padding: 10px 0;
   text-align: left;
-  font-size: clamp(17px, 1.45vw, 22px);
-  line-height: 1.24;
-  letter-spacing: -0.024em;
+  font-size: clamp(18px, 1.48vw, 22.5px);
+  line-height: 1.28;
+  letter-spacing: -0.022em;
   font-weight: 510;
   color: #8c96ad;
 }
@@ -1065,8 +1065,8 @@ svg {
   border: 1.5px solid #4e5870;
 }
 #commands button small {
-  font: 500 12px/1 "JetBrains Mono", ui-monospace, monospace;
-  color: #677089;
+  font: 500 14px/1 "JetBrains Mono", ui-monospace, monospace;
+  color: #7c87a3;
   font-variant-numeric: tabular-nums;
 }
 #commands button:hover,
@@ -1087,7 +1087,7 @@ svg {
 }
 #translation {
   margin-top: 12px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--dark-muted);
 }
 
@@ -1100,7 +1100,7 @@ svg {
   gap: 20px;
 }
 #rate {
-  font-size: clamp(40px, 3.6vw, 54px);
+  font-size: clamp(44px, 3.8vw, 58px);
   font-weight: 700;
   line-height: 1;
   letter-spacing: -0.045em;
@@ -1109,14 +1109,14 @@ svg {
 }
 .score b {
   display: block;
-  font-size: 15px;
+  font-size: 16.5px;
   font-weight: 560;
   color: #fff;
 }
 .score small {
   display: block;
-  margin-top: 3px;
-  font-size: 13px;
+  margin-top: 4px;
+  font-size: 14.5px;
   color: var(--dark-muted);
 }
 
@@ -1155,9 +1155,9 @@ svg {
 .tel-pills {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 14px;
+  gap: 8px 16px;
   align-items: center;
-  font: 520 12px/1.3 "JetBrains Mono", ui-monospace, monospace;
+  font: 520 14px/1.35 "JetBrains Mono", ui-monospace, monospace;
   font-variant-numeric: tabular-nums;
 }
 .tel-mode {
@@ -1204,7 +1204,8 @@ svg {
   justify-content: space-between;
   gap: 12px;
   flex-wrap: wrap;
-  font-size: 13px;
+  font-size: 15px;
+  line-height: 1.5;
   color: var(--muted);
 }
 .caption a {
@@ -1287,33 +1288,20 @@ svg {
 .step-tag {
   margin-top: 18px;
   display: flex;
-  align-items: center;
+  align-items: baseline;
   gap: 10px;
-  font-size: 18px;
+  font-size: 20px;
   font-weight: 660;
   letter-spacing: -0.02em;
 }
 .step-tag span {
-  font: 600 11px/1 "JetBrains Mono", ui-monospace, monospace;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  padding: 4px 9px;
-  border-radius: 999px;
-  background: #e9f1fc;
-  color: var(--blue);
-}
-.turn-story article:nth-child(2) .step-tag span {
-  background: #fdf2e6;
-  color: #b85d0e;
-}
-.turn-story article:nth-child(3) .step-tag span {
-  background: #fdeceb;
+  font: 700 15px/1 "JetBrains Mono", ui-monospace, monospace;
   color: var(--accent);
 }
 .turn-story p {
-  margin-top: 9px;
-  font-size: 15px;
-  line-height: 1.62;
+  margin-top: 10px;
+  font-size: 16.5px;
+  line-height: 1.64;
   color: var(--muted);
 }
 .turn-story p b {
@@ -1374,7 +1362,7 @@ svg {
 }
 .slerp-cols b {
   display: block;
-  font-size: 14.5px;
+  font-size: 16.5px;
   font-weight: 660;
   color: var(--ink);
 }
@@ -1383,8 +1371,9 @@ svg {
 }
 .slerp-cols span {
   display: block;
-  margin-top: 3px;
-  font-size: 13.5px;
+  margin-top: 4px;
+  font-size: 15px;
+  line-height: 1.5;
   color: var(--muted);
 }
 
@@ -1396,34 +1385,30 @@ svg {
   padding: clamp(38px, 4.6vw, 64px) 0 clamp(22px, 3vw, 40px);
 }
 .mechanism h3 {
-  font-size: clamp(24px, 2.2vw, 31px);
+  font-size: clamp(25px, 2.3vw, 33px);
   font-weight: 620;
   letter-spacing: -0.026em;
   color: var(--ink);
 }
 .mechanism p {
   margin-top: 12px;
-  font-size: 16.5px;
-  line-height: 1.64;
+  font-size: 17.5px;
+  line-height: 1.66;
   color: var(--muted);
 }
-.fsm-pills {
+.fsm-flow {
   margin-top: 18px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+  padding-top: 14px;
+  border-top: 1px solid var(--hair);
+  font: 540 14.5px/1.6 "JetBrains Mono", ui-monospace, monospace;
+  color: var(--muted);
 }
-.fsm-pills span {
-  font: 550 11.5px/1.2 "JetBrains Mono", ui-monospace, monospace;
-  padding: 5px 11px;
-  border-radius: 999px;
-  border: 1px solid var(--hair);
+.fsm-flow span {
   color: var(--ink);
 }
-.fsm-pills span.accent {
-  border-color: #efb8b2;
+.fsm-flow strong.accent {
   color: var(--accent);
-  background: #fff7f6;
+  font-weight: 650;
 }
 
 /* Hairline-Only <details> Accordions (Figures + FAQ) */
@@ -1443,8 +1428,8 @@ details.figure summary,
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  padding: 22px 0;
-  font-size: clamp(17px, 1.35vw, 20px);
+  padding: 24px 0;
+  font-size: clamp(18.5px, 1.45vw, 22px);
   font-weight: 560;
   letter-spacing: -0.02em;
   color: var(--ink);
@@ -1478,10 +1463,10 @@ details.figure img {
   border: 1px solid var(--hair);
 }
 details.figure figcaption {
-  margin-top: 14px;
+  margin-top: 16px;
   max-width: 82ch;
-  font-size: 14.5px;
-  line-height: 1.6;
+  font-size: 16px;
+  line-height: 1.64;
   color: var(--muted);
 }
 
@@ -1520,7 +1505,8 @@ details.figure figcaption {
 }
 .pair-sub {
   margin-bottom: 22px;
-  font-size: 14.5px;
+  font-size: 16px;
+  line-height: 1.5;
   color: var(--muted);
 }
 
@@ -1560,15 +1546,16 @@ details.figure figcaption {
 .endpoint-card strong {
   display: block;
   margin-top: 6px;
-  font-size: clamp(24px, 2vw, 30px);
+  font-size: clamp(26px, 2.2vw, 34px);
   font-weight: 700;
   letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums;
 }
 .endpoint-card small {
   display: block;
-  margin-top: 4px;
-  font-size: 13px;
+  margin-top: 5px;
+  font-size: 14.5px;
+  line-height: 1.45;
   color: var(--muted);
 }
 
@@ -1601,10 +1588,10 @@ details.figure figcaption {
   color: var(--ink);
 }
 .result-lead {
-  margin-top: 8px;
+  margin-top: 10px;
   max-width: 78ch;
-  font-size: 15.5px;
-  line-height: 1.58;
+  font-size: 17px;
+  line-height: 1.62;
   color: var(--muted);
 }
 
@@ -1615,22 +1602,22 @@ details.figure figcaption {
 .res-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 14.5px;
-  min-width: 640px;
+  font-size: 15.5px;
+  min-width: 660px;
   font-variant-numeric: tabular-nums;
 }
 .res-table th {
   text-align: left;
-  padding: 12px 14px;
+  padding: 13px 14px;
   border-bottom: 1.5px solid var(--hair);
-  font: 550 11.5px/1.2 "JetBrains Mono", ui-monospace, monospace;
+  font: 560 13.5px/1.25 "JetBrains Mono", ui-monospace, monospace;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
   color: var(--soft);
   white-space: nowrap;
 }
 .res-table td {
-  padding: 13px 14px;
+  padding: 14px;
   border-bottom: 1px solid #eef0f5;
   vertical-align: middle;
 }
@@ -1670,15 +1657,15 @@ details.figure figcaption {
   background: #a5aebf;
 }
 .bar-val {
-  font: 550 13px/1 "JetBrains Mono", ui-monospace, monospace;
-  min-width: 96px;
+  font: 550 14.5px/1 "JetBrains Mono", ui-monospace, monospace;
+  min-width: 106px;
   text-align: right;
   white-space: nowrap;
 }
 .result-footnote {
   margin-top: 16px;
-  font-size: 13px;
-  line-height: 1.55;
+  font-size: 15px;
+  line-height: 1.6;
   color: var(--soft);
 }
 
@@ -1686,16 +1673,16 @@ details.figure figcaption {
   margin-top: clamp(44px, 5vw, 72px);
 }
 .faq h3 {
-  font-size: clamp(24px, 2.4vw, 34px);
+  font-size: clamp(25px, 2.5vw, 36px);
   font-weight: 620;
   letter-spacing: -0.025em;
   margin-bottom: 16px;
 }
 .faq p {
-  padding-bottom: 22px;
+  padding-bottom: 24px;
   max-width: 78ch;
-  font-size: 16px;
-  line-height: 1.65;
+  font-size: 17.5px;
+  line-height: 1.68;
   color: var(--muted);
 }
 
@@ -1709,11 +1696,11 @@ details.figure figcaption {
 }
 #bib {
   margin-top: 24px;
-  padding: 24px 28px;
+  padding: 26px 30px;
   border-radius: 20px;
   background: var(--surface);
   border: 1px solid var(--hair);
-  font: 500 13.5px/1.65 "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font: 500 15px/1.68 "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   overflow-x: auto;
   color: var(--ink);
 }
@@ -1726,12 +1713,12 @@ footer {
   align-items: center;
   flex-wrap: wrap;
   gap: 14px 30px;
-  font-size: 14.5px;
+  font-size: 16px;
   color: var(--muted);
 }
 footer .brand {
   font-weight: 740;
-  font-size: 17px;
+  font-size: 18px;
   color: var(--ink);
 }
 footer .brand span {
