@@ -100,8 +100,8 @@
   }
 
   sim.addEventListener("loadedmetadata", () => {
-    simSeek.max = String(sim.duration || 30);
-    simDur.textContent = fmtClock(sim.duration || 30);
+    simSeek.max = String(sim.duration || 42);
+    simDur.textContent = fmtClock(sim.duration || 42);
     updateSimProgress();
   });
   sim.addEventListener("timeupdate", updateSimProgress);
@@ -190,8 +190,25 @@
   /* ==================== 3. Chapter 02: Dark Sculptural Theatre + Live D1 Sparkline ==================== */
   const scenarios = [
     {
+      id: "a0_vs_a4",
+      name: "A0 vs A4 (5 kg)",
+      wide: true,
+      rate: "81.5%",
+      count: "vs 30.2% Always-CRUISE A0 (+51.3 pp · n = 384/arm)",
+      sub: "Identical 5.0 kg mid-episode load at t = 0.8 s · A0 falls at t = 12.7 s while A4 adapts & detours",
+      clip: "media/clips/a0_vs_a4_split.mp4",
+      captionEn: "Side-by-side live PhysX comparison (4.0×): Left A0 (locked CRUISE) falls on 4×10 cm stairs; Right A4 (Proposed L1+L2) detects 5 kg via D1, shifts ROBUST, holds, and detours onto the 10.08° ramp.",
+      captionZh: "同场真实 PhysX 对比（4.0×）：左 A0（锁定 CRUISE）忽视 5 kg 负重于台阶跌倒；右 A4（L1+L2）经 D1 感知切 ROBUST、稳停并改道 10.08° 斜坡通关。",
+      lines: [
+        [0.0, "t = 0.8 s · <strong>5.0 kg load injected</strong> on both A0 and A4", "t = 0.8 s · A0 与 A4 同时突发注入 <strong>5.0 kg 躯干负重</strong>", "0:00"],
+        [1.1, "t = 1.7–3.7 s · A4 <strong>D1 → ROBUST → HOLD → L2 ramp detour</strong>", "t = 1.7–3.7 s · A4 触发 <strong>D1 切 ROBUST → 稳停 → L2 改道</strong>", "0:01"],
+        [3.1, "t = 12.7 s · <strong>A0 falls on stairs</strong> while A4 climbs ramp upright", "t = 12.7 s · <strong>A0 于台阶跌倒</strong>，A4 稳健登上斜坡", "0:03"],
+      ],
+    },
+    {
       id: "load_reversal",
-      name: "Load Reversal",
+      name: "Load Detour",
+      wide: false,
       rate: "95.3%",
       count: "183 / 192 confirmatory trials (3 seeds)",
       sub: "A4 95.31±4.13% vs A9 71.35% · Paired unloaded CoT −19.98% vs A9_L2",
@@ -206,37 +223,40 @@
     },
     {
       id: "ood_heavy",
-      name: "OOD Heavy",
+      name: "OOD Wrist (2.5 kg)",
+      wide: false,
       rate: "93.2%",
-      count: "179 / 192 confirmatory trials (+61.98 pp vs A9)",
-      sub: "Unseen 7 kg torso (97.92%) & asymmetric 2.5 kg left-wrist (88.54%)",
+      count: "179 / 192 OOD Heavy trials (+61.98 pp vs A9)",
+      sub: "Asymmetric 2.5 kg left-wrist (88.54%) & unseen 7.0 kg torso (97.92%)",
       clip: "media/clips/ood_heavy.mp4",
-      captionEn: "Exact 50 Hz PhysX replay (1.0× real time) carrying an unseen 7.0 kg heavy torso payload.",
-      captionZh: "超分布 7.0 kg 躯干重载真实 50 Hz PhysX 轨迹回放（1.0× 实时）。",
+      captionEn: "Live closed-loop A4 (3.0×, left-arm view): unseen 2.5 kg crimson counterweight clamped on left_wrist_yaw_link → D1 spikes → ROBUST (10.0 cm clearance) climbs stairs upright.",
+      captionZh: "实时闭环 A4（3.0× 左侧视角）：未见过 2.5 kg 非对称配重加载于左腕 → D1 瞬间预警 → 切换 ROBUST 高抬脚稳健登阶。",
       lines: [
-        [0.0, "Unseen <strong>7.0 kg torso</strong> load exceeds 6 kg training max", "超分布 <strong>7.0 kg 躯干负重</strong>（超出 6 kg 训练上限）", "0:00"],
-        [2.0, "Asymmetric <strong>2.5 kg left-wrist</strong> perturbation shifts CoM", "非对称 <strong>2.5 kg 左腕负载</strong>引发质心偏移", "0:02"],
-        [4.0, "Shared S¹⁵ <strong>ROBUST + L2</strong> reaches 93.23% survival", "共享 S¹⁵ <strong>稳健模式 + L2</strong> 实现 93.23% 存活通关", "0:04"],
+        [0.0, "t = 0.8 s · Asymmetric <strong>2.5 kg left-wrist load</strong> injected", "t = 0.8 s · 左腕突发加载 <strong>2.5 kg 非对称 OOD 配重</strong>", "0:00"],
+        [1.2, "t = 1.6–3.8 s · <strong>D1 spikes (max 61.2)</strong> → ROBUST + HOLD", "t = 1.6–3.8 s · <strong>D1 残差骤升（峰值 61.2）</strong>→ 切 ROBUST 稳停", "0:01"],
+        [4.0, "t = 10.1–14.3 s · High-clearance <strong>ROBUST climbs 4×10 cm stairs</strong>", "t = 10.1–14.3 s · <strong>ROBUST 高抬脚</strong>稳健跨越 4×10 cm 台阶", "0:04"],
       ],
     },
     {
       id: "closure_budget",
-      name: "Closure & Budget",
+      name: "Ramp Closure",
+      wide: false,
       rate: "70.3%",
-      count: "135 / 192 confirmatory trials (3 seeds)",
-      sub: "A4 70.31±12.50% vs A9 56.25% · Open-loose (94.1 s), ramp-closed (79.5 s), tight (63.0 s)",
+      count: "135 / 192 Closure & Tight Budget trials (3 seeds)",
+      sub: "A4 70.31±12.50% vs A9 56.25% · Ramp barricaded under 5.0 kg load",
       clip: "media/clips/closure_budget.mp4",
-      captionEn: "Exact 50 Hz PhysX stair ascent replay (1.0× real time) illustrating stair-shortcut traversal under ramp closure.",
-      captionZh: "斜坡封闭或预算紧张时的台阶攀爬通行回放（1.0× 实时 PhysX 轨迹）。",
+      captionEn: "Live closed-loop A4 (4.0×): red barricade blocks the ramp branch → L2 prunes closed edges → ROBUST climbs 4×10 cm stairs under 5.0 kg payload.",
+      captionZh: "实时闭环 A4（4.0×）：斜坡入口设障封堵 → L2 实时剪枝不可行边 → 5.0 kg 负重以 ROBUST 模式攀登台阶捷径。",
       lines: [
-        [0.0, "Ramp closed dynamically · <strong>L2 prunes</strong> blocked edges", "斜坡分支动态封闭 · <strong>L2 剪枝</strong>不可通行边", "0:00"],
-        [2.0, "Tight <strong>63.0 s</strong> budget forces stair shortcut under 5 kg", "紧张 <strong>63.0 s</strong> 预算迫使负重选择台阶捷径", "0:02"],
-        [4.0, "Exact RCSP (< 1 ms) avoids cloud timeouts (<strong>68.8%</strong> vs 20.8%)", "精确 RCSP (< 1 ms) 避免云端超时（<strong>68.8%</strong> vs 20.8%）", "0:04"],
+        [0.0, "Ramp branch <strong>barricaded dynamically</strong> + 5.0 kg load", "斜坡分支<strong>动态封堵设障</strong> + 5.0 kg 躯干负载", "0:00"],
+        [1.2, "t = 1.7–3.6 s · <strong>D1 → ROBUST</strong> · L2 prunes closed ramp edges", "t = 1.7–3.6 s · <strong>D1 切 ROBUST</strong> · L2 自动剪枝封闭斜坡", "0:01"],
+        [3.2, "t = 10–14 s · Commits <strong>ROBUST stair shortcut</strong> cleanly", "t = 10–14 s · <strong>ROBUST 模式稳健登阶</strong>直达高台", "0:03"],
       ],
     },
     {
       id: "llm_constraints",
       name: "5-Constraint LLM",
+      wide: false,
       rate: "85.8%",
       count: "Success & Comply (gpt-5.6-terra / gpt-6.2-sol, p < 10⁻⁶)",
       sub: "10 zero-shot LLMs swapped behind L2 interface with zero L0/L1 edits",
@@ -253,6 +273,7 @@
 
   const objBox = $("#objects");
   const cmdBox = $("#commands");
+  const theatreFrame = $("#theatreFrame");
   const sample = $("#sample");
   const sampleSeek = $("#timeline");
   const sampleNow = $("#now");
@@ -368,6 +389,7 @@
     scenIdx = idx;
     const sc = scenarios[idx];
     setPressed($$("#objects button"), idx);
+    if (theatreFrame) theatreFrame.classList.toggle("wide", Boolean(sc.wide));
 
     rateEl.textContent = sc.rate;
     countEl.textContent = sc.count;
@@ -457,6 +479,44 @@
   ).observe(sample);
 
   renderScenario(0, true);
+
+  /* ==================== 3b. Chapter 03: Live S15 SLERP Triptych Auto-Play ==================== */
+  const slerpVid = $("#slerpVideo");
+  const slerpBtn = $("#slerpPlay");
+  let slerpVisible = false;
+  let slerpWanted = !reduced.matches;
+
+  function syncSlerpBtn() {
+    if (!slerpVid || !slerpBtn) return;
+    slerpBtn.textContent = slerpVid.paused ? "Play" : "Pause";
+    slerpBtn.setAttribute("aria-label", slerpVid.paused ? "Play SLERP demo" : "Pause SLERP demo");
+  }
+  function syncSlerpPlayback() {
+    if (!slerpVid) return;
+    if (slerpVisible && slerpWanted && !document.hidden && !dialog.open) {
+      slerpVid.play().catch(() => syncSlerpBtn());
+    } else {
+      slerpVid.pause();
+    }
+  }
+  if (slerpVid && slerpBtn) {
+    const toggleSlerp = () => {
+      slerpWanted = slerpVid.paused;
+      syncSlerpPlayback();
+    };
+    slerpVid.addEventListener("click", toggleSlerp);
+    slerpBtn.addEventListener("click", toggleSlerp);
+    slerpVid.addEventListener("play", syncSlerpBtn);
+    slerpVid.addEventListener("pause", syncSlerpBtn);
+    new IntersectionObserver(
+      ([entry]) => {
+        slerpVisible = entry.intersectionRatio >= 0.3;
+        syncSlerpPlayback();
+      },
+      { threshold: 0.3 },
+    ).observe(slerpVid);
+    syncSlerpBtn();
+  }
 
   /* ==================== 4. Chapter 04: Jewel 12x4 Dot Matrix + Results Console ==================== */
   $$(".dots").forEach((el) => {
@@ -594,5 +654,6 @@
   document.addEventListener("visibilitychange", () => {
     syncSimPlayback();
     syncSamplePlayback();
+    syncSlerpPlayback();
   });
 })();

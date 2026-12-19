@@ -156,9 +156,10 @@
                 official Unitree G1 MJCF—with zero synthetic odometry or foot skating.
               </p>
               <p>
-                Hero and Section 01 show gait-adapted S¹⁵ locomotion on frozen Stage-2 AnyBody P0 (flat, 6×16 cm
-                stairs, 5 kg &amp; 7 kg payloads); Section 02 shows the live B1-proc two-fork closed-loop A4
-                rerouting mission with synchronized D1 telemetry. Hardware transfer is future work.
+                Hero and Section 01 show exact 50 Hz gait-adapted S¹⁵ whole-body skills on frozen Stage-2 AnyBody P0
+                (flat, sidestep/yaw turns, −15 cm crouch, fast &amp; oblique stairs, and 5 kg / 7 kg loaded stairs);
+                Sections 02–03 show live B1-proc closed-loop A0 vs A4, 2.5 kg left-wrist OOD, ramp closure, and
+                zero-retraining S¹⁵ SLERP trajectories with synchronized D1 telemetry. Hardware transfer is future work.
               </p>
               <button id="explainClose">Got it</button>
             </div>
@@ -240,8 +241,9 @@
             <a href="#missions">See multi-stage missions <svg><use href="#arrow" /></svg></a>
           </div>
           <p class="lede">
-            Full-bleed 1.0× real-time recordings from exact 50 Hz Isaac Lab PhysX world trajectories on frozen
-            Stage-2 AnyBody P0 + S¹⁵ adaptation—across flat ground, 6×16 cm stairs, and 5 kg / 7 kg torso payloads.
+            Adapting strictly inside the shared S¹⁵ tangent space preserves frozen P0's whole-body skill repertoire—from
+            nominal walking, sidestepping, yaw turns, and −15 cm crouching to brisk/oblique 6×16 cm stairs and
+            5 kg / 7 kg loaded stair descent (all 1.0× real-time PhysX).
           </p>
 
           <div class="lab">
@@ -249,7 +251,7 @@
               <div class="frame">
                 <video
                   id="simulationFilm"
-                  aria-label="Clean 1.0x real-time Unitree G1 simulation reel across flat, stairs, and payloads"
+                  aria-label="Clean 1.0x real-time Unitree G1 7-skill whole-body locomotion reel"
                   muted
                   playsinline
                   preload="metadata"
@@ -267,34 +269,40 @@
               </div>
               <div class="scrub">
                 <span id="simNow">0:00</span>
-                <input id="simSeek" type="range" step="0.05" min="0" max="30" value="0" aria-label="Seek simulation" />
-                <span id="simDur">0:30</span>
+                <input id="simSeek" type="range" step="0.05" min="0" max="42" value="0" aria-label="Seek simulation" />
+                <span id="simDur">0:42</span>
               </div>
             </div>
 
             <div class="playlist">
               <div class="script-title">
-                <span class="mono">Rollout cues · 1.0× real time</span>
+                <span class="mono">7 preserved skills · 1.0× real time</span>
                 <div class="toggle" id="simLang" role="group" aria-label="Cue language">
                   <button lang="en" aria-pressed="true">EN</button>
                   <button lang="zh-Hans" aria-pressed="false">中文</button>
                 </div>
               </div>
               <div id="cues" role="group" aria-label="Jump to rollout segment">
-                <button data-at="0" data-en="Flat walking · 0.45 m/s (0 kg)" data-cn="平地巡航 · 0.45 m/s (0 kg)" aria-pressed="true">
-                  <i aria-hidden="true"></i><span>Flat walking · 0.45 m/s (0 kg)</span><small>0:00</small>
+                <button data-at="0" data-en="Nominal walk · 0.45 m/s (0 kg)" data-cn="平地节能巡航 · 0.45 m/s (0 kg)" aria-pressed="true">
+                  <i aria-hidden="true"></i><span>Nominal walk · 0.45 m/s (0 kg)</span><small>0:00</small>
                 </button>
-                <button data-at="6" data-en="Stair ascent · 6×16 cm (0 kg)" data-cn="台阶攀爬 · 6×16 cm (0 kg)">
-                  <i aria-hidden="true"></i><span>Stair ascent · 6×16 cm (0 kg)</span><small>0:06</small>
+                <button data-at="6" data-en="Sidestep &amp; yaw turns · 9-skill suite" data-cn="侧移与原地转向 · 9 技能零遗忘">
+                  <i aria-hidden="true"></i><span>Sidestep &amp; yaw turns · 9-skill suite</span><small>0:06</small>
                 </button>
-                <button data-at="12" data-en="Stair descent · 6×16 cm (0 kg)" data-cn="台阶下行 · 6×16 cm (0 kg)">
-                  <i aria-hidden="true"></i><span>Stair descent · 6×16 cm (0 kg)</span><small>0:12</small>
+                <button data-at="12" data-en="Low-clearance crouch walk · −15 cm" data-cn="低矮空间蹲行 · 降低 15 cm 质心">
+                  <i aria-hidden="true"></i><span>Low-clearance crouch walk · −15 cm</span><small>0:12</small>
                 </button>
-                <button data-at="18" data-en="Loaded traversal · 5.0 kg payload" data-cn="负重通行 · 5.0 kg 躯干负载">
-                  <i aria-hidden="true"></i><span>Loaded traversal · 5.0 kg payload</span><small>0:18</small>
+                <button data-at="18" data-en="Brisk stair ascent · 0.60 m/s (6×16 cm)" data-cn="快速登阶 · 0.60 m/s (6×16 cm)">
+                  <i aria-hidden="true"></i><span>Brisk stair ascent · 0.60 m/s (6×16 cm)</span><small>0:18</small>
                 </button>
-                <button data-at="24" data-en="OOD heavy stress · 7.0 kg payload" data-cn="超分布重载 · 7.0 kg 躯干负载">
-                  <i aria-hidden="true"></i><span>OOD heavy stress · 7.0 kg payload</span><small>0:24</small>
+                <button data-at="24" data-en="Oblique +15° yaw stair descent" data-cn="+15° 斜向走阶 · 多轴协调下行">
+                  <i aria-hidden="true"></i><span>Oblique +15° yaw stair descent</span><small>0:24</small>
+                </button>
+                <button data-at="30" data-en="Loaded stair descent · 5.0 kg torso" data-cn="5.0 kg 躯干负重 · 6×16 cm 下阶">
+                  <i aria-hidden="true"></i><span>Loaded stair descent · 5.0 kg torso</span><small>0:30</small>
+                </button>
+                <button data-at="36" data-en="OOD heavy stair descent · 7.0 kg torso" data-cn="7.0 kg 超分布重载 · 6×16 cm 下阶">
+                  <i aria-hidden="true"></i><span>OOD heavy stair descent · 7.0 kg torso</span><small>0:36</small>
                 </button>
               </div>
               <p id="simHint">Select a line to jump directly to that 1.0× real-time PhysX segment.</p>
@@ -337,7 +345,7 @@
             </div>
 
             <div class="reel">
-              <div class="frame">
+              <div class="frame wide" id="theatreFrame">
                 <video id="sample" muted loop playsinline preload="metadata"></video>
                 <button class="player" id="player" aria-label="Play clip">
                   <svg><use href="#play" /></svg>
@@ -428,6 +436,42 @@
                   or cloud LLMs behind a deterministic validator and RCSP fallback.
                 </p>
               </article>
+            </div>
+          </div>
+
+          <!-- Live Zero-Retraining S^15 Geodesic SLERP Triptych -->
+          <div class="slerp-stage" id="slerpDemo">
+            <div class="slerp-head">
+              <div>
+                <span class="mono">Continuous S¹⁵ Geodesic SLERP · Zero Retraining</span>
+                <h3>One frozen policy, <strong>smooth clearance shaping</strong> from α = 0 to 1.</h3>
+              </div>
+              <button class="pill small" id="slerpPlay" aria-label="Pause SLERP demo">Pause</button>
+            </div>
+            <div class="slerp-frame">
+              <video
+                id="slerpVideo"
+                muted
+                loop
+                playsinline
+                preload="metadata"
+                src="media/clips/slerp_triptych.mp4"
+                aria-label="Side-by-side 1.0x real-time S15 geodesic SLERP stair ascent at alpha 0.00, 0.75, and 1.00"
+              ></video>
+            </div>
+            <div class="slerp-cols">
+              <div>
+                <b>α = 0.00 · CRUISE</b>
+                <span>5.60 cm mean clearance · lowest nominal CoT (0.678)</span>
+              </div>
+              <div class="peak">
+                <b>α = 0.75 · Geodesic Peak</b>
+                <span>94.4% 10 cm stair pass · beats α = 1.00 (91.0%) at lower CoT</span>
+              </div>
+              <div>
+                <b>α = 1.00 · ROBUST</b>
+                <span>9.76 cm mean clearance · 81.2% on 4 kg loaded terrain</span>
+              </div>
             </div>
           </div>
 

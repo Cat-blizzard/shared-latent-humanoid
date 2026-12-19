@@ -1122,7 +1122,13 @@ svg {
 
 .theatre .reel .frame {
   box-shadow: 0 20px 56px rgba(0, 0, 0, 0.45);
-  background: #1a2030;
+  background: #0d111a;
+}
+.theatre .reel .frame.wide {
+  aspect-ratio: 1280 / 540;
+}
+.theatre .reel .frame.wide video {
+  object-fit: contain;
 }
 .theatre .scrub {
   color: var(--dark-muted);
@@ -1313,6 +1319,73 @@ svg {
 .turn-story p b {
   color: var(--ink);
   font-weight: 640;
+}
+
+/* Live Zero-Retraining S15 Geodesic SLERP Triptych */
+.slerp-stage {
+  margin-top: clamp(32px, 3.8vw, 52px);
+  padding-top: clamp(28px, 3.2vw, 44px);
+  border-top: 1px solid var(--hair);
+}
+.slerp-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.slerp-head h3 {
+  margin-top: 6px;
+  font-size: clamp(22px, 2.3vw, 32px);
+  font-weight: 560;
+  letter-spacing: -0.025em;
+}
+.slerp-head h3 strong {
+  color: var(--teal);
+  font-weight: 700;
+}
+.slerp-frame {
+  margin-top: 20px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #edf1f7;
+  box-shadow: 0 22px 58px rgba(20, 26, 40, 0.085);
+  aspect-ratio: 1280 / 480;
+}
+.slerp-frame video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  cursor: pointer;
+}
+.slerp-cols {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.slerp-cols > div {
+  padding-left: 14px;
+  border-left: 2px solid var(--hair);
+}
+.slerp-cols > div.peak {
+  border-left-color: var(--teal);
+}
+.slerp-cols b {
+  display: block;
+  font-size: 14.5px;
+  font-weight: 660;
+  color: var(--ink);
+}
+.slerp-cols > div.peak b {
+  color: var(--teal);
+}
+.slerp-cols span {
+  display: block;
+  margin-top: 3px;
+  font-size: 13.5px;
+  color: var(--muted);
 }
 
 /* Open-Air Borderless 2-Column Mechanism Prose */
@@ -1751,6 +1824,9 @@ dialog#cinema video {
     grid-template-columns: 1fr;
   }
   .turn-story {
+    grid-template-columns: 1fr;
+  }
+  .slerp-cols {
     grid-template-columns: 1fr;
   }
   .turn-story article .pose::after {
