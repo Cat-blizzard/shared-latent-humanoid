@@ -14,7 +14,7 @@
     return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
   };
 
-  /* ==================== 1. Sticky Nav & Mobile Menu ==================== */
+  /* ==================== 1. Sticky Nav & Mobile Drawer ==================== */
   const nav = $("#nav");
   const menuBtn = $("#menu");
   const navLinks = $$("#links a");
@@ -36,7 +36,7 @@
   navLinks.forEach((a) => a.addEventListener("click", () => setMenu(false)));
 
   function updateScrollSpy() {
-    nav.classList.toggle("scrolled", window.scrollY > 30);
+    nav.classList.toggle("scrolled", window.scrollY > 34);
     const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4;
     let current = navLinks[0];
     if (atBottom) {
@@ -55,7 +55,7 @@
   window.addEventListener("resize", updateScrollSpy);
   updateScrollSpy();
 
-  /* ==================== 2. Chapter 01: Simulation Reel + Cinema Modal ==================== */
+  /* ==================== 2. Chapter 01: Open-Air Simulation Cinema ==================== */
   const sim = $("#simulationFilm");
   const simSeek = $("#simSeek");
   const simNow = $("#simNow");
@@ -142,8 +142,8 @@
         c.querySelector("span").textContent = isZh ? c.dataset.cn : c.dataset.en;
       });
       simHint.textContent = isZh
-        ? "点击任意场景条目，直接跳转至对应 50 Hz 物理轨迹回放段。"
-        : "Select a rollout segment to jump directly to that terrain & payload condition.";
+        ? "点击任意条目，跳转到对应 1.0× 实时 PhysX 回放片段。"
+        : "Select a line to jump directly to that 1.0× real-time PhysX segment.";
     });
   });
 
@@ -187,7 +187,7 @@
     syncSimPlayback();
   });
 
-  /* ==================== 3. Chapter 02: Mission & Scenario Theatre ==================== */
+  /* ==================== 3. Chapter 02: Dark Sculptural Theatre + Live D1 Sparkline ==================== */
   const scenarios = [
     {
       id: "load_reversal",
@@ -197,11 +197,11 @@
       sub: "A4 95.31±4.13% vs A9 71.35% · Paired unloaded CoT −19.98% vs A9_L2",
       clip: "media/clips/load_reversal.mp4",
       captionEn: "Live closed-loop Paper 2 A4 (s402) B1-proc overview (4.0×): 5 kg injection → D1 shift → HOLD → Pareto-RCSP ramp detour.",
-      captionZh: "Paper 2 正式版 A4 (s402) B1-proc 闭环全景回放（4.0× 加速）：5 kg 注入 → D1 切挡 → 稳停 → L2 改道 10.08° 斜坡。",
+      captionZh: "Paper 2 正式版 A4 (s402) B1-proc 闭环全景回放（4.0×）：5 kg 注入 → D1 切挡 → 稳停 → L2 改道 10.08° 斜坡。",
       lines: [
-        [0.0, "t = 0.8 s: <strong>5.0 kg torso payload</strong> injected mid-approach", "t = 0.8 s：行进中突发注入 <strong>5.0 kg 躯干负重</strong>", "0:00"],
-        [1.0, "t = 1.6–4.3 s: <strong>D1 shifts to ROBUST → HOLD</strong> settles safely", "t = 1.6–4.3 s：<strong>D1 切换至 ROBUST → HOLD</strong> 稳停", "0:01"],
-        [3.5, "t = 4.3–26.8 s: <strong>L2 Pareto-RCSP</strong> reroutes onto 10.08° ramp", "t = 4.3–26.8 s：<strong>L2 精确规划</strong>改道 10.08° 斜坡绕行", "0:03"],
+        [0.0, "t = 0.8 s · <strong>5.0 kg payload</strong> injected mid-approach", "t = 0.8 s · 行进中突发注入 <strong>5.0 kg 躯干负重</strong>", "0:00"],
+        [1.0, "t = 1.6–4.3 s · <strong>D1 shifts to ROBUST → HOLD</strong> settles", "t = 1.6–4.3 s · <strong>D1 切换 ROBUST → HOLD</strong> 稳停", "0:01"],
+        [3.5, "t = 4.3–26.8 s · <strong>L2 Pareto-RCSP</strong> detours onto ramp", "t = 4.3–26.8 s · <strong>L2 精确规划</strong>改道 10.08° 斜坡", "0:03"],
       ],
     },
     {
@@ -214,9 +214,9 @@
       captionEn: "Exact 50 Hz PhysX replay (1.0× real time) carrying an unseen 7.0 kg heavy torso payload.",
       captionZh: "超分布 7.0 kg 躯干重载真实 50 Hz PhysX 轨迹回放（1.0× 实时）。",
       lines: [
-        [0.0, "Unseen <strong>7.0 kg torso</strong> payload exceeds 6 kg training max", "超分布 <strong>7.0 kg 躯干负重</strong>（超出 6 kg 训练上限）", "0:00"],
+        [0.0, "Unseen <strong>7.0 kg torso</strong> load exceeds 6 kg training max", "超分布 <strong>7.0 kg 躯干负重</strong>（超出 6 kg 训练上限）", "0:00"],
         [2.0, "Asymmetric <strong>2.5 kg left-wrist</strong> perturbation shifts CoM", "非对称 <strong>2.5 kg 左腕负载</strong>引发质心偏移", "0:02"],
-        [4.0, "Shared S¹⁵ <strong>ROBUST + L2 detour</strong> achieves 93.23% survival", "共享 S¹⁵ <strong>稳健模式 + L2 绕行</strong>实现 93.23% 存活通关", "0:04"],
+        [4.0, "Shared S¹⁵ <strong>ROBUST + L2</strong> reaches 93.23% survival", "共享 S¹⁵ <strong>稳健模式 + L2</strong> 实现 93.23% 存活通关", "0:04"],
       ],
     },
     {
@@ -226,12 +226,12 @@
       count: "135 / 192 confirmatory trials (3 seeds)",
       sub: "A4 70.31±12.50% vs A9 56.25% · Open-loose (94.1 s), ramp-closed (79.5 s), tight (63.0 s)",
       clip: "media/clips/closure_budget.mp4",
-      captionEn: "Exact 50 Hz PhysX stair ascent replay (1.0× real time) illustrating stair-shortcut traversal when ramps are closed.",
+      captionEn: "Exact 50 Hz PhysX stair ascent replay (1.0× real time) illustrating stair-shortcut traversal under ramp closure.",
       captionZh: "斜坡封闭或预算紧张时的台阶攀爬通行回放（1.0× 实时 PhysX 轨迹）。",
       lines: [
-        [0.0, "Ramp branch closed dynamically: <strong>L2 prunes</strong> blocked edges", "斜坡分支动态封闭：<strong>L2 剪枝</strong>不可通行边", "0:00"],
-        [2.0, "Tight <strong>63.0 s</strong> budget forces stair shortcut under 5 kg load", "紧张 <strong>63.0 s</strong> 预算迫使负重条件下选择台阶捷径", "0:02"],
-        [4.0, "Exact RCSP (< 1 ms) avoids cloud latency timeouts (<strong>68.8%</strong> vs 20.8%)", "精确 RCSP (< 1 ms) 避免云端等待超时（<strong>68.8%</strong> vs 20.8%）", "0:04"],
+        [0.0, "Ramp closed dynamically · <strong>L2 prunes</strong> blocked edges", "斜坡分支动态封闭 · <strong>L2 剪枝</strong>不可通行边", "0:00"],
+        [2.0, "Tight <strong>63.0 s</strong> budget forces stair shortcut under 5 kg", "紧张 <strong>63.0 s</strong> 预算迫使负重选择台阶捷径", "0:02"],
+        [4.0, "Exact RCSP (< 1 ms) avoids cloud timeouts (<strong>68.8%</strong> vs 20.8%)", "精确 RCSP (< 1 ms) 避免云端超时（<strong>68.8%</strong> vs 20.8%）", "0:04"],
       ],
     },
     {
@@ -241,12 +241,12 @@
       count: "Success & Comply (gpt-5.6-terra / gpt-6.2-sol, p < 10⁻⁶)",
       sub: "10 zero-shot LLMs swapped behind L2 interface with zero L0/L1 edits",
       clip: "media/clips/llm_constraints.mp4",
-      captionEn: "Live closed-loop B1-proc overview (4.0×) of unloaded CRUISE shortcut on the two-fork course.",
-      captionZh: "B1-proc 双岔口空载 CRUISE 捷径实时闭环全景回放（4.0× 加速）。",
+      captionEn: "Live closed-loop Paper 2 A4 (s402) B1-proc overview (4.0×): unloaded CRUISE stair shortcut with 0 false alarms.",
+      captionZh: "Paper 2 A4 (s402) B1-proc 闭环全景回放（4.0×）：空载 CRUISE 节能捷径，0 误报。",
       lines: [
-        [0.0, "Rule 1–2: <strong>Fragile optics</strong> (bar stairs) & <strong>Slick incline</strong> (bar ramp)", "规则 1–2：<strong>精密光学件</strong>禁走台阶，<strong>湿滑斜坡</strong>禁走坡道", "0:00"],
-        [2.0, "Rule 3–4: <strong>Urgent time</strong> vs <strong>Zero-fall safety</strong> trade-off", "规则 3–4：<strong>加急时限</strong>与<strong>零跌倒安全</strong>策略权衡", "0:02"],
-        [4.0, "Rule 5: <strong>Blocked-ramp conflict</strong> → JSON validator + RCSP fallback", "规则 5：<strong>斜坡封堵冲突</strong> → JSON 校验器兜底防幻觉", "0:04"],
+        [0.0, "Rules 1–2 · <strong>Fragile optics</strong> &amp; <strong>Slick incline</strong> routing", "规则 1–2 · <strong>精密光学件</strong>与<strong>湿滑斜坡</strong>禁行约束", "0:00"],
+        [2.0, "Rules 3–4 · <strong>Urgent time</strong> vs <strong>Zero-fall safety</strong>", "规则 3–4 · <strong>加急时限</strong>与<strong>零跌倒安全</strong>权衡", "0:02"],
+        [4.0, "Rule 5 · <strong>Blocked-ramp conflict</strong> → JSON validator + RCSP", "规则 5 · <strong>斜坡封堵冲突</strong> → 确定性校验器兜底", "0:04"],
       ],
     },
   ];
@@ -264,10 +264,92 @@
   const subEl = $("#scoreSub");
   const capEl = $("#theatreCaption");
 
+  const telBar = $("#telemetryBar");
+  const telMode = $("#telMode");
+  const telKg = $("#telKg");
+  const telBranch = $("#telBranch");
+  const telD1 = $("#telD1");
+  const telPath = $("#telSparkPath");
+  const telDot = $("#telSparkDot");
+
+  let telemetryData = null;
+  fetch("media/telemetry.json")
+    .then((r) => (r.ok ? r.json() : null))
+    .then((data) => {
+      telemetryData = data;
+      initSparkline();
+      updateTelemetry();
+    })
+    .catch(() => {});
+
   let scenIdx = 0;
   let scenZh = false;
   let scenVisible = false;
   let scenWanted = !reduced.matches;
+
+  function sparkY(v, minV, maxV) {
+    const clamped = Math.max(minV, Math.min(maxV, v));
+    const norm = (clamped - minV) / Math.max(1e-6, maxV - minV);
+    return 30 - norm * 26;
+  }
+
+  function initSparkline() {
+    if (!telemetryData || !telBar) return;
+    const scId = scenarios[scenIdx].id;
+    const series = telemetryData[scId];
+    if (!series) {
+      telBar.hidden = true;
+      return;
+    }
+    telBar.hidden = false;
+    const vals = series.d1;
+    const minV = Math.min(-1.5, ...vals);
+    const maxV = Math.max(9.5, ...vals);
+    const W = 170;
+    const pts = vals.map((v, i) => {
+      const x = ((i / Math.max(1, vals.length - 1)) * W).toFixed(1);
+      const y = sparkY(v, minV, maxV).toFixed(1);
+      return `${i === 0 ? "M" : "L"}${x},${y}`;
+    });
+    telPath.setAttribute("d", pts.join(" "));
+  }
+
+  function updateTelemetry() {
+    if (!telemetryData || !telBar || telBar.hidden) return;
+    const scId = scenarios[scenIdx].id;
+    const series = telemetryData[scId];
+    if (!series) return;
+    const dur = sample.duration || series.duration_s || 6;
+    const frac = Math.max(0, Math.min(1, (sample.currentTime || 0) / Math.max(dur, 0.01)));
+    const idx = Math.min(series.d1.length - 1, Math.floor(frac * series.d1.length));
+
+    const gear = series.gear[idx];
+    const hold = series.hold[idx];
+    const kg = series.kg[idx];
+    const d1 = series.d1[idx];
+    const br = series.branch[idx];
+
+    if (hold) {
+      telMode.textContent = "HOLD → L2";
+      telMode.className = "tel-mode hold";
+    } else if (gear === 1) {
+      telMode.textContent = "ROBUST (g=1)";
+      telMode.className = "tel-mode robust";
+    } else {
+      telMode.textContent = "CRUISE (g=0)";
+      telMode.className = "tel-mode";
+    }
+    telKg.textContent = `${kg.toFixed(1)} kg`;
+    telBranch.textContent = br === 1 ? "10.08° Ramp" : "4×10 cm Stair";
+    telD1.textContent = d1.toFixed(2);
+
+    const minV = Math.min(-1.5, ...series.d1);
+    const maxV = Math.max(9.5, ...series.d1);
+    const x = (idx / Math.max(1, series.d1.length - 1)) * 170;
+    const y = sparkY(d1, minV, maxV);
+    telDot.setAttribute("cx", x.toFixed(1));
+    telDot.setAttribute("cy", y.toFixed(1));
+  }
 
   function syncSampleBtn() {
     sampleBtn.setAttribute("aria-label", sample.paused ? "Play clip" : "Pause clip");
@@ -302,15 +384,18 @@
         scenWanted = true;
         setPressed($$("#commands button"), i);
         syncSamplePlayback();
+        updateTelemetry();
       });
       cmdBox.appendChild(b);
     });
 
+    initSparkline();
     if (reloadVideo) {
       sample.src = sc.clip;
       sample.load();
       if (scenVisible && scenWanted) syncSamplePlayback();
     }
+    updateTelemetry();
   }
 
   scenarios.forEach((sc, i) => {
@@ -326,8 +411,8 @@
       setPressed(langBtns, i);
       scenZh = i === 1;
       $("#translation").textContent = scenZh
-        ? "点击下方事件条目，跳转查看对应任务阶段。"
-        : "Select a mission event to inspect that part of the rollout.";
+        ? "点击任意事件，跳转至对应阶段回放。"
+        : "Select an event line to replay that segment.";
       renderScenario(scenIdx, false);
     });
   });
@@ -335,6 +420,7 @@
   sample.addEventListener("loadedmetadata", () => {
     sampleSeek.max = String(sample.duration || 6);
     sampleDur.textContent = fmtClock(sample.duration || 6);
+    updateTelemetry();
   });
   sample.addEventListener("timeupdate", () => {
     const t = sample.currentTime || 0;
@@ -346,6 +432,7 @@
       if (t >= lines[i][0] - 0.05) active = i;
     }
     setPressed($$("#commands button"), active);
+    updateTelemetry();
   });
   sample.addEventListener("play", syncSampleBtn);
   sample.addEventListener("pause", syncSampleBtn);
@@ -358,6 +445,7 @@
   sampleBtn.addEventListener("click", toggleSample);
   sampleSeek.addEventListener("input", () => {
     sample.currentTime = Number(sampleSeek.value);
+    updateTelemetry();
   });
 
   new IntersectionObserver(
@@ -370,10 +458,10 @@
 
   renderScenario(0, true);
 
-  /* ==================== 4. Chapter 04: Dot-Matrix + Tabbed Results ==================== */
+  /* ==================== 4. Chapter 04: Jewel 12x4 Dot Matrix + Results Console ==================== */
   $$(".dots").forEach((el) => {
     el.setAttribute("aria-hidden", "true");
-    const total = Number(el.dataset.total || 100);
+    const total = Number(el.dataset.total || 48);
     const okCount = Number(el.dataset.n || 0);
     const frag = document.createDocumentFragment();
     for (let i = 0; i < total; i++) {
@@ -391,8 +479,9 @@
 
   const tabs = [
     {
-      lead: "Primary confirmatory benchmark (n = 384 paired episodes/controller across 3 seeds, 6,144 total confirmatory episodes). A0, A1, and A3 lock the trained S¹⁵ adapter in Always-CRUISE; A6 uses a matched KP5 goal residual through frozen P0.",
-      footnote: "All co-primary endpoints (A4 vs strongest baseline A9) hold at p = 0.00010 (10,000 paired sign-flips, conditional on 3 fixed checkpoints) with zero mid-stride flips across all 6,144 episodes. Secondary confirmatory generalization (n = 192/suite): Load Reversal 95.31±4.13%, Closure & Tight Budget 70.31±12.50%, OOD Heavy Payload 93.23±7.71%.",
+      title: "Confirmatory benchmark & ablations",
+      lead: "Primary paired benchmark (n = 384 episodes/controller across 3 seeds, 6,144 confirmatory episodes total). A0, A1, and A3 lock the trained S¹⁵ adapter in Always-CRUISE; A6 uses a matched KP5 goal residual through frozen P0.",
+      footnote: "All co-primary endpoints (A4 vs strongest baseline A9) hold at p = 0.00010 (10,000 paired sign-flips, conditional on 3 fixed checkpoints) with zero mid-stride flips across all 6,144 episodes. Secondary generalization (n = 192/suite): Load Reversal 95.31±4.13%, Closure & Tight Budget 70.31±12.50%, OOD Heavy Payload 93.23±7.71%.",
       headers: ["Controller", "Success (Mean ± SD)", "Fall %", "Timeout %", "CoT", "Replans/Ep"],
       rows: [
         { cls: "highlight", cells: ["A4 (Proposed · L1+L2)", barHtml(81.51, "81.51 ± 6.64%", "accent"), "17.2%", "1.0%", "0.724", "1.14"] },
@@ -408,7 +497,8 @@
       ],
     },
     {
-      lead: "Replanning-matched comparison across 4 paired suites (n = 192 episodes/suite, 3 seeds; 3,840 episodes). A9_L2 and A10b_L2 share A4's D1 monitor, A10b_OracleL2 uses a causal oracle, and A11 uses two independent S¹⁵ adapters.",
+      title: "Replanning-matched component attribution",
+      lead: "Paired four-suite study (n = 192 episodes/suite, 3 seeds; 3,840 runs) separating dual-mode S¹⁵ adaptation from L2 replanning. A9_L2 and A10b_L2 share A4's D1 monitor; A10b_OracleL2 uses a causal oracle; A11 trains two independent S¹⁵ adapters.",
       footnote: "Even with identical L2 replanning, dual-mode A4 cuts paired 0 kg CoT by 16.21% (Standard) and 19.98% (Load Reversal) vs A9_L2, eliminates Standard unloaded false alarms (0 vs 6), and cuts max switching action jump J_sw from 4.07 (A11) to 1.95 in 155/166 matched pairs.",
       headers: ["Controller", "Standard", "OOD Heavy", "0 kg CoT (A4 Δ)", "J_sw", "FA (HOLD/Replan)", "Recall"],
       rows: [
@@ -420,20 +510,22 @@
       ],
     },
     {
-      lead: "Continuous zero-retraining modulation along Spherical Linear Interpolation (SLERP) weight α ∈ [0, 1] between CRUISE (α=0) and ROBUST (α=1) on S¹⁵ (n = 144 envs/cell, 3 seeds).",
-      footnote: "On level ground (1,600 pts/seed), TwoNN and PCA Participation Ratio estimate local dimension near 4.8 with decoder Spearman correlation ρ_S = 0.9821. On 3 kg + 0.5 s stair transition, SLERP (84.7%) matches 29-D action blending (86.1%).",
+      title: "Continuous SLERP modulation & local manifold geometry",
+      lead: "Zero-retraining interpolation across five geodesic weights α ∈ [0, 1] between CRUISE (α = 0) and ROBUST (α = 1) on S¹⁵ (n = 144 envs/cell, 3 seeds).",
+      footnote: "On level ground (1,600 pts/seed), TwoNN and PCA Participation Ratio estimate local dimension near 4.8 with decoder Spearman correlation ρ_S = 0.9821. Under 3 kg load + 0.5 s stair transition, SLERP (84.7%) matches 29-D action blending (86.1%).",
       headers: ["Probe / Regime", "CRUISE (α = 0.00)", "Intermediate (α = 0.75)", "ROBUST (α = 1.00)", "Key Finding"],
       rows: [
         { cls: "", cells: ["Unloaded Flat Completion", "100.0%", "100.0%", "100.0%", "Zero degradation across all α"] },
         { cls: "highlight", cells: ["Swing-Foot Clearance Proxy", "5.60 cm", "Monotonic rise", "9.76 cm", "Smooth continuous gait shaping"] },
-        { cls: "highlight", cells: ["10 cm Unloaded Stairs (SLERP)", "Nominal base", barHtml(94.4, "94.4% (Peak)", "accent"), "91.0%", "Higher success & lower CoT at α=0.75"] },
-        { cls: "", cells: ["4.0 kg Loaded Terrain", "32.6%", "Intermediate lift", barHtml(81.2, "81.2%"), "Strong monotonic payload robustness"] },
-        { cls: "ref", cells: ["Local Geometry (Flat Rollouts)", "Dim ≈ 4.8 (TwoNN)", "PCA PR ≈ 4.8", "Spearman ρ_S = 0.9821", "Low-dimensional local latent manifold"] },
+        { cls: "highlight", cells: ["10 cm Unloaded Stairs (SLERP)", "Nominal base", barHtml(94.4, "94.4% (Peak)", "accent"), "91.0%", "Higher success & lower CoT at α = 0.75"] },
+        { cls: "", cells: ["4.0 kg Loaded Terrain", "32.6%", "Intermediate lift", barHtml(81.2, "81.2%"), "Monotonic payload robustness gain"] },
+        { cls: "ref", cells: ["Local Geometry (Flat Rollouts)", "Dim ≈ 4.8 (TwoNN)", "PCA PR ≈ 4.8", "Spearman ρ_S = 0.9821", "Compact local latent manifold"] },
       ],
     },
     {
-      lead: "Ten-model local (1.5B–14B) to cloud L2 planner study across 3 policy seeds (6,264 runs, 16,143 uncached live calls, 0 mid-stride flips). Latency tests deduct real inference wait as 50 Hz HOLD steps.",
-      footnote: "Full L1 lifts all 10 models on Standard Mission by +14.58 to +29.17 pp (p ≤ 0.0336). On 5-Constraint Language Suite, cloud models reach up to 85.83% Success & Comply (p < 10⁻⁶ vs route-proxy A4 45.83%), while tight-budget latency drops slowest cloud planners to 20.83%–22.92%.",
+      title: "Ten-model local-to-cloud L2 scaling & latency",
+      lead: "Zero-weight-edit swap of five local (1.5B–14B) and five cloud LLMs behind the unified L2 interface across 3 policy seeds (6,264 runs, 16,143 live calls, 0 mid-stride flips).",
+      footnote: "Full L1 lifts all 10 models on Standard Mission (+14.58 to +29.17 pp, p ≤ 0.0336). Cloud models reach up to 85.83% Success & Comply on 5-Constraint Language Suite (p < 10⁻⁶ vs route-proxy A4 45.83%), whereas charging inference delay as 50 Hz HOLD steps drops the slowest cloud models to 20.83%–22.92% on tight budgets.",
       headers: ["L2 Planner (Host)", "Standard Tool A8", "Full-L1 Δ", "5-Constraint S&C", "Tight Budget (Latency)", "Mean Call"],
       rows: [
         { cls: "ref", cells: ["A4 Exact Pareto-RCSP (Ref.)", barHtml(79.17, "79.17%"), "—", "45.83% (proxy)", "68.75%", "< 1 ms"] },
@@ -462,6 +554,7 @@
       .map((r) => `<tr class="${r.cls}">${r.cells.map((c) => `<td>${c}</td>`).join("")}</tr>`)
       .join("");
     resultBox.innerHTML = `
+      <h3 class="result-heading">${t.title}</h3>
       <p class="result-lead">${t.lead}</p>
       <div class="table-scroll">
         <table class="res-table">
@@ -476,7 +569,7 @@
   studyBtns.forEach((b, i) => b.addEventListener("click", () => showStudy(i)));
   showStudy(0);
 
-  /* ==================== 5. Chapter 05: Copy BibTeX ==================== */
+  /* ==================== 5. Copy BibTeX ==================== */
   const copyBtn = $("#copy");
   let copyTimer;
   copyBtn.addEventListener("click", async () => {
