@@ -153,13 +153,14 @@
               <p>
                 Every frame applies recorded PhysX world pelvis poses (<code>root_pos_w</code>,
                 <code>root_quat_wxyz</code>) and 29-DoF joint angles (<code>joint_pos</code>) directly onto the
-                official Unitree G1 MJCF—with zero synthetic odometry or foot skating.
+                official Unitree G1 MJCF—with zero synthetic odometry or foot skating. Hero playback displays 120
+                frames resampled from 50 Hz trajectories into a 5.00 s (24 fps) studio loop.
               </p>
               <p>
-                Hero and Section 01 show exact 50 Hz gait-adapted S¹⁵ whole-body skills on frozen Stage-2 AnyBody P0
-                (flat, sidestep/yaw turns, −15 cm crouch, fast &amp; oblique stairs, and 5 kg / 7 kg loaded stairs);
-                Sections 02–03 show live B1-proc closed-loop A0 vs A4, 2.5 kg left-wrist OOD, ramp closure, and
-                zero-retraining S¹⁵ SLERP trajectories with synchronized D1 telemetry. Hardware transfer is future work.
+                Hero and Section 01 show representative single-seed (<code>s401</code>) supplementary gait-adapted
+                S¹⁵ locomotion rollouts on frozen Stage-2 AnyBody P0; Sections 02–03 show live closed-loop Paper 2
+                (<code>s402</code>) B1-proc coordination and SLERP runs with synchronized D1 telemetry; Section 04
+                reports three-seed (<code>s401–s403</code>) aggregate benchmarks. Hardware transfer is future work.
               </p>
               <button id="explainClose">Got it</button>
             </div>
@@ -241,9 +242,9 @@
             <a href="#missions">See multi-stage missions <svg><use href="#arrow" /></svg></a>
           </div>
           <p class="lede">
-            Adapting strictly inside the shared S¹⁵ tangent space preserves frozen P0's whole-body skill repertoire—from
-            nominal walking, sidestepping, yaw turns, and −15 cm crouching to brisk/oblique 6×16 cm stairs and
-            5 kg / 7 kg loaded stair descent (all 1.0× real-time PhysX).
+            Representative single-seed (<code>s401</code>) supplementary 1.0× real-time PhysX rollouts (fixed camera
+            azimuth) on frozen Stage-2 AnyBody P0 + S¹⁵ adaptation—across nominal &amp; brisk flat walking, brisk
+            6×16 cm stair ascent, and 5 kg / 7 kg loaded stair descent.
           </p>
 
           <div class="lab">
@@ -251,7 +252,7 @@
               <div class="frame">
                 <video
                   id="simulationFilm"
-                  aria-label="Clean 1.0x real-time Unitree G1 7-skill whole-body locomotion reel"
+                  aria-label="Clean 1.0x real-time Unitree G1 supplementary locomotion reel across flat, stairs, and 5 kg / 7 kg payloads"
                   muted
                   playsinline
                   preload="metadata"
@@ -269,40 +270,34 @@
               </div>
               <div class="scrub">
                 <span id="simNow">0:00</span>
-                <input id="simSeek" type="range" step="0.05" min="0" max="42" value="0" aria-label="Seek simulation" />
-                <span id="simDur">0:42</span>
+                <input id="simSeek" type="range" step="0.05" min="0" max="30" value="0" aria-label="Seek simulation" />
+                <span id="simDur">0:30</span>
               </div>
             </div>
 
             <div class="playlist">
               <div class="script-title">
-                <span class="mono">7 preserved skills · 1.0× real time</span>
+                <span class="mono">Supplementary s401 rollouts · 1.0× real time</span>
                 <div class="toggle" id="simLang" role="group" aria-label="Cue language">
                   <button lang="en" aria-pressed="true">EN</button>
                   <button lang="zh-Hans" aria-pressed="false">中文</button>
                 </div>
               </div>
               <div id="cues" role="group" aria-label="Jump to rollout segment">
-                <button data-at="0" data-en="Nominal walk · 0.45 m/s (0 kg)" data-cn="平地节能巡航 · 0.45 m/s (0 kg)" aria-pressed="true">
-                  <i aria-hidden="true"></i><span>Nominal walk · 0.45 m/s (0 kg)</span><small>0:00</small>
+                <button data-at="0" data-en="Nominal flat walk · 0.45 m/s (0 kg)" data-cn="平地节能巡航 · 0.45 m/s (0 kg)" aria-pressed="true">
+                  <i aria-hidden="true"></i><span>Nominal flat walk · 0.45 m/s (0 kg)</span><small>0:00</small>
                 </button>
-                <button data-at="6" data-en="Sidestep &amp; yaw turns · 9-skill suite" data-cn="侧移与原地转向 · 9 技能零遗忘">
-                  <i aria-hidden="true"></i><span>Sidestep &amp; yaw turns · 9-skill suite</span><small>0:06</small>
+                <button data-at="6" data-en="Brisk flat walk · 0.60 m/s (0 kg)" data-cn="平地快速行进 · 0.60 m/s (0 kg)">
+                  <i aria-hidden="true"></i><span>Brisk flat walk · 0.60 m/s (0 kg)</span><small>0:06</small>
                 </button>
-                <button data-at="12" data-en="Low-clearance crouch walk · −15 cm" data-cn="低矮空间蹲行 · 降低 15 cm 质心">
-                  <i aria-hidden="true"></i><span>Low-clearance crouch walk · −15 cm</span><small>0:12</small>
+                <button data-at="12" data-en="Brisk stair ascent · 0.60 m/s (6×16 cm)" data-cn="快速登阶 · 0.60 m/s (6×16 cm)">
+                  <i aria-hidden="true"></i><span>Brisk stair ascent · 0.60 m/s (6×16 cm)</span><small>0:12</small>
                 </button>
-                <button data-at="18" data-en="Brisk stair ascent · 0.60 m/s (6×16 cm)" data-cn="快速登阶 · 0.60 m/s (6×16 cm)">
-                  <i aria-hidden="true"></i><span>Brisk stair ascent · 0.60 m/s (6×16 cm)</span><small>0:18</small>
+                <button data-at="18" data-en="Loaded stair descent · 5.0 kg torso (6×16 cm)" data-cn="5.0 kg 躯干负重 · 6×16 cm 下阶">
+                  <i aria-hidden="true"></i><span>Loaded stair descent · 5.0 kg torso (6×16 cm)</span><small>0:18</small>
                 </button>
-                <button data-at="24" data-en="Oblique +15° yaw stair descent" data-cn="+15° 斜向走阶 · 多轴协调下行">
-                  <i aria-hidden="true"></i><span>Oblique +15° yaw stair descent</span><small>0:24</small>
-                </button>
-                <button data-at="30" data-en="Loaded stair descent · 5.0 kg torso" data-cn="5.0 kg 躯干负重 · 6×16 cm 下阶">
-                  <i aria-hidden="true"></i><span>Loaded stair descent · 5.0 kg torso</span><small>0:30</small>
-                </button>
-                <button data-at="36" data-en="OOD heavy stair descent · 7.0 kg torso" data-cn="7.0 kg 超分布重载 · 6×16 cm 下阶">
-                  <i aria-hidden="true"></i><span>OOD heavy stair descent · 7.0 kg torso</span><small>0:36</small>
+                <button data-at="24" data-en="Heavy stair descent · 7.0 kg torso (6×16 cm)" data-cn="7.0 kg 重载 · 6×16 cm 下阶">
+                  <i aria-hidden="true"></i><span>Heavy stair descent · 7.0 kg torso (6×16 cm)</span><small>0:24</small>
                 </button>
               </div>
               <p id="simHint">Select a line to jump directly to that 1.0× real-time PhysX segment.</p>
@@ -317,8 +312,9 @@
           <p class="kicker"><b>02</b> Multi-stage terrain &amp; semantic missions</p>
           <h2 id="missionsHeading">Same <em>frozen policy.</em> New <strong>mission.</strong></h2>
           <p class="lede">
-            Without touching the 2.09M frozen weights of P0, L1 and L2 coordinate online across unexpected load
-            reversals, unseen 7 kg / asymmetric wrist loads, dynamic closures, and five natural-language constraints.
+            Live closed-loop Paper 2 (<code>s402</code>) B1-proc PhysX recordings on frozen P0: head-to-head A0 vs A4
+            under 5 kg load, paired 0 vs 5 kg Load Reversal, unseen asymmetric 2.5 kg left-wrist load, and dynamic ramp
+            closure (ten-model LLM semantic scaling is reported in Section 04 &amp; Fig. 4).
           </p>
 
           <div class="theatre" id="robot">
@@ -353,14 +349,16 @@
               </div>
               <div class="scrub">
                 <span id="now">0:00</span>
-                <input id="timeline" type="range" step="0.05" min="0" max="7.5" value="0" aria-label="Seek mission clip" />
-                <span id="duration">0:07</span>
+                <input id="timeline" type="range" step="0.05" min="0" value="0" aria-label="Seek mission clip" />
+                <span id="duration">--:--</span>
               </div>
 
-              <!-- Live Synchronized HTML/SVG D1 Telemetry Strip (active for real B1-proc A4 recordings) -->
+              <!-- Live Synchronized HTML/SVG D1 Telemetry Strip (exact clip + simulation clock & D1 residual) -->
               <div class="telemetry-bar" id="telemetryBar" hidden>
                 <div class="tel-pills">
                   <span class="tel-mode" id="telMode">CRUISE (g=0)</span>
+                  <span class="tel-kv">Clip <b id="telClip">0:00.0</b></span>
+                  <span class="tel-kv">Sim <b id="telSim">0.0s (4.0×)</b></span>
                   <span class="tel-kv">Load <b id="telKg">0.0 kg</b></span>
                   <span class="tel-kv">Branch <b id="telBranch">4×10 cm Stair</b></span>
                   <span class="tel-kv">D1 <b id="telD1">0.00</b></span>
@@ -443,7 +441,7 @@
           <div class="slerp-stage" id="slerpDemo">
             <div class="slerp-head">
               <div>
-                <span class="mono">Continuous S¹⁵ Geodesic SLERP · Zero Retraining</span>
+                <span class="mono">Continuous S¹⁵ Geodesic SLERP · Locked Side-Elevation Camera · 1.0× Real Time</span>
                 <h3>One frozen policy, <strong>smooth clearance shaping</strong> from α = 0 to 1.</h3>
               </div>
               <button class="pill small" id="slerpPlay" aria-label="Pause SLERP demo">Pause</button>
@@ -456,23 +454,29 @@
                 playsinline
                 preload="metadata"
                 src="media/clips/slerp_triptych.mp4"
-                aria-label="Side-by-side 1.0x real-time S15 geodesic SLERP stair ascent at alpha 0.00, 0.75, and 1.00"
+                aria-label="Locked-camera 1.0x real-time S15 geodesic SLERP stair ascent at alpha 0.00, 0.75, and 1.00"
               ></video>
             </div>
             <div class="slerp-cols">
               <div>
                 <b>α = 0.00 · CRUISE</b>
-                <span>5.60 cm mean clearance · lowest nominal CoT (0.678)</span>
+                <span>5.60 cm mean clearance (3-seed) · lowest nominal CoT (0.678)</span>
               </div>
               <div class="peak">
-                <b>α = 0.75 · Geodesic Peak</b>
-                <span>94.4% 10 cm stair pass · beats α = 1.00 (91.0%) at lower CoT</span>
+                <b>α = 0.75 · Geodesic SLERP</b>
+                <span>94.4% 3-seed aggregate pass on 10 cm stairs (vs 91.0% at α = 1.00)</span>
               </div>
               <div>
                 <b>α = 1.00 · ROBUST</b>
-                <span>9.76 cm mean clearance · 81.2% on 4 kg loaded terrain</span>
+                <span>9.76 cm mean clearance (3-seed) · 81.2% on 4 kg loaded terrain</span>
               </div>
             </div>
+            <p class="result-footnote">
+              Representative single-seed (<code>s402</code>) rollout spatially aligned at Fork 0 stair entry
+              (<code>x = 5.20 m</code>, 3.6 s @ 1.0× real time) with identical locked fixed world camera across all
+              three panels; quantitative pass rates above are three-seed (<code>s401–s403</code>) aggregates
+              (n = 144 envs/cell; Fig. 3).
+            </p>
           </div>
 
           <div class="mechanism">

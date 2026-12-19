@@ -13,6 +13,12 @@
     const s = Math.max(0, Math.floor(sec || 0));
     return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
   };
+  const fmtClockDec = (sec) => {
+    const v = Math.max(0, sec || 0);
+    const m = Math.floor(v / 60);
+    const rem = (v - m * 60).toFixed(1).padStart(4, "0");
+    return `${m}:${rem}`;
+  };
 
   /* ==================== 1. Sticky Nav & Mobile Drawer ==================== */
   const nav = $("#nav");
@@ -100,8 +106,8 @@
   }
 
   sim.addEventListener("loadedmetadata", () => {
-    simSeek.max = String(sim.duration || 42);
-    simDur.textContent = fmtClock(sim.duration || 42);
+    simSeek.max = String(sim.duration || 30);
+    simDur.textContent = fmtClock(sim.duration || 30);
     updateSimProgress();
   });
   sim.addEventListener("timeupdate", updateSimProgress);
@@ -163,7 +169,8 @@
     });
   }
 
-  $("#expand").addEventListener("click", () => {
+  const expandBtn = $("#expand");
+  expandBtn.addEventListener("click", () => {
     feature.src = sim.currentSrc || sim.src;
     feature.poster = sim.poster;
     feature.currentTime = sim.currentTime || 0;
@@ -185,6 +192,7 @@
     feature.load();
     updateSimProgress();
     syncSimPlayback();
+    expandBtn.focus();
   });
 
   /* ==================== 3. Chapter 02: Dark Sculptural Theatre + Live D1 Sparkline ==================== */
@@ -194,31 +202,31 @@
       name: "A0 vs A4 (5 kg)",
       wide: true,
       rate: "81.5%",
-      count: "vs 30.2% Always-CRUISE A0 (+51.3 pp · n = 384/arm)",
-      sub: "Identical 5.0 kg mid-episode load at t = 0.8 s · A0 falls at t = 12.7 s while A4 adapts & detours",
+      count: "vs 30.2% Always-CRUISE A0 (3-seed aggregate, n = 384/arm)",
+      sub: "Representative s402 pair (4.0× playback, Sim 0–28 s) · A0 falls @ Sim 12.7 s while A4 adapts & detours",
       clip: "media/clips/a0_vs_a4_split.mp4",
-      captionEn: "Side-by-side live PhysX comparison (4.0×): Left A0 (locked CRUISE) falls on 4×10 cm stairs; Right A4 (Proposed L1+L2) detects 5 kg via D1, shifts ROBUST, holds, and detours onto the 10.08° ramp.",
-      captionZh: "同场真实 PhysX 对比（4.0×）：左 A0（锁定 CRUISE）忽视 5 kg 负重于台阶跌倒；右 A4（L1+L2）经 D1 感知切 ROBUST、稳停并改道 10.08° 斜坡通关。",
+      captionEn: "Paired live s402 PhysX split-screen (4.0×, Sim 0–28 s): Left A0 (locked CRUISE) falls on Fork 0 stairs @ Sim 12.7 s; Right A4 detects 5 kg via D1, shifts ROBUST, holds, and detours onto the 10.08° ramp.",
+      captionZh: "同场真实 s402 PhysX 对比（4.0× 播放，仿真 0–28 s）：左 A0 锁定 CRUISE 于仿真 12.7 s 台阶跌倒；右 A4 经 D1 切 ROBUST、稳停并改道 10.08° 斜坡通关。",
       lines: [
-        [0.0, "t = 0.8 s · <strong>5.0 kg load injected</strong> on both A0 and A4", "t = 0.8 s · A0 与 A4 同时突发注入 <strong>5.0 kg 躯干负重</strong>", "0:00"],
-        [1.1, "t = 1.7–3.7 s · A4 <strong>D1 → ROBUST → HOLD → L2 ramp detour</strong>", "t = 1.7–3.7 s · A4 触发 <strong>D1 切 ROBUST → 稳停 → L2 改道</strong>", "0:01"],
-        [3.1, "t = 12.7 s · <strong>A0 falls on stairs</strong> while A4 climbs ramp upright", "t = 12.7 s · <strong>A0 于台阶跌倒</strong>，A4 稳健登上斜坡", "0:03"],
+        [0.2, "Sim 0.8 s · <strong>5.0 kg load injected</strong> on both A0 &amp; A4", "仿真 0.8 s · A0 与 A4 同时注入 <strong>5.0 kg 躯干负重</strong>", "0:00.2"],
+        [0.45, "Sim 1.7–3.8 s · A4 <strong>D1 → ROBUST → HOLD → L2 ramp</strong>", "仿真 1.7–3.8 s · A4 触发 <strong>D1 切 ROBUST → 稳停 → 改道</strong>", "0:00.5"],
+        [3.18, "Sim 12.7 s · <strong>A0 falls on stairs</strong>; A4 climbs ramp (19.7–25.8 s)", "仿真 12.7 s · <strong>A0 于台阶跌倒</strong>；A4 稳健登上斜坡", "0:03.2"],
       ],
     },
     {
       id: "load_reversal",
-      name: "Load Detour",
-      wide: false,
+      name: "Load Reversal (0 vs 5 kg)",
+      wide: true,
       rate: "95.3%",
-      count: "183 / 192 confirmatory trials (3 seeds)",
-      sub: "A4 95.31±4.13% vs A9 71.35% · Paired unloaded CoT −19.98% vs A9_L2",
+      count: "183 / 192 paired Load Reversal trials (3-seed aggregate)",
+      sub: "Representative s402 pair (4.0×, Sim 0–28 s) · 0 kg CRUISE stair shortcut vs 5 kg ROBUST ramp detour",
       clip: "media/clips/load_reversal.mp4",
-      captionEn: "Live closed-loop Paper 2 A4 (s402) B1-proc overview (4.0×): 5 kg injection → D1 shift → HOLD → Pareto-RCSP ramp detour.",
-      captionZh: "Paper 2 正式版 A4 (s402) B1-proc 闭环全景回放（4.0×）：5 kg 注入 → D1 切挡 → 稳停 → L2 改道 10.08° 斜坡。",
+      captionEn: "Paired s402 Load Reversal split-screen (4.0×, Sim 0–28 s): Left (0 kg) stays in low-CoT CRUISE over Fork 0 stairs with 0 false alarms; Right (5 kg) triggers D1 → ROBUST → HOLD → L2 ramp detour.",
+      captionZh: "配对 s402 Load Reversal 同场分屏（4.0×，仿真 0–28 s）：左（0 kg）保持低能耗 CRUISE 直登台阶且 0 误报；右（5 kg）触发 D1 切 ROBUST 并改道斜坡。",
       lines: [
-        [0.0, "t = 0.8 s · <strong>5.0 kg payload</strong> injected mid-approach", "t = 0.8 s · 行进中突发注入 <strong>5.0 kg 躯干负重</strong>", "0:00"],
-        [1.0, "t = 1.6–4.3 s · <strong>D1 shifts to ROBUST → HOLD</strong> settles", "t = 1.6–4.3 s · <strong>D1 切换 ROBUST → HOLD</strong> 稳停", "0:01"],
-        [3.5, "t = 4.3–26.8 s · <strong>L2 Pareto-RCSP</strong> detours onto ramp", "t = 4.3–26.8 s · <strong>L2 精确规划</strong>改道 10.08° 斜坡", "0:03"],
+        [0.2, "Sim 0.8 s · Right env receives <strong>5.0 kg</strong>; Left stays <strong>0 kg</strong>", "仿真 0.8 s · 右侧注入 <strong>5.0 kg</strong>；左侧维持 <strong>0 kg 空载</strong>", "0:00.2"],
+        [0.4, "Sim 1.6–4.3 s · Right <strong>D1 → ROBUST → HOLD → L2 ramp</strong>", "仿真 1.6–4.3 s · 右侧 <strong>D1 切 ROBUST → 稳停 → 改道斜坡</strong>", "0:00.4"],
+        [2.4, "Sim 9.6–26.8 s · Left climbs <strong>CRUISE stairs</strong>; Right climbs <strong>ramp</strong>", "仿真 9.6–26.8 s · 左侧 <strong>CRUISE 登阶</strong>；右侧稳健登斜坡", "0:02.4"],
       ],
     },
     {
@@ -226,47 +234,31 @@
       name: "OOD Wrist (2.5 kg)",
       wide: false,
       rate: "93.2%",
-      count: "179 / 192 OOD Heavy trials (+61.98 pp vs A9)",
-      sub: "Asymmetric 2.5 kg left-wrist (88.54%) & unseen 7.0 kg torso (97.92%)",
+      count: "179 / 192 OOD Heavy trials (88.5% wrist / 97.9% 7 kg, 3-seed)",
+      sub: "Representative s402 left-wrist rollout (2.0×, Sim 0–15.2 s) · Fixed left-arm camera",
       clip: "media/clips/ood_heavy.mp4",
-      captionEn: "Live closed-loop A4 (3.0×, left-arm view): unseen 2.5 kg crimson counterweight clamped on left_wrist_yaw_link → D1 spikes → ROBUST (10.0 cm clearance) climbs stairs upright.",
-      captionZh: "实时闭环 A4（3.0× 左侧视角）：未见过 2.5 kg 非对称配重加载于左腕 → D1 瞬间预警 → 切换 ROBUST 高抬脚稳健登阶。",
+      captionEn: "Live s402 close left-arm view (2.0×, Sim 0–15.2 s): unseen 2.5 kg crimson counterweight mounted on left_wrist_yaw_link → D1 shifts ROBUST @ Sim 1.6 s → climbs 4×10 cm stairs upright.",
+      captionZh: "实时 s402 左侧近景（2.0×，仿真 0–15.2 s）：左腕加载 2.5 kg 非对称红配重 → 仿真 1.6 s D1 切 ROBUST → 稳健跨越 4×10 cm 台阶。",
       lines: [
-        [0.0, "t = 0.8 s · Asymmetric <strong>2.5 kg left-wrist load</strong> injected", "t = 0.8 s · 左腕突发加载 <strong>2.5 kg 非对称 OOD 配重</strong>", "0:00"],
-        [1.2, "t = 1.6–3.8 s · <strong>D1 spikes (max 61.2)</strong> → ROBUST + HOLD", "t = 1.6–3.8 s · <strong>D1 残差骤升（峰值 61.2）</strong>→ 切 ROBUST 稳停", "0:01"],
-        [4.0, "t = 10.1–14.3 s · High-clearance <strong>ROBUST climbs 4×10 cm stairs</strong>", "t = 10.1–14.3 s · <strong>ROBUST 高抬脚</strong>稳健跨越 4×10 cm 台阶", "0:04"],
+        [0.4, "Sim 0.8 s · Asymmetric <strong>2.5 kg left-wrist load</strong> injected", "仿真 0.8 s · 左腕突发加载 <strong>2.5 kg 非对称 OOD 配重</strong>", "0:00.4"],
+        [0.8, "Sim 1.6–3.8 s · <strong>D1 triggers ROBUST → HOLD</strong> settles", "仿真 1.6–3.8 s · <strong>D1 触发 ROBUST → 稳停</strong>", "0:00.8"],
+        [5.4, "Sim 10.8–14.1 s · <strong>ROBUST climbs 4×10 cm stairs</strong> (D1 peak 61.0)", "仿真 10.8–14.1 s · <strong>ROBUST 稳健登阶</strong>（D1 峰值 61.0）", "0:05.4"],
       ],
     },
     {
       id: "closure_budget",
-      name: "Ramp Closure",
+      name: "Ramp Closure (5 kg)",
       wide: false,
       rate: "70.3%",
-      count: "135 / 192 Closure & Tight Budget trials (3 seeds)",
-      sub: "A4 70.31±12.50% vs A9 56.25% · Ramp barricaded under 5.0 kg load",
+      count: "135 / 192 Closure & Tight Budget suite (3-seed aggregate)",
+      sub: "Illustrative s402 ramp-closure rollout (3.0×, Sim 0–18 s) · Tight-budget trials reported in Table I",
       clip: "media/clips/closure_budget.mp4",
-      captionEn: "Live closed-loop A4 (4.0×): red barricade blocks the ramp branch → L2 prunes closed edges → ROBUST climbs 4×10 cm stairs under 5.0 kg payload.",
-      captionZh: "实时闭环 A4（4.0×）：斜坡入口设障封堵 → L2 实时剪枝不可行边 → 5.0 kg 负重以 ROBUST 模式攀登台阶捷径。",
+      captionEn: "Illustrative s402 ramp-closure run (3.0×, Sim 0–18 s): red barricade blocks Fork 0 ramp → L2 prunes blocked edges → 5.0 kg ROBUST climbs Fork 0 stairs cleanly (tight-budget runs reported in Table I / Fig. 2).",
+      captionZh: "s402 动态封堵示例（3.0×，仿真 0–18 s）：红黑栏杆封堵斜坡 → L2 实时剪枝 → 5.0 kg 负重以 ROBUST 模式登阶（紧张预算结果见表 I 与图 2）。",
       lines: [
-        [0.0, "Ramp branch <strong>barricaded dynamically</strong> + 5.0 kg load", "斜坡分支<strong>动态封堵设障</strong> + 5.0 kg 躯干负载", "0:00"],
-        [1.2, "t = 1.7–3.6 s · <strong>D1 → ROBUST</strong> · L2 prunes closed ramp edges", "t = 1.7–3.6 s · <strong>D1 切 ROBUST</strong> · L2 自动剪枝封闭斜坡", "0:01"],
-        [3.2, "t = 10–14 s · Commits <strong>ROBUST stair shortcut</strong> cleanly", "t = 10–14 s · <strong>ROBUST 模式稳健登阶</strong>直达高台", "0:03"],
-      ],
-    },
-    {
-      id: "llm_constraints",
-      name: "5-Constraint LLM",
-      wide: false,
-      rate: "85.8%",
-      count: "Success & Comply (gpt-5.6-terra / gpt-6.2-sol, p < 10⁻⁶)",
-      sub: "10 zero-shot LLMs swapped behind L2 interface with zero L0/L1 edits",
-      clip: "media/clips/llm_constraints.mp4",
-      captionEn: "Live closed-loop Paper 2 A4 (s402) B1-proc overview (4.0×): unloaded CRUISE stair shortcut with 0 false alarms.",
-      captionZh: "Paper 2 A4 (s402) B1-proc 闭环全景回放（4.0×）：空载 CRUISE 节能捷径，0 误报。",
-      lines: [
-        [0.0, "Rules 1–2 · <strong>Fragile optics</strong> &amp; <strong>Slick incline</strong> routing", "规则 1–2 · <strong>精密光学件</strong>与<strong>湿滑斜坡</strong>禁行约束", "0:00"],
-        [2.0, "Rules 3–4 · <strong>Urgent time</strong> vs <strong>Zero-fall safety</strong>", "规则 3–4 · <strong>加急时限</strong>与<strong>零跌倒安全</strong>权衡", "0:02"],
-        [4.0, "Rule 5 · <strong>Blocked-ramp conflict</strong> → JSON validator + RCSP", "规则 5 · <strong>斜坡封堵冲突</strong> → 确定性校验器兜底", "0:04"],
+        [0.27, "Sim 0.8 s · Ramp <strong>barricaded</strong> + <strong>5.0 kg torso load</strong>", "仿真 0.8 s · 斜坡入口<strong>设障封堵</strong> + <strong>5.0 kg 躯干负重</strong>", "0:00.3"],
+        [0.58, "Sim 1.7–3.6 s · <strong>D1 → ROBUST</strong> · L2 prunes blocked ramp", "仿真 1.7–3.6 s · <strong>D1 切 ROBUST</strong> · L2 剪枝封闭斜坡", "0:00.6"],
+        [3.36, "Sim 10.1–13.1 s · Commits <strong>ROBUST Fork 0 stair ascent</strong>", "仿真 10.1–13.1 s · <strong>ROBUST 稳健跨越第一段台阶</strong>", "0:03.4"],
       ],
     },
   ];
@@ -287,6 +279,8 @@
 
   const telBar = $("#telemetryBar");
   const telMode = $("#telMode");
+  const telClip = $("#telClip");
+  const telSim = $("#telSim");
   const telKg = $("#telKg");
   const telBranch = $("#telBranch");
   const telD1 = $("#telD1");
@@ -340,15 +334,22 @@
     const scId = scenarios[scenIdx].id;
     const series = telemetryData[scId];
     if (!series) return;
-    const dur = sample.duration || series.duration_s || 6;
-    const frac = Math.max(0, Math.min(1, (sample.currentTime || 0) / Math.max(dur, 0.01)));
-    const idx = Math.min(series.d1.length - 1, Math.floor(frac * series.d1.length));
+    const clipT = Math.max(0, sample.currentTime || 0);
+    const rate = series.playback_rate || 4.0;
+    const simTarget = clipT * rate;
+    const simArr = series.sim_t_s;
+    let idx = 0;
+    for (let i = 0; i < simArr.length; i++) {
+      if (simArr[i] <= simTarget + 1e-6) idx = i;
+      else break;
+    }
 
     const gear = series.gear[idx];
     const hold = series.hold[idx];
     const kg = series.kg[idx];
     const d1 = series.d1[idx];
     const br = series.branch[idx];
+    const simT = simArr[idx] || 0;
 
     if (hold) {
       telMode.textContent = "HOLD → L2";
@@ -360,6 +361,8 @@
       telMode.textContent = "CRUISE (g=0)";
       telMode.className = "tel-mode";
     }
+    if (telClip) telClip.textContent = fmtClockDec(clipT);
+    if (telSim) telSim.textContent = `${simT.toFixed(1)}s (${rate.toFixed(1)}×)`;
     telKg.textContent = `${kg.toFixed(1)} kg`;
     telBranch.textContent = br === 1 ? "10.08° Ramp" : "4×10 cm Stair";
     telD1.textContent = d1.toFixed(2);
@@ -440,8 +443,10 @@
   });
 
   sample.addEventListener("loadedmetadata", () => {
-    sampleSeek.max = String(sample.duration || 6);
-    sampleDur.textContent = fmtClock(sample.duration || 6);
+    if (Number.isFinite(sample.duration) && sample.duration > 0) {
+      sampleSeek.max = String(sample.duration);
+      sampleDur.textContent = fmtClock(sample.duration);
+    }
     updateTelemetry();
   });
   sample.addEventListener("timeupdate", () => {
