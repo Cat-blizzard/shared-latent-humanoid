@@ -166,14 +166,16 @@
             </button>
 
             <div id="aboutScene" hidden>
-              <b>Real 50 Hz closed-loop PhysX joint trajectories</b>
+              <b>Exact 50 Hz Isaac Lab PhysX trajectories</b>
               <p>
-                Frames are rendered on the official 29-DoF Unitree G1 MJCF and exact watertight B1-proc geometry
-                (4×10 cm stairs and parallel 10.08° ramp) directly from recorded Isaac Lab PhysX rollouts (seed s402).
+                Every frame applies exact recorded PhysX world pelvis poses (<code>root_pos_w</code>,
+                <code>root_quat_wxyz</code>) and 29-DoF joint angles (<code>joint_pos</code>) directly to the
+                official Unitree G1 MJCF—with zero synthetic odometry or foot skating.
               </p>
               <p>
-                The 4 phases replay nominal CRUISE flat walking, ROBUST stair ascent, and 5.0 kg loaded ramp traversal
-                with stance-foot-anchored forward kinematics. Physical Unitree G1 hardware transfer is future work.
+                The Hero and Section 01 showcase upright gait-adapted S¹⁵ locomotion on frozen Stage-2 AnyBody P0
+                (flat, 6×16 cm stairs, 5 kg &amp; 7 kg payloads); Section 02 shows the live B1-proc two-fork
+                closed-loop A4 rerouting mission. Physical hardware transfer is future work.
               </p>
               <button id="explainClose">Got it</button>
             </div>
@@ -201,18 +203,18 @@
           </div>
 
           <div class="rail">
-            <div class="stops" role="group" aria-label="Jump to mission phase">
+            <div class="stops" role="group" aria-label="Jump to locomotion phase">
               <button data-frame="0" aria-current="step">
-                <img src="media/stops/0.webp" alt="" /><span>CRUISE · Flat</span>
+                <img src="media/stops/0.webp" alt="" /><span>Flat · 0 kg</span>
               </button>
               <button data-frame="30">
-                <img src="media/stops/1.webp" alt="" /><span>ROBUST · Stairs</span>
+                <img src="media/stops/1.webp" alt="" /><span>Stairs Up</span>
               </button>
               <button data-frame="60">
-                <img src="media/stops/2.webp" alt="" /><span>5 kg · D1 → L2</span>
+                <img src="media/stops/2.webp" alt="" /><span>5 kg Loaded</span>
               </button>
               <button data-frame="90">
-                <img src="media/stops/3.webp" alt="" /><span>Ramp · GOAL</span>
+                <img src="media/stops/3.webp" alt="" /><span>7 kg OOD</span>
               </button>
             </div>
             <div class="track">
@@ -263,9 +265,9 @@
             <a href="#missions">Explore mission benchmarks <svg><use href="#arrow" /></svg></a>
           </div>
           <p class="lede">
-            Recorded 50 Hz closed-loop Isaac Lab PhysX rollouts (seed s402) replayed on the exact B1-proc two-fork
-            course—comparing nominal <strong>CRUISE</strong>, high-clearance <strong>ROBUST</strong> stair ascent,
-            and loaded 10.08° ramp detours without modifying frozen base policy P0.
+            Exact 50 Hz Isaac Lab PhysX world-pose rollouts (1.0× real time, zero foot skating) of the 29-DoF Unitree G1
+            under frozen Stage-2 AnyBody P0 + S¹⁵ latent adaptation across flat ground, 6×16 cm stairs, and 5 kg / 7 kg
+            torso payloads.
           </p>
 
           <div class="lab">
@@ -305,20 +307,20 @@
                 </div>
               </div>
               <div id="cues" role="group" aria-label="Jump to rollout segment">
-                <button data-at="0" data-en="01 · Nominal Flat — CRUISE (0 kg)" data-cn="01 · 空载平地巡航 — CRUISE (0 kg)" aria-pressed="true">
-                  <i aria-hidden="true"></i><span>01 · Nominal Flat — CRUISE (0 kg)</span><small>0:00</small>
+                <button data-at="0" data-en="01 · Flat Walking (0.45 m/s) — 0 kg" data-cn="01 · 空载平地巡航 (0.45 m/s) — 0 kg" aria-pressed="true">
+                  <i aria-hidden="true"></i><span>01 · Flat Walking (0.45 m/s) — 0 kg</span><small>0:00</small>
                 </button>
-                <button data-at="6" data-en="02 · 4×10 cm Stairs — ROBUST (0 kg)" data-cn="02 · 4×10 cm 台阶攀爬 — ROBUST (0 kg)">
-                  <i aria-hidden="true"></i><span>02 · 4×10 cm Stairs — ROBUST (0 kg)</span><small>0:06</small>
+                <button data-at="6" data-en="02 · Stair Ascent (6×16 cm) — 0 kg" data-cn="02 · 台阶攀爬 (6×16 cm) — 0 kg">
+                  <i aria-hidden="true"></i><span>02 · Stair Ascent (6×16 cm) — 0 kg</span><small>0:06</small>
                 </button>
-                <button data-at="12" data-en="03 · 10.08° Ramp — CRUISE (0 kg)" data-cn="03 · 10.08° 空载斜坡 — CRUISE (0 kg)">
-                  <i aria-hidden="true"></i><span>03 · 10.08° Ramp — CRUISE (0 kg)</span><small>0:12</small>
+                <button data-at="12" data-en="03 · Stair Descent (6×16 cm) — 0 kg" data-cn="03 · 台阶下行 (6×16 cm) — 0 kg">
+                  <i aria-hidden="true"></i><span>03 · Stair Descent (6×16 cm) — 0 kg</span><small>0:12</small>
                 </button>
-                <button data-at="18" data-en="04 · 2.5 kg Payload — ROBUST Ramp" data-cn="04 · 2.5 kg 躯干负重 — ROBUST 斜坡">
-                  <i aria-hidden="true"></i><span>04 · 2.5 kg Payload — ROBUST Ramp</span><small>0:18</small>
+                <button data-at="18" data-en="04 · Loaded Traversal — 5.0 kg Payload" data-cn="04 · 负重下阶稳态行走 — 5.0 kg 负载">
+                  <i aria-hidden="true"></i><span>04 · Loaded Traversal — 5.0 kg Payload</span><small>0:18</small>
                 </button>
-                <button data-at="24" data-en="05 · 5.0 kg Detour — ROBUST + L2 Ramp" data-cn="05 · 5.0 kg 重载改道 — ROBUST + L2 斜坡">
-                  <i aria-hidden="true"></i><span>05 · 5.0 kg Detour — ROBUST + L2 Ramp</span><small>0:24</small>
+                <button data-at="24" data-en="05 · OOD Heavy Payload — 7.0 kg" data-cn="05 · 超分布重载行走 — 7.0 kg 负载">
+                  <i aria-hidden="true"></i><span>05 · OOD Heavy Payload — 7.0 kg</span><small>0:24</small>
                 </button>
               </div>
               <p id="simHint">Select a rollout segment to jump directly to that terrain &amp; payload condition.</p>
