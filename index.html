@@ -8,7 +8,7 @@
       name="description"
       content="A 50 Hz coordination layer linking a frozen 29-DoF Unitree G1 locomotion policy to an event-driven mission planner via a shared S^15 hypersphere."
     />
-    <meta name="theme-color" content="#f7f8f5" />
+    <meta name="theme-color" content="#ffffff" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Capability-Aware Humanoid Locomotion and Mission Planning via Shared Latent Adaptation" />
     <meta
@@ -138,9 +138,9 @@
               <div class="hero-stage" id="heroStage" tabindex="0" aria-label="Interactive Unitree G1 orbital studio viewer. Drag horizontally or use arrow keys to scrub 120 frames.">
                 <!-- Three broad translucent partial geodesic arcs -->
                 <svg class="orbital-arcs" viewBox="0 0 640 620" fill="none" aria-hidden="true">
-                  <path d="M-40 160 C 160 40, 440 30, 680 185" stroke="#9FC9BD" stroke-opacity="0.22" stroke-width="1.6" />
-                  <path d="M-30 430 C 190 540, 460 510, 690 320" stroke="#D88662" stroke-opacity="0.28" stroke-width="1.8" />
-                  <path d="M90 -30 C 260 190, 390 410, 560 640" stroke="#B8D8E2" stroke-opacity="0.16" stroke-width="1.4" stroke-dasharray="6 8" />
+                  <path d="M-40 160 C 160 40, 440 30, 680 185" stroke="#2563EB" stroke-opacity="0.14" stroke-width="1.5" />
+                  <path d="M-30 430 C 190 540, 460 510, 690 320" stroke="#0F172A" stroke-opacity="0.08" stroke-width="1.4" />
+                  <path d="M90 -30 C 260 190, 390 410, 560 640" stroke="#2563EB" stroke-opacity="0.11" stroke-width="1.3" stroke-dasharray="6 8" />
                 </svg>
 
                 <!-- Top floating glass bar -->
@@ -218,8 +218,8 @@
             <div class="ribbon-scroll">
               <div class="ribbon-track">
                 <svg class="ribbon-curve" viewBox="0 0 1000 56" preserveAspectRatio="none" aria-hidden="true">
-                  <path d="M 40 36 C 260 6, 480 54, 720 18 C 825 4, 910 24, 960 28" stroke="#C5D0CD" stroke-width="2.5" fill="none" />
-                  <path id="ribbonGlow" d="M 40 36 C 260 6, 480 54, 720 18 C 825 4, 910 24, 960 28" stroke="#D88662" stroke-width="3.2" fill="none" stroke-linecap="round" />
+                  <path d="M 40 36 C 260 6, 480 54, 720 18 C 825 4, 910 24, 960 28" stroke="#DCE3EE" stroke-width="2.4" fill="none" />
+                  <path id="ribbonGlow" d="M 40 36 C 260 6, 480 54, 720 18 C 825 4, 910 24, 960 28" stroke="#2563EB" stroke-width="3.2" fill="none" stroke-linecap="round" />
                 </svg>
 
                 <div class="ribbon-nodes" id="heroRibbonNodes" role="group" aria-label="Select geodesic probe on ribbon">
@@ -284,10 +284,10 @@
 
                   <svg id="s15OrbitalSvg" viewBox="0 0 460 230" role="img" aria-label="Curved S15 geodesic path with five interactive probe nodes">
                     <defs>
-                      <radialGradient id="orbFill" cx="35%" cy="30%" r="72%">
-                        <stop offset="0%" stop-color="#35546A" stop-opacity="0.7" />
-                        <stop offset="70%" stop-color="#1A2C42" stop-opacity="0.92" />
-                        <stop offset="100%" stop-color="#132031" stop-opacity="1" />
+                      <radialGradient id="orbFill" cx="38%" cy="28%" r="72%">
+                        <stop offset="0%" stop-color="#2563EB" stop-opacity="0.26" />
+                        <stop offset="62%" stop-color="#141925" stop-opacity="0.94" />
+                        <stop offset="100%" stop-color="#0B0D12" stop-opacity="1" />
                       </radialGradient>
                       <filter id="softGlow">
                         <feGaussianBlur stdDeviation="4" result="blur" />
@@ -299,31 +299,31 @@
                     </defs>
 
                     <!-- Subtle Hypersphere Dome Background -->
-                    <circle cx="230" cy="215" r="185" fill="url(#orbFill)" stroke="#55748B" stroke-opacity="0.35" stroke-width="1.2" />
-                    <ellipse cx="230" cy="215" rx="185" ry="52" fill="none" stroke="#9FC9BD" stroke-opacity="0.16" stroke-width="1" stroke-dasharray="5 6" />
+                    <circle cx="230" cy="215" r="185" fill="url(#orbFill)" stroke="#334155" stroke-opacity="0.55" stroke-width="1.2" />
+                    <ellipse cx="230" cy="215" rx="185" ry="52" fill="none" stroke="#94A3B8" stroke-opacity="0.2" stroke-width="1" stroke-dasharray="5 6" />
 
                     <!-- Geodesic Great-Circle Arc Track -->
-                    <path d="M 52 162 Q 230 16 408 128" fill="none" stroke="#55748B" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round" stroke-dasharray="5 7" />
+                    <path d="M 52 162 Q 230 16 408 128" fill="none" stroke="#475569" stroke-opacity="0.65" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="5 7" />
                     <!-- Active Swept Luminous Arc -->
-                    <path id="labArc" d="M 52 162 Q 230 16 408 128" fill="none" stroke="#D88662" stroke-width="4.5" stroke-linecap="round" filter="url(#softGlow)" />
+                    <path id="labArc" d="M 52 162 Q 230 16 408 128" fill="none" stroke="#3B82F6" stroke-width="4.2" stroke-linecap="round" filter="url(#softGlow)" />
 
                     <!-- 5 Clickable Luminous Probe Nodes along the curve -->
                     <g id="svgProbeNodes">
-                      <circle class="svg-node" data-idx="0" cx="52" cy="162" r="7" fill="#9FC9BD" stroke="#172538" stroke-width="2.5" />
-                      <circle class="svg-node" data-idx="1" cx="141" cy="107" r="7" fill="#9FC9BD" stroke="#172538" stroke-width="2.5" />
-                      <circle class="svg-node" data-idx="2" cx="230" cy="80" r="7" fill="#9FC9BD" stroke="#172538" stroke-width="2.5" />
-                      <circle class="svg-node" data-idx="3" cx="319" cy="89" r="7" fill="#9FC9BD" stroke="#172538" stroke-width="2.5" />
-                      <circle class="svg-node" data-idx="4" cx="408" cy="128" r="7" fill="#9FC9BD" stroke="#172538" stroke-width="2.5" />
+                      <circle class="svg-node" data-idx="0" cx="52" cy="162" r="6.8" fill="#93C5FD" stroke="#0B0D12" stroke-width="2.4" />
+                      <circle class="svg-node" data-idx="1" cx="141" cy="107" r="6.8" fill="#93C5FD" stroke="#0B0D12" stroke-width="2.4" />
+                      <circle class="svg-node" data-idx="2" cx="230" cy="80" r="6.8" fill="#93C5FD" stroke="#0B0D12" stroke-width="2.4" />
+                      <circle class="svg-node" data-idx="3" cx="319" cy="89" r="6.8" fill="#93C5FD" stroke="#0B0D12" stroke-width="2.4" />
+                      <circle class="svg-node" data-idx="4" cx="408" cy="128" r="6.8" fill="#93C5FD" stroke="#0B0D12" stroke-width="2.4" />
                     </g>
 
                     <!-- Active Halo & Cursor -->
-                    <circle id="labCursorHalo" cx="319" cy="89" r="16" fill="#D88662" fill-opacity="0.28" />
-                    <circle id="labCursor" cx="319" cy="89" r="8.5" fill="#D88662" stroke="#EDF5F4" stroke-width="2.5" />
+                    <circle id="labCursorHalo" cx="319" cy="89" r="16" fill="#3B82F6" fill-opacity="0.30" />
+                    <circle id="labCursor" cx="319" cy="89" r="8.2" fill="#60A5FA" stroke="#FFFFFF" stroke-width="2.5" />
 
                     <!-- Readable >= 14px Labels -->
-                    <text x="14" y="200" fill="#B8D8E2" font-family="IBM Plex Mono, monospace" font-size="14">0.00 CRUISE</text>
-                    <text x="332" y="168" fill="#9FC9BD" font-family="IBM Plex Mono, monospace" font-size="14">1.00 ROBUST</text>
-                    <text id="labCursorText" x="284" y="60" fill="#EDF5F4" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="600">α = 0.75</text>
+                    <text x="14" y="200" fill="#94A3B8" font-family="IBM Plex Mono, monospace" font-size="14">0.00 CRUISE</text>
+                    <text x="332" y="168" fill="#93C5FD" font-family="IBM Plex Mono, monospace" font-size="14">1.00 ROBUST</text>
+                    <text id="labCursorText" x="284" y="60" fill="#FFFFFF" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="600">α = 0.75</text>
                   </svg>
 
                   <!-- Draggable Scrubber + 5 Pill Stops -->
@@ -377,7 +377,7 @@
 
             <!-- Flowing Curved SVG Divider -->
             <svg class="zone-connector" viewBox="0 0 1200 44" preserveAspectRatio="none" aria-hidden="true">
-              <path d="M 0 22 C 300 44, 620 0, 900 26 C 1040 38, 1130 16, 1200 22" fill="none" stroke="#55748B" stroke-opacity="0.45" stroke-width="1.5" />
+              <path d="M 0 22 C 300 44, 620 0, 900 26 C 1040 38, 1130 16, 1200 22" fill="none" stroke="#334155" stroke-opacity="0.65" stroke-width="1.3" />
             </svg>
 
             <!-- Zone 2: Wide Rounded G1 Rev 1.0 SLERP Triptych -->
@@ -427,7 +427,7 @@
 
             <!-- Flowing Curved SVG Divider -->
             <svg class="zone-connector" viewBox="0 0 1200 44" preserveAspectRatio="none" aria-hidden="true">
-              <path d="M 0 24 C 280 0, 560 44, 880 18 C 1020 8, 1120 32, 1200 20" fill="none" stroke="#9FC9BD" stroke-opacity="0.38" stroke-width="1.5" />
+              <path d="M 0 24 C 280 0, 560 44, 880 18 C 1020 8, 1120 32, 1200 20" fill="none" stroke="#334155" stroke-opacity="0.65" stroke-width="1.3" />
             </svg>
 
             <!-- Zone 3: Connected Unequal Stepped Pillars (34% / 26% / 40% with organic vertical offsets) -->
@@ -464,8 +464,8 @@
 
                 <!-- Curved Connector 1 -> 2 -->
                 <svg class="pillar-link" viewBox="0 0 60 120" fill="none" aria-hidden="true">
-                  <path d="M 4 28 C 34 28, 26 88, 56 88" stroke="#9FC9BD" stroke-width="2" stroke-dasharray="4 5" />
-                  <circle cx="54" cy="88" r="4" fill="#9FC9BD" />
+                  <path d="M 4 28 C 34 28, 26 88, 56 88" stroke="#60A5FA" stroke-opacity="0.7" stroke-width="1.8" stroke-dasharray="4 5" />
+                  <circle cx="54" cy="88" r="4" fill="#60A5FA" />
                 </svg>
 
                 <!-- Pillar 2 (26%, offset +42px) -->
@@ -491,8 +491,8 @@
 
                 <!-- Curved Connector 2 -> 3 -->
                 <svg class="pillar-link" viewBox="0 0 60 120" fill="none" aria-hidden="true">
-                  <path d="M 4 86 C 34 86, 26 40, 56 40" stroke="#D88662" stroke-width="2" stroke-dasharray="4 5" />
-                  <circle cx="54" cy="40" r="4" fill="#D88662" />
+                  <path d="M 4 86 C 34 86, 26 40, 56 40" stroke="#34D399" stroke-opacity="0.75" stroke-width="1.8" stroke-dasharray="4 5" />
+                  <circle cx="54" cy="40" r="4" fill="#34D399" />
                 </svg>
 
                 <!-- Pillar 3 (40%, offset +12px) -->
