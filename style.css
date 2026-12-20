@@ -1279,11 +1279,14 @@ svg {
   border-radius: 16px;
   display: block;
 }
-.turn-story .pose.contain img {
+.turn-story .pose.diagram {
+  background: #ffffff;
+}
+.turn-story .pose.diagram img {
   object-fit: contain;
-  padding: 12px;
-  background: #fff;
-  border: 1px solid #eceff5;
+  padding: 6px;
+  background: #ffffff;
+  border: 1px solid #e6eaf2;
 }
 .step-tag {
   margin-top: 18px;

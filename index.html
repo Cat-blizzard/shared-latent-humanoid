@@ -400,8 +400,12 @@
 
             <div class="turn-story">
               <article>
-                <div class="pose">
-                  <img src="media/renders/sim_g1_cruise_matched.png" alt="Unitree G1 nominal CRUISE gait" loading="lazy" />
+                <div class="pose diagram">
+                  <img
+                    src="media/renders/pillar1_s15_tangent.png"
+                    alt="Schematic of tangent-space adaptation on the unit hypersphere S15 with trust-region cap rho_max = 0.9522 rad and Exp_z(delta_t) mapping from CRUISE to ROBUST"
+                    loading="lazy"
+                  />
                 </div>
                 <div class="step-tag"><span>01</span> Tangent Adapter on S¹⁵</div>
                 <p>
@@ -412,8 +416,12 @@
               </article>
 
               <article>
-                <div class="pose contain">
-                  <img src="media/renders/s15_shaded_sphere.png" alt="Unit hypersphere S15 tangent-space modulation" loading="lazy" />
+                <div class="pose diagram">
+                  <img
+                    src="media/renders/pillar2_d1_monitor.png"
+                    alt="Real 50 Hz s402 causal D1 whitened residual traces for 0 kg nominal versus 5.0 kg load crossing split-conformal thresholds tau_shift = 3.61 and tau_hold = 3.43 over 75 ticks into HOLD"
+                    loading="lazy"
+                  />
                 </div>
                 <div class="step-tag"><span>02</span> Causal D1 Monitor &amp; FSM</div>
                 <p>
@@ -424,8 +432,12 @@
               </article>
 
               <article>
-                <div class="pose">
-                  <img src="media/renders/sim_b1_fork_overview.png" alt="B1-proc two-fork stair and ramp course" loading="lazy" />
+                <div class="pose diagram">
+                  <img
+                    src="media/renders/pillar3_l2_replan.png"
+                    alt="Top-down B1-proc Fork 0 blueprint with real s402 trajectories showing 0 kg CRUISE taking the 4x10 cm stair shortcut versus 5.0 kg pausing at HOLD and detouring via L2 onto the 10.08 deg ramp"
+                    loading="lazy"
+                  />
                 </div>
                 <div class="step-tag"><span>03</span> Event-Driven L2 Replanning</div>
                 <p>
