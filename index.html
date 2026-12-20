@@ -48,7 +48,7 @@
       <symbol id="down" viewBox="0 0 24 24">
         <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m-6-6 6 6 6-6" />
       </symbol>
-      <symbol id="expand" viewBox="0 0 24 24">
+      <symbol id="icon-expand" viewBox="0 0 24 24">
         <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 4H5a1 1 0 0 0-1 1v4m11-5h4a1 1 0 0 1 1 1v4M4 15v4a1 1 0 0 0 1 1h4m11-5v4a1 1 0 0 1-1 1h-4" />
       </symbol>
       <symbol id="chev-l" viewBox="0 0 24 24">
@@ -114,10 +114,10 @@
 
               <div class="hero-authors">
                 <p class="author-list">
-                  Xincheng Jiang · Duo Liu · Zexi Zhang · Han Liu · Hongwei Liu · Shilong Sun<sup>*</sup>
+                  Xincheng&nbsp;Jiang<sup>*</sup> · Duo&nbsp;Liu<sup>*</sup> · Zexi&nbsp;Zhang<sup>*</sup> · Han&nbsp;Liu<sup>*</sup> · Hongwei&nbsp;Liu<sup>*</sup> · Shilong&nbsp;Sun<sup>†</sup>
                 </p>
                 <p class="affil-line">
-                  Harbin Institute of Technology &nbsp;·&nbsp; arXiv Preprint 2026 &nbsp;·&nbsp;
+                  Harbin Institute of Technology &nbsp;·&nbsp; <sup>*</sup>Equal contribution &nbsp;·&nbsp; <sup>†</sup>Corresponding author:
                   <a href="mailto:sunshilong@hit.edu.cn">sunshilong@hit.edu.cn</a>
                 </p>
               </div>
@@ -211,8 +211,8 @@
           <!-- Curved 5-Node Bézier Geodesic Phase Ribbon -->
           <div class="phase-ribbon-shell" aria-label="Geodesic S15 five-probe ribbon">
             <div class="ribbon-header">
-              <span class="ribbon-kicker">S¹⁵ GEODESIC PHASE RIBBON · PAPER 2 3-SEED PROBES</span>
-              <span class="ribbon-live" id="ribbonSummary">α = 0.75 · Stair sweet spot · 94.4% (0 kg) · 8.08 cm clearance · CoT 0.591</span>
+              <span class="ribbon-kicker">S¹⁵ GEODESIC PHASE RIBBON · PAPER 2 3-SEED PROBES (FLAT RADIUS)</span>
+              <span class="ribbon-live" id="ribbonSummary">α = 0.75 · Stair sweet spot · 94.4% (0 kg) · 8.08 cm flat clearance · Flat CoT 0.591</span>
             </div>
 
             <div class="ribbon-scroll">
@@ -279,7 +279,7 @@
                 <div class="curve-card">
                   <div class="curve-head">
                     <span class="mono-sm">Exp<sub>z₀</sub>(α δ<sub>t</sub>) · ‖δ<sub>t</sub>‖ ≤ 0.9522 rad</span>
-                    <span class="mono-sm signal-txt" id="labGeoVal">α = 0.75 · 0.210 rad</span>
+                    <span class="mono-sm signal-txt" id="labGeoVal">α = 0.75 · 0.210 rad (flat)</span>
                   </div>
 
                   <svg id="s15OrbitalSvg" viewBox="0 0 460 230" role="img" aria-label="Curved S15 geodesic path with five interactive probe nodes">
@@ -355,14 +355,14 @@
                       <span class="m-sub">32.6% → 81.2% monotonic</span>
                     </div>
                     <div class="m-tile">
-                      <span class="m-lbl">Swing Clearance</span>
+                      <span class="m-lbl">Flat Swing Clearance</span>
                       <strong class="data-value" id="mClr">8.08 cm</strong>
-                      <span class="m-sub">5.60 → 9.76 cm smooth</span>
+                      <span class="m-sub">5.60 → 9.76 cm monotonic</span>
                     </div>
                     <div class="m-tile">
-                      <span class="m-lbl">Flat CoT / Radius</span>
+                      <span class="m-lbl">Flat CoT / Flat Radius</span>
                       <strong class="data-value ice-txt" id="mCot">0.591</strong>
-                      <span class="m-sub" id="sCot">0.210 rad · 100% flat pass</span>
+                      <span class="m-sub" id="sCot">0.210 rad (flat) · 100.0% flat pass</span>
                     </div>
                   </div>
 
@@ -451,7 +451,7 @@
                     type="button"
                     class="pillar-capsule"
                     data-zoom-src="media/renders/pillar1_s15_tangent.png"
-                    data-zoom-cap="L1 · Tangent Adapter on S¹⁵ — 144,656-param MLP predicts a bounded tangent step on T_z S¹⁵ and maps back via Exp_z(δ_t) without editing frozen 2.09M-param P0."
+                    data-zoom-cap="L1 · Tangent Adapter on S¹⁵ — 144,656-param MLP predicts a bounded tangent step on the tangent space at z ∈ S¹⁵ (‖δt‖ ≤ 0.9522 rad) and maps back via Exp(δt) without editing frozen 2.09M-param P0."
                   >
                     <img src="media/renders/pillar1_s15_tangent.png" alt="Unit hypersphere S15 tangent-space modulation diagram" width="960" height="600" />
                   </button>
@@ -472,13 +472,13 @@
                 <article class="pillar-node p-w2">
                   <div class="pillar-head">
                     <span class="pillar-code mint-code">D1</span>
-                    <span class="pillar-metric">τ<sub>shift</sub> = 3.61 · τ<sub>hold</sub> = 3.43</span>
+                    <span class="pillar-metric">s402 flat C: τ<sub>shift</sub> 3.61 · R: τ<sub>hold</sub> 3.43</span>
                   </div>
                   <button
                     type="button"
                     class="pillar-capsule"
                     data-zoom-src="media/renders/pillar2_d1_monitor.png"
-                    data-zoom-cap="D1 · Causal Proprioceptive Residual Monitor — Real 50 Hz s402 whitened residuals for 0 kg nominal vs 5.0 kg load crossing four-regime split-conformal thresholds into HOLD."
+                    data-zoom-cap="D1 · Causal Proprioceptive Residual Monitor — Real 50 Hz s402 whitened residuals for 0 kg nominal vs 5.0 kg load crossing four-regime split-conformal thresholds (s402 flat CRUISE shift threshold 3.61; flat ROBUST hold threshold 3.43) into HOLD."
                   >
                     <img src="media/renders/pillar2_d1_monitor.png" alt="Real 50 Hz s402 causal D1 whitened residual monitor traces" width="960" height="600" />
                   </button>
@@ -548,8 +548,8 @@
               <button class="theater-play" id="simPlay" type="button" aria-label="Play simulation">
                 <svg><use href="#play" /></svg>
               </button>
-              <button class="theater-expand" id="expand" type="button" aria-label="Expand video fullscreen">
-                <svg><use href="#expand" /></svg>
+              <button class="theater-expand" id="simExpand" type="button" aria-label="Expand video fullscreen">
+                <svg><use href="#icon-expand" /></svg>
               </button>
             </div>
 
@@ -656,7 +656,7 @@
               <div class="comp-card base-comp">
                 <span class="comp-kicker">Strongest Fixed-Mode Baseline · Always-ROBUST (A9)</span>
                 <div class="comp-value-row">
-                  <strong class="comp-num">68.8%</strong>
+                  <strong class="comp-num">68.75%</strong>
                   <span class="comp-frac">264 / 384 paired episodes</span>
                 </div>
                 <p>3-seed SD ±14.32 pp · Loaded success 61.50% · Paired unloaded CoT 0.835</p>
@@ -665,7 +665,7 @@
               <div class="comp-card proposed-comp">
                 <span class="comp-kicker">Proposed · Shared-Latent Coordination (A4)</span>
                 <div class="comp-value-row">
-                  <strong class="comp-num">81.5%</strong>
+                  <strong class="comp-num">81.51%</strong>
                   <span class="comp-frac">313 / 384 paired episodes</span>
                 </div>
                 <p>3-seed SD ±6.64 pp · Loaded success 78.62% · Paired unloaded CoT 0.678</p>
@@ -697,14 +697,14 @@
             <div class="table-top-bar">
               <h3>Audited Benchmark Tables</h3>
               <div class="study-pills" id="studies" role="tablist" aria-label="Select audited benchmark table">
-                <button type="button" role="tab" aria-selected="true">S¹⁵ SLERP Probes</button>
-                <button type="button" role="tab" aria-selected="false">Confirmatory (P1–P3)</button>
-                <button type="button" role="tab" aria-selected="false">Attribution (A9_L2)</button>
-                <button type="button" role="tab" aria-selected="false">10-Model LLMs</button>
+                <button type="button" id="study-tab-0" role="tab" aria-selected="true" aria-controls="result" tabindex="0">S¹⁵ SLERP Probes</button>
+                <button type="button" id="study-tab-1" role="tab" aria-selected="false" aria-controls="result" tabindex="-1">Confirmatory (P1–P3)</button>
+                <button type="button" id="study-tab-2" role="tab" aria-selected="false" aria-controls="result" tabindex="-1">Attribution (A9_L2)</button>
+                <button type="button" id="study-tab-3" role="tab" aria-selected="false" aria-controls="result" tabindex="-1">10-Model LLMs</button>
               </div>
             </div>
 
-            <div class="rounded-table-card" id="result" aria-live="polite"></div>
+            <div class="rounded-table-card" id="result" role="tabpanel" aria-labelledby="study-tab-0" tabindex="0" aria-live="polite"></div>
           </div>
         </div>
       </section>
@@ -823,18 +823,20 @@
                 <details>
                   <summary>What does S¹⁵ interpolation change?</summary>
                   <p>
-                    Sweeping <code>α ∈ [0, 1]</code> along the geodesic <code>Exp<sub>z₀</sub>(α δ<sub>t</sub>)</code>
-                    smoothly increases flat swing-foot clearance from <strong>5.60 cm</strong> to <strong>9.76 cm</strong>,
-                    peaking unloaded 10 cm stairs at <strong>94.4%</strong> (<code>α = 0.75</code>) and 4 kg stairs at
-                    <strong>81.2%</strong> (<code>α = 1.00</code>).
+                    Sweeping <code>α ∈ {0.00, 0.25, 0.50, 0.75, 1.00}</code> along the geodesic
+                    <code>Exp<sub>z₀</sub>(α δ<sub>t</sub>)</code> on ambient 15-D <code>S¹⁵</code> monotonically
+                    increases flat swing-foot clearance from <strong>5.60 cm</strong> to <strong>9.76 cm</strong>
+                    across all five sampled probes, peaking unloaded 10 cm stairs at <strong>94.4%</strong>
+                    (<code>α = 0.75</code>) and 4 kg stairs at <strong>81.2%</strong> (<code>α = 1.00</code>).
                   </p>
                 </details>
                 <details>
                   <summary>What triggers L2 replanning?</summary>
                   <p>
                     The causal five-head D1 monitor whitens 64-D proprioceptive residuals without force sensors. After
-                    75 ticks (1.50 s) above <code>τ<sub>hold</sub> = 3.43</code> off stairs/inclines, the FSM enters
-                    HOLD and escalates to exact Pareto-RCSP (&lt; 1 ms) or one of ten interchangeable LLMs.
+                    75 ticks (1.50 s) above the per-seed, four-regime conformal threshold <code>τ<sub>hold</sub></code>
+                    (e.g., 3.43 on flat ROBUST for <code>s402</code>) off stairs/inclines, the FSM enters HOLD and
+                    escalates to exact Pareto-RCSP (&lt; 1 ms) or one of ten interchangeable LLMs.
                   </p>
                 </details>
                 <details>

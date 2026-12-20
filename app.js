@@ -63,8 +63,8 @@
       stair4: 32.6,
       clrCm: 5.6,
       flatCot: 0.552,
-      tag: "CRUISE ANCHOR · LOWEST NOMINAL COT (0.552)",
-      note: "At α = 0.00, the policy executes pure energy-efficient CRUISE (5.60 cm clearance, lowest unloaded CoT 0.552 on flat probes) with 100.0% flat pass, but low foot clearance limits 10 cm stairs to 34.7%.",
+      tag: "CRUISE ANCHOR · FLAT COT 0.552 (5.60 CM CLEARANCE)",
+      note: "At α = 0.00, the policy executes pure nominal CRUISE (5.60 cm flat clearance, flat CoT 0.552 vs 0.708 at ROBUST) with 100.0% flat pass, while low foot clearance limits 10 cm stairs to 34.7%.",
     },
     {
       alpha: "0.25",
@@ -91,8 +91,8 @@
       stair4: 58.3,
       clrCm: 6.61,
       flatCot: 0.534,
-      tag: "BALANCED MIDPOINT · 0.534 FLAT COT",
-      note: "At the geodesic midpoint (0.137 rad), flat CoT hits 0.534 with 100.0% completion while swing clearance rises smoothly to 6.61 cm and 4 kg loaded stairs reach 58.3%.",
+      tag: "BALANCED MIDPOINT · LOWEST FLAT PROBE COT (0.534)",
+      note: "At the geodesic midpoint (0.137 rad flat radius), flat probe CoT reaches its minimum (0.534) with 100.0% completion while flat clearance rises to 6.61 cm and 4 kg stairs reach 58.3%.",
     },
     {
       alpha: "0.75",
@@ -158,7 +158,7 @@
     // Hero Ribbon
     ribbonNodes.forEach((btn, i) => btn.setAttribute("aria-pressed", String(i === idx)));
     if (ribbonSummary) {
-      ribbonSummary.textContent = `α = ${p.alpha} · ${p.label} · ${p.stair0.toFixed(1)}% (0 kg) · ${p.clrCm.toFixed(2)} cm clearance · CoT ${p.flatCot.toFixed(3)}`;
+      ribbonSummary.textContent = `α = ${p.alpha} · ${p.label} · ${p.stair0.toFixed(1)}% (0 kg) · ${p.clrCm.toFixed(2)} cm flat clearance · Flat CoT ${p.flatCot.toFixed(3)}`;
     }
     if (ribbonGlow) {
       const len = ribbonGlow.getTotalLength ? ribbonGlow.getTotalLength() : 1000;
@@ -196,14 +196,14 @@
       lbl.textContent = `α = ${p.alpha}`;
     }
 
-    $("#labGeoVal").textContent = `α = ${p.alpha} · ${p.geoRad} rad`;
+    $("#labGeoVal").textContent = `α = ${p.alpha} · ${p.geoRad} rad (flat)`;
     $("#labTag").textContent = p.tag;
     $("#mStair0").textContent = `${p.stair0.toFixed(1)}%`;
     $("#sStair0").textContent = `${p.stair0Sd} SD · Stair CoT ${p.stair0Cot}`;
     $("#mStair4").textContent = `${p.stair4.toFixed(1)}%`;
     $("#mClr").textContent = `${p.clrCm.toFixed(2)} cm`;
     $("#mCot").textContent = p.flatCot.toFixed(3);
-    $("#sCot").textContent = `${p.geoRad} rad · 100.0% flat pass`;
+    $("#sCot").textContent = `${p.geoRad} rad (flat) · 100.0% flat pass`;
     $("#labNote").textContent = p.note;
 
     tripOverlays.forEach((el) => {
@@ -390,7 +390,7 @@
     { threshold: 0.3 },
   ).observe(sim);
 
-  const expandBtn = $("#expand");
+  const expandBtn = $("#simExpand");
   expandBtn.addEventListener("click", () => {
     feature.src = sim.currentSrc || sim.src;
     feature.poster = sim.poster;
@@ -425,9 +425,9 @@
   const tabs = [
     {
       title: "S¹⁵ Geodesic SLERP Probe Sweep (3 Seeds · n = 144 Envs / Cell)",
-      lead: "Zero-retraining spherical linear interpolation along Exp_{z₀}(α δ_t) between CRUISE (α = 0.00) and ROBUST (α = 1.00). Highlighted row α = 0.75 achieves peak unloaded 10 cm stair completion with lower CoT than α = 1.00.",
-      footnote: "All 5 stops achieve 100.0% ± 0.0% unloaded flat completion. On level ground (1,600 pts/seed), TwoNN (4.82 ± 0.13) and PCA PR (4.94 ± 0.20) estimate local dimension near 4.8 with decoder Spearman ρ_S = 0.9821.",
-      headers: ["SLERP α", "Geodesic Radius", "0 kg 10 cm Stairs", "4 kg 10 cm Stairs", "Swing Clearance", "Flat CoT"],
+      lead: "Zero-retraining spherical linear interpolation along Exp<sub>z₀</sub>(α δ<sub>t</sub>) on ambient 15-D S¹⁵ between CRUISE (α = 0.00) and ROBUST (α = 1.00). Highlighted row α = 0.75 achieves peak unloaded 10 cm stair completion with lower CoT than α = 1.00.",
+      footnote: "All 5 stops achieve 100.0% ± 0.0% unloaded flat completion; geodesic radii shown are flat 0 kg probes (0 kg stair radii: 0.001 / 0.064 / 0.128 / 0.194 / 0.266 rad). On level ground (1,600 pts/seed, ambient d = 15), TwoNN (4.82 ± 0.13) and PCA PR (4.94 ± 0.20) estimate local intrinsic dimension near 4.8 with decoder Spearman ρ<sub>S</sub> = 0.9821.",
+      headers: ["SLERP α", "Flat Geo. Radius", "0 kg 10 cm Stairs", "4 kg 10 cm Stairs", "Flat Clearance", "Flat CoT"],
       rows: [
         { cls: "", cells: ["α = 0.00 (CRUISE)", "0.001 rad", barHtml(34.7, "34.7% ± 51.4%", "muted"), "32.6% ± 53.0%", "5.60 cm", "0.552"] },
         { cls: "", cells: ["α = 0.25", "0.069 rad", barHtml(56.2, "56.2% ± 48.5%"), "52.1% ± 49.3%", "5.94 cm", "0.538"] },
@@ -456,9 +456,9 @@
     },
     {
       title: "Replanning-Matched Component Attribution (3,840 Runs)",
-      lead: "Paired four-suite study separating dual-mode S¹⁵ adaptation from L2 replanning. A9_L2 and A10b_L2 share A4's exact D1 monitor and L2 replanner.",
-      footnote: "Even with identical L2 replanning, dual-mode A4 cuts paired 0 kg CoT by 16.21% (Standard) and 19.98% (Load Reversal) vs A9_L2, eliminates Standard unloaded false alarms (0 vs 6), and cuts max switching action jump J_sw from 4.07 (A11) to 1.95.",
-      headers: ["Controller", "Standard", "OOD Heavy", "0 kg CoT (A4 Δ)", "J_sw", "FA (HOLD/Replan)", "Recall"],
+      lead: "Paired four-suite study separating dual-mode S¹⁵ adaptation from L2 replanning. A9_L2 and A10b_L2 share A4's exact D1 monitor, A10b_OracleL2 uses a causal oracle, and A11 uses its own D1.",
+      footnote: "Even with identical L2 replanning, dual-mode A4 cuts paired 0 kg CoT by 16.21% (Standard) and 19.98% (Load Reversal) vs A9_L2, eliminates Standard unloaded false alarms (0 vs 6), and cuts max switching action jump J<sub>sw</sub> from 4.07 (A11) to 1.95 across n = 166 matched pairs (A4 lower in 155/166; table column reports all-episode means 4.221 [n=191] vs 1.953 [n=167]).",
+      headers: ["Controller", "Standard", "OOD Heavy", "0 kg CoT (A4 Δ)", "J<sub>sw</sub>", "FA (HOLD/Replan)", "Recall"],
       rows: [
         { cls: "highlight", cells: ["A4 (Proposed)", barHtml(80.73, "80.73 ± 14.4%", "accent"), "90.10 ± 9.4%", "0.680 (Ref.)", "1.953", "0 / 0", "122 / 121"] },
         { cls: "", cells: ["A9_L2 (Always-ROBUST + L2)", barHtml(78.65, "78.65 ± 16.7%"), "77.60 ± 22.9%", "0.810 (−16.21%)", "—", "6 / 6", "110 / 107"] },
@@ -491,8 +491,17 @@
   const studyBtns = $$("#studies [role='tab']");
   const resultBox = $("#result");
 
-  function showStudy(idx) {
-    studyBtns.forEach((b, i) => b.setAttribute("aria-selected", String(i === idx)));
+  function showStudy(idx, moveFocus = false) {
+    studyBtns.forEach((b, i) => {
+      const selected = i === idx;
+      b.setAttribute("aria-selected", String(selected));
+      b.setAttribute("tabindex", selected ? "0" : "-1");
+      if (selected && moveFocus) b.focus();
+    });
+    const activeTab = studyBtns[idx];
+    if (activeTab && activeTab.id) {
+      resultBox.setAttribute("aria-labelledby", activeTab.id);
+    }
     const t = tabs[idx];
     const headHtml = t.headers.map((h) => `<th>${h}</th>`).join("");
     const bodyHtml = t.rows
@@ -511,8 +520,21 @@
     `;
   }
 
-  studyBtns.forEach((b, i) => b.addEventListener("click", () => showStudy(i)));
-  showStudy(0);
+  studyBtns.forEach((b, i) => {
+    b.addEventListener("click", () => showStudy(i, false));
+    b.addEventListener("keydown", (e) => {
+      let next = null;
+      if (e.key === "ArrowRight") next = (i + 1) % studyBtns.length;
+      else if (e.key === "ArrowLeft") next = (i - 1 + studyBtns.length) % studyBtns.length;
+      else if (e.key === "Home") next = 0;
+      else if (e.key === "End") next = studyBtns.length - 1;
+      if (next !== null) {
+        e.preventDefault();
+        showStudy(next, true);
+      }
+    });
+  });
+  showStudy(0, false);
 
   /* ==================== 6. Chapter 04: Scrollable Figure Gallery + Keyboard Zoom Lightbox ==================== */
   const figCarousel = $("#figCarousel");

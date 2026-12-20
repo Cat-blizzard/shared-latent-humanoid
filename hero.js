@@ -42,10 +42,10 @@
     },
     {
       thumb: "media/stops/2.webp",
-      titleEn: "Loaded gait · 5.0 kg torso",
-      titleZh: "5.0 kg 躯干负重稳态",
-      subEn: "Balanced stair adaptation · +17.12 pp loaded success vs A9",
-      subZh: "负重稳态爬阶 · 负重成功率较 A9 提升 +17.12 pp",
+      titleEn: "Loaded descent · 5.0 kg torso",
+      titleZh: "5.0 kg 躯干负重下阶",
+      subEn: "Balanced stair descent · +17.12 pp loaded success vs A9",
+      subZh: "负重稳态下阶 · 负重成功率较 A9 提升 +17.12 pp",
     },
     {
       thumb: "media/stops/3.webp",
