@@ -58,7 +58,6 @@
       <nav aria-label="Sections" id="links">
         <a href="#top">Overview</a>
         <a href="#simulation">Simulation</a>
-        <a href="#missions">Missions</a>
         <a href="#method">Method</a>
         <a href="#results">Results</a>
         <a href="#cite">Citation</a>
@@ -157,10 +156,10 @@
                 frames resampled from 50 Hz trajectories into a 5.00 s (24 fps) studio loop.
               </p>
               <p>
-                Hero and Section 01 show representative single-seed (<code>s401</code>) supplementary gait-adapted
-                S¹⁵ locomotion rollouts on frozen Stage-2 AnyBody P0; Sections 02–03 show live closed-loop Paper 2
-                (<code>s402</code>) B1-proc coordination and SLERP runs with synchronized D1 telemetry; Section 04
-                reports three-seed (<code>s401–s403</code>) aggregate benchmarks. Hardware transfer is future work.
+                Hero and Section 01 show representative single-seed (<code>s401</code>) upright gait-adapted S¹⁵
+                locomotion rollouts on frozen Stage-2 AnyBody P0''''; Section 02 shows the three-layer architecture and
+                paired upright Unitree G1 Rev 1.0 S¹⁵ geodesic SLERP rollout; Section 03 reports three-seed
+                (<code>s401–s403</code>) Paper 2 aggregate benchmarks. Hardware transfer is future work.
               </p>
               <button id="explainClose">Got it</button>
             </div>
@@ -239,7 +238,7 @@
           <p class="kicker"><b>01</b> In simulation</p>
           <div class="sim-heading">
             <h2 id="simHeading">Adaptation in <strong>motion.</strong></h2>
-            <a href="#missions">See multi-stage missions <svg><use href="#arrow" /></svg></a>
+            <a href="#method">Explore architecture &amp; SLERP <svg><use href="#arrow" /></svg></a>
           </div>
           <p class="lede">
             Representative single-seed (<code>s401</code>) supplementary 1.0× real-time PhysX rollouts (fixed camera
@@ -306,85 +305,10 @@
         </div>
       </section>
 
-      <!-- ==================== CHAPTER 02: DARK SCULPTURAL MISSION THEATRE ==================== -->
-      <section id="missions" class="chapter tinted" aria-labelledby="missionsHeading">
-        <div class="wrap">
-          <p class="kicker"><b>02</b> Multi-stage terrain &amp; semantic missions</p>
-          <h2 id="missionsHeading">Same <em>frozen policy.</em> New <strong>mission.</strong></h2>
-          <p class="lede">
-            Live closed-loop Paper 2 (<code>s402</code>) B1-proc PhysX recordings on frozen P0: head-to-head A0 vs A4
-            under 5 kg load, paired 0 vs 5 kg Load Reversal, unseen asymmetric 2.5 kg left-wrist load, and dynamic ramp
-            closure (ten-model LLM semantic scaling is reported in Section 04 &amp; Fig. 4).
-          </p>
-
-          <div class="theatre" id="robot">
-            <div class="demo-side">
-              <div class="selector" id="objects" aria-label="Mission benchmark suite" role="group"></div>
-              <div class="script">
-                <div class="script-title">
-                  <span class="mono">Decision trace</span>
-                  <div id="lang" class="toggle" role="group" aria-label="Trace language">
-                    <button aria-pressed="true" lang="en">EN</button>
-                    <button aria-pressed="false" lang="zh-Hans">中文</button>
-                  </div>
-                </div>
-                <div id="commands" role="group" aria-label="Replay mission event"></div>
-                <p id="translation">Select an event line to replay that segment.</p>
-              </div>
-              <div class="score">
-                <span id="rate">95.3%</span>
-                <div>
-                  <b id="count">183 / 192 confirmatory trials (3 seeds)</b>
-                  <small id="scoreSub">A4 95.31±4.13% vs A9 71.35%</small>
-                </div>
-              </div>
-            </div>
-
-            <div class="reel">
-              <div class="frame wide" id="theatreFrame">
-                <video id="sample" muted loop playsinline preload="metadata"></video>
-                <button class="player" id="player" aria-label="Play clip">
-                  <svg><use href="#play" /></svg>
-                </button>
-              </div>
-              <div class="scrub">
-                <span id="now">0:00</span>
-                <input id="timeline" type="range" step="0.05" min="0" value="0" aria-label="Seek mission clip" />
-                <span id="duration">--:--</span>
-              </div>
-
-              <!-- Live Synchronized HTML/SVG D1 Telemetry Strip (exact clip + simulation clock & D1 residual) -->
-              <div class="telemetry-bar" id="telemetryBar" hidden>
-                <div class="tel-pills">
-                  <span class="tel-mode" id="telMode">CRUISE (g=0)</span>
-                  <span class="tel-kv">Clip <b id="telClip">0:00.0</b></span>
-                  <span class="tel-kv">Sim <b id="telSim">0.0s (4.0×)</b></span>
-                  <span class="tel-kv">Load <b id="telKg">0.0 kg</b></span>
-                  <span class="tel-kv">Branch <b id="telBranch">4×10 cm Stair</b></span>
-                  <span class="tel-kv">D1 <b id="telD1">0.00</b></span>
-                </div>
-                <div class="tel-spark" aria-label="Live D1 conformal residual trace">
-                  <svg viewBox="0 0 170 34" fill="none">
-                    <line x1="0" y1="22" x2="170" y2="22" stroke="#364158" stroke-width="1" stroke-dasharray="3 3" />
-                    <path id="telSparkPath" d="" stroke="#7ab3ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-                    <circle id="telSparkDot" cx="0" cy="30" r="3.6" fill="#ef6036" stroke="#ffffff" stroke-width="1.4" />
-                  </svg>
-                </div>
-              </div>
-
-              <div class="caption">
-                <span id="theatreCaption">Live closed-loop Paper 2 A4 (s402) B1-proc overview (4.0×).</span>
-                <a href="#results">Full audited tables ↓</a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================== CHAPTER 03: ARCHITECTURE & METHOD ==================== -->
+      <!-- ==================== CHAPTER 02: ARCHITECTURE & METHOD ==================== -->
       <section id="method" class="chapter" aria-labelledby="methodHeading">
         <div class="wrap">
-          <p class="kicker"><b>03</b> Three-layer coordination architecture</p>
+          <p class="kicker"><b>02</b> Three-layer coordination architecture</p>
           <h2 id="methodHeading">How L1 bridges <strong>policy</strong> and <strong>planner.</strong></h2>
           <p class="lede">
             Strict write-authority separation links <strong>L0</strong> (frozen 2.09M-param AnyBody P0),
@@ -552,10 +476,10 @@
         </div>
       </section>
 
-      <!-- ==================== CHAPTER 04: MONUMENTAL RESULTS ==================== -->
+      <!-- ==================== CHAPTER 03: MONUMENTAL RESULTS ==================== -->
       <section id="results" class="chapter tinted" aria-labelledby="resultsHeading">
         <div class="wrap">
-          <p class="kicker"><b>04</b> Results</p>
+          <p class="kicker"><b>03</b> Results</p>
           <h2 id="resultsHeading">Does shared-latent <strong>coordination</strong> help?</h2>
           <p class="lede">
             Across <strong>6,144 confirmatory episodes</strong> (3 seeds, 18,072 total executions across all studies),
@@ -710,10 +634,10 @@
         </div>
       </section>
 
-      <!-- ==================== CHAPTER 05: CITATION & FOOTER ==================== -->
+      <!-- ==================== CHAPTER 04: CITATION & FOOTER ==================== -->
       <section id="cite" class="chapter" aria-labelledby="citeHeading">
         <div class="wrap">
-          <p class="kicker"><b>05</b> Paper &amp; citation</p>
+          <p class="kicker"><b>04</b> Paper &amp; citation</p>
           <div class="cite-head">
             <h2 id="citeHeading">BibTeX<span>.</span></h2>
             <button class="pill" id="copy" aria-live="polite">Copy BibTeX</button>
