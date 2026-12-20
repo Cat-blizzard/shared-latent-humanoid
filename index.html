@@ -2,387 +2,415 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Shared Latent Adaptation · Capability-Aware Humanoid Locomotion &amp; Mission Planning</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Shared Latent Adaptation — Capability-Aware Humanoid Locomotion &amp; Mission Planning</title>
     <meta
       name="description"
-      content="A 50 Hz coordination layer linking a frozen 29-DoF Unitree G1 locomotion policy to an event-driven mission planner via a shared S^15 hypersphere."
+      content="Capability-Aware Humanoid Locomotion and Mission Planning via Shared Latent Adaptation on a frozen 29-DoF Unitree G1 policy over S^15."
     />
-    <meta name="theme-color" content="#ffffff" />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Capability-Aware Humanoid Locomotion and Mission Planning via Shared Latent Adaptation" />
+    <meta property="og:title" content="Capability-Aware Humanoid Locomotion &amp; Mission Planning via Shared Latent Adaptation" />
     <meta
       property="og:description"
-      content="Shared S^15 tangent adaptation, causal proprioceptive monitoring, and event-driven RCSP/LLM replanning on a frozen Unitree G1 policy."
+      content="One frozen 29-DoF Unitree G1 policy linked to event-driven Pareto-RCSP and LLM mission planners through a shared S^15 coordination hypersphere."
     />
-    <meta property="og:image" content="https://cat-blizzard.github.io/shared-latent-humanoid/media/cover.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="media/cover.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="canonical" href="https://cat-blizzard.github.io/shared-latent-humanoid/" />
-    <link rel="icon" href="media/mark.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#F6F3EC" />
+
+    <link rel="icon" type="image/svg+xml" href="media/mark.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="style.css" />
-    <link rel="preload" href="media/hero/0.webp" as="image" />
     <script defer src="hero.js"></script>
     <script defer src="app.js"></script>
   </head>
-  <body>
-    <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <symbol id="play" viewBox="0 0 24 24">
-        <path fill="currentColor" d="M5 4.8a1.5 1.5 0 0 1 2.26-1.3l13 7.2a1.5 1.5 0 0 1 0 2.6l-13 7.2A1.5 1.5 0 0 1 5 19.2Z" />
+
+  <body id="top">
+    <!-- Reusable Icon Symbols -->
+    <svg class="defs" aria-hidden="true">
+      <symbol id="ic-play" viewBox="0 0 24 24">
+        <path d="M7.5 5.2v13.6L19 12 7.5 5.2z" fill="currentColor" />
       </symbol>
-      <symbol id="pause" viewBox="0 0 24 24">
-        <path stroke="currentColor" stroke-width="4" d="M7 4v16M17 4v16" />
+      <symbol id="ic-pause" viewBox="0 0 24 24">
+        <rect x="6.5" y="5" width="4" height="14" rx="1" fill="currentColor" />
+        <rect x="13.5" y="5" width="4" height="14" rx="1" fill="currentColor" />
       </symbol>
-      <symbol id="arrow" viewBox="0 0 24 24">
-        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 4v16m-7-7 7 7 7-7" fill="none" />
+      <symbol id="ic-out" viewBox="0 0 24 24">
+        <path
+          d="M7 17 17 7M9 7h8v8"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="square"
+          stroke-linejoin="miter"
+        />
       </symbol>
-      <symbol id="out" viewBox="0 0 24 24">
-        <path fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" d="M5 19 19 5m-12 0h12v12" />
+      <symbol id="ic-down" viewBox="0 0 24 24">
+        <path
+          d="M12 5v14m0 0-5.5-5.5M12 19l5.5-5.5"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.9"
+          stroke-linecap="square"
+        />
+      </symbol>
+      <symbol id="ic-expand" viewBox="0 0 24 24">
+        <path
+          d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.9"
+          stroke-linecap="square"
+        />
       </symbol>
     </svg>
 
-    <a class="skip" href="#simulation">Skip to demonstrations</a>
+    <a class="skip-link" href="#slerp-lab">Skip to interactive S¹⁵ lab</a>
 
-    <header id="nav">
-      <a class="brand-lockup" href="#top" aria-label="Home">
-        <img src="media/mark.svg" alt="" />
-        <span class="brand-title">Shared Latent Adaptation</span>
-        <span class="brand-sep" aria-hidden="true"></span>
-        <span class="brand-inst">Harbin Institute of Technology</span>
-      </a>
-      <nav aria-label="Sections" id="links">
-        <a href="#top">Overview</a>
-        <a href="#simulation">Simulation</a>
-        <a href="#method">Method</a>
-        <a href="#results">Results</a>
-        <a href="#cite">Citation</a>
-      </nav>
-      <a class="pill small" href="paper/main.pdf" target="_blank" rel="noopener">
-        Paper <svg><use href="#out" /></svg>
-      </a>
-      <button id="menu" aria-controls="links" aria-expanded="false" aria-label="Toggle navigation">
-        <i></i><i></i>
-      </button>
+    <!-- ==================== ARCHITECTURAL MASTHEAD ==================== -->
+    <header class="masthead" id="masthead">
+      <div class="masthead-inner">
+        <a class="brand" href="#top" aria-label="Shared Latent Adaptation Home">
+          <img src="media/mark.svg" alt="" width="28" height="28" />
+          <span class="brand-meta">
+            <strong>Shared Latent Adaptation</strong>
+            <small>HIT · PREPRINT 2026</small>
+          </span>
+        </a>
+
+        <nav class="mast-nav" id="mastNav" aria-label="Page sections">
+          <a href="#overview" class="active">Overview</a>
+          <a href="#slerp-lab">S¹⁵ Lab</a>
+          <a href="#architecture">Architecture</a>
+          <a href="#locomotion">Locomotion</a>
+          <a href="#results">Evidence</a>
+          <a href="#cite">Citation</a>
+        </nav>
+
+        <div class="mast-actions">
+          <a class="btn btn-ink btn-sm" href="paper/main.pdf" target="_blank" rel="noopener">
+            PDF <svg><use href="#ic-out" /></svg>
+          </a>
+          <a class="btn btn-outline btn-sm" href="#cite">BibTeX</a>
+          <button
+            class="mast-toggle"
+            id="mastToggle"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            aria-controls="mastNav"
+          >
+            <span></span><span></span>
+          </button>
+        </div>
+      </div>
     </header>
 
-    <main id="main">
-      <!-- ==================== VIEWPORT-LOCKED STUDIO HERO ==================== -->
-      <section id="top" class="studio" aria-label="Overview">
-        <div class="hero">
-          <div class="mast">
-            <h1>
-              Shared Latent<br />
-              <span class="h1-row">Adaptation<img class="endmark" src="media/mark.svg" alt="" /></span>
+    <main>
+      <!-- ==================== BAND 1: ASYMMETRIC SPLIT-STAGE MONOGRAPH HERO ==================== -->
+      <section class="hero" id="overview" aria-labelledby="paperTitle">
+        <div class="container hero-grid">
+          <!-- Left Editorial Column -->
+          <div class="hero-copy">
+            <div class="eyebrow">
+              <span class="eyebrow-bar" aria-hidden="true"></span>
+              <span>29-DoF Unitree G1 · Frozen Base Policy · S¹⁵ Hypersphere</span>
+            </div>
+
+            <h1 id="paperTitle">
+              Capability-Aware Humanoid Locomotion <em>&amp;</em> Mission Planning via
+              <strong>Shared Latent Adaptation</strong>
             </h1>
-            <p class="subtitle">
-              Capability-Aware Humanoid Locomotion<br />
-              <span>and Mission Planning on a Frozen Policy</span>
+
+            <div class="author-block">
+              <p class="authors">
+                Xincheng Jiang · Duo Liu · Zexi Zhang · Han Liu · Hongwei Liu · Shilong Sun<sup>*</sup>
+              </p>
+              <p class="affil">
+                Harbin Institute of Technology &nbsp;/&nbsp; <span>arXiv Preprint 2026</span>
+                &nbsp;/&nbsp; <span><sup>*</sup>Corresponding: <a href="mailto:sunshilong@hit.edu.cn">sunshilong@hit.edu.cn</a></span>
+              </p>
+            </div>
+
+            <p class="hero-abstract">
+              We connect a frozen 2.09M-parameter whole-body locomotion policy (<strong>L0</strong>) to event-driven
+              exact and LLM mission planners (<strong>L2</strong>) through a single 50 Hz coordination layer
+              (<strong>L1</strong>): a 144,656-parameter tangent adapter on the unit hypersphere
+              <code>S¹⁵</code>, paired with a causal five-head residual dynamics monitor and five-state safety FSM.
             </p>
-            <div class="actions">
-              <a class="pill" href="paper/main.pdf" target="_blank" rel="noopener">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round">
-                  <path d="M6 2.5h8L19.5 8v13.5H4.5v-19z M14 3v5h5 M8.5 12H15.5 M8.5 16h5" />
-                </svg>
-                Read paper
+
+            <div class="hero-cta">
+              <a class="btn btn-vermilion" href="paper/main.pdf" target="_blank" rel="noopener">
+                Read Paper (PDF) <svg><use href="#ic-out" /></svg>
               </a>
-              <a class="pill ghost demos" href="#simulation">
-                <svg><use href="#play" /></svg>
-                Watch demos
+              <a class="btn btn-outline" href="#slerp-lab">
+                Open S¹⁵ Geodesic Lab <svg><use href="#ic-down" /></svg>
               </a>
-            </div>
-          </div>
-
-          <div class="product">
-            <div class="sweep" aria-hidden="true">
-              <svg viewBox="0 0 600 600" fill="none">
-                <circle cx="300" cy="300" r="264" stroke="currentColor" stroke-width="0.85" />
-                <circle cx="300" cy="300" r="278" stroke="currentColor" stroke-width="7" stroke-dasharray="1 6.278" />
-                <circle cx="300" cy="300" r="280" stroke="currentColor" stroke-width="15" stroke-dasharray="1.2 72.1" />
-                <circle
-                  id="arc"
-                  cx="300"
-                  cy="300"
-                  r="264"
-                  stroke="var(--accent)"
-                  stroke-width="1.8"
-                  stroke-linecap="round"
-                  pathLength="1"
-                  stroke-dasharray="0 1"
-                  transform="rotate(-90 300 300)"
-                />
-                <path id="needle" fill="var(--accent)" d="M294 5h12l-6 10Z" />
-              </svg>
+              <button class="btn btn-ghost" id="heroCopyBib" type="button">Copy BibTeX</button>
             </div>
 
-            <button class="stage" aria-label="Zoom in on Unitree G1" aria-pressed="false" id="focus">
-              <span class="pedestal"></span>
-              <canvas
-                id="scene"
-                width="1080"
-                height="810"
-                role="img"
-                aria-label="Simulated Unitree G1 striding cleanly across flat ground, stairs, and 5 kg / 7 kg torso payloads"
-              ></canvas>
-              <noscript><img src="media/hero/42.webp" alt="Unitree G1 ascending stairs on frozen P0" /></noscript>
-              <span class="lens">
-                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-width="1.7">
-                  <circle cx="10" cy="10" r="6.7" />
-                  <path d="m15 15 5.5 5.5M7 10h6" />
-                  <path class="plus" d="M10 7v6" />
-                </svg>
-                <span>Close-up</span>
-              </span>
-            </button>
-
-            <button class="sim-chip" id="aboutBtn" aria-expanded="false" aria-controls="aboutScene">
-              <i></i> Unitree G1 <span>/</span> Isaac Lab PhysX
-              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5">
-                <circle cx="10" cy="10" r="8" />
-                <path d="M10 8v6M10 5v1.4" />
-              </svg>
-            </button>
-
-            <div id="aboutScene" hidden>
-              <b>Exact 50 Hz Isaac Lab PhysX trajectories</b>
-              <p>
-                Every frame applies recorded PhysX world pelvis poses (<code>root_pos_w</code>,
-                <code>root_quat_wxyz</code>) and 29-DoF joint angles (<code>joint_pos</code>) directly onto the
-                official Unitree G1 MJCF—with zero synthetic odometry or foot skating. Hero playback displays 120
-                frames resampled from 50 Hz trajectories into a 5.00 s (24 fps) studio loop.
-              </p>
-              <p>
-                Hero and Section 01 show representative single-seed (<code>s401</code>) upright gait-adapted S¹⁵
-                locomotion rollouts on frozen Stage-2 AnyBody P0''''; Section 02 shows the three-layer architecture and
-                paired upright Unitree G1 Rev 1.0 S¹⁵ geodesic SLERP rollout; Section 03 reports three-seed
-                (<code>s401–s403</code>) Paper 2 aggregate benchmarks. Hardware transfer is future work.
-              </p>
-              <button id="explainClose">Got it</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="timeline">
-          <div class="intent">
-            <div class="micro">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65">
-                <path d="M4 12h4l2.5-6 3 12 2.5-6H20" />
-              </svg>
-              <span id="languageTitle">Locomotion state</span>
-              <button id="translate" lang="zh-Hans" aria-label="Switch language">中文</button>
-            </div>
-            <p id="request">Flat nominal · <strong>0.45 m/s</strong></p>
-            <div class="decision"><i></i><span id="status">Frozen P0 + S¹⁵ adapter · −18.81% paired unloaded CoT.</span></div>
-          </div>
-
-          <div class="transport" role="group" aria-label="Studio playback">
-            <button id="running" aria-label="Pause motion">
-              <svg><use href="#pause" /></svg>
-            </button>
-            <div class="clock"><span id="elapsed">0.00</span><span> / 5.00 s</span></div>
-          </div>
-
-          <div class="rail">
-            <div class="stops" role="group" aria-label="Seek to a locomotion phase">
-              <button data-frame="15" style="--station: 12.6%" aria-current="step">
-                <img src="media/stops/0.webp" alt="" /><span>Flat 0 kg</span>
-              </button>
-              <button data-frame="45" style="--station: 37.8%">
-                <img src="media/stops/1.webp" alt="" /><span>Stairs Up</span>
-              </button>
-              <button data-frame="75" style="--station: 63.0%">
-                <img src="media/stops/2.webp" alt="" /><span>5 kg Load</span>
-              </button>
-              <button data-frame="105" style="--station: 88.2%">
-                <img src="media/stops/3.webp" alt="" /><span>7 kg OOD</span>
-              </button>
-            </div>
-            <div class="track">
-              <div class="rule"></div>
-              <input type="range" id="scrub" min="0" max="119" step="1" value="0" aria-label="Seek through motion" />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================== BYLINE ==================== -->
-      <section class="byline" aria-label="Authors and affiliation">
-        <div class="credits">
-          <div class="authors">
-            <span>Xincheng Jiang<sup>*</sup></span>
-            <span>Duo Liu<sup>*</sup></span>
-            <span>Zexi Zhang<sup>*</sup></span>
-            <span>Han Liu<sup>*</sup></span>
-            <span>Hongwei Liu<sup>*</sup></span>
-            <span>Shilong Sun<sup>†</sup></span>
-          </div>
-          <div class="affiliations">
-            <span>Harbin Institute of Technology</span>
-            <span><code>2024111517@stu.hit.edu.cn</code> · <code>sunshilong@hit.edu.cn</code></span>
-          </div>
-          <div class="notes">
-            <span>* Equal contribution</span>
-            <span>† Corresponding author</span>
-            <span>29-DoF Unitree G1 in Isaac Lab / PhysX · Simulation preprint</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================== CHAPTER 01: SIMULATION REEL ==================== -->
-      <section id="simulation" class="chapter" aria-labelledby="simHeading">
-        <div class="wrap">
-          <p class="kicker"><b>01</b> In simulation</p>
-          <div class="sim-heading">
-            <h2 id="simHeading">Adaptation in <strong>motion.</strong></h2>
-            <a href="#method">Explore architecture &amp; SLERP <svg><use href="#arrow" /></svg></a>
-          </div>
-          <p class="lede">
-            Representative single-seed (<code>s401</code>) supplementary 1.0× real-time PhysX rollouts (fixed camera
-            azimuth) on frozen Stage-2 AnyBody P0 + S¹⁵ adaptation—across nominal &amp; brisk flat walking, brisk
-            6×16 cm stair ascent, and 5 kg / 7 kg loaded stair descent.
-          </p>
-
-          <div class="lab">
-            <div class="screen">
-              <div class="frame">
-                <video
-                  id="simulationFilm"
-                  aria-label="Clean 1.0x real-time Unitree G1 supplementary locomotion reel across flat, stairs, and 5 kg / 7 kg payloads"
-                  muted
-                  playsinline
-                  preload="metadata"
-                  poster="media/simulation.jpg"
-                  src="media/simulation.mp4"
-                ></video>
-                <button class="player" id="simPlay" aria-label="Play simulation">
-                  <svg><use href="#play" /></svg>
-                </button>
-                <button id="expand" aria-label="Expand video" title="Expand video">
-                  <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5" />
-                  </svg>
-                </button>
-              </div>
-              <div class="scrub">
-                <span id="simNow">0:00</span>
-                <input id="simSeek" type="range" step="0.05" min="0" max="30" value="0" aria-label="Seek simulation" />
-                <span id="simDur">0:30</span>
-              </div>
-            </div>
-
-            <div class="playlist">
-              <div class="script-title">
-                <span class="mono">Supplementary s401 rollouts · 1.0× real time</span>
-                <div class="toggle" id="simLang" role="group" aria-label="Cue language">
-                  <button lang="en" aria-pressed="true">EN</button>
-                  <button lang="zh-Hans" aria-pressed="false">中文</button>
-                </div>
-              </div>
-              <div id="cues" role="group" aria-label="Jump to rollout segment">
-                <button data-at="0" data-en="Nominal flat walk · 0.45 m/s (0 kg)" data-cn="平地节能巡航 · 0.45 m/s (0 kg)" aria-pressed="true">
-                  <i aria-hidden="true"></i><span>Nominal flat walk · 0.45 m/s (0 kg)</span><small>0:00</small>
-                </button>
-                <button data-at="6" data-en="Brisk flat walk · 0.60 m/s (0 kg)" data-cn="平地快速行进 · 0.60 m/s (0 kg)">
-                  <i aria-hidden="true"></i><span>Brisk flat walk · 0.60 m/s (0 kg)</span><small>0:06</small>
-                </button>
-                <button data-at="12" data-en="Brisk stair ascent · 0.60 m/s (6×16 cm)" data-cn="快速登阶 · 0.60 m/s (6×16 cm)">
-                  <i aria-hidden="true"></i><span>Brisk stair ascent · 0.60 m/s (6×16 cm)</span><small>0:12</small>
-                </button>
-                <button data-at="18" data-en="Loaded stair descent · 5.0 kg torso (6×16 cm)" data-cn="5.0 kg 躯干负重 · 6×16 cm 下阶">
-                  <i aria-hidden="true"></i><span>Loaded stair descent · 5.0 kg torso (6×16 cm)</span><small>0:18</small>
-                </button>
-                <button data-at="24" data-en="Heavy stair descent · 7.0 kg torso (6×16 cm)" data-cn="7.0 kg 重载 · 6×16 cm 下阶">
-                  <i aria-hidden="true"></i><span>Heavy stair descent · 7.0 kg torso (6×16 cm)</span><small>0:24</small>
-                </button>
-              </div>
-              <p id="simHint">Select a line to jump directly to that 1.0× real-time PhysX segment.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================== CHAPTER 02: ARCHITECTURE & METHOD ==================== -->
-      <section id="method" class="chapter" aria-labelledby="methodHeading">
-        <div class="wrap">
-          <p class="kicker"><b>02</b> Three-layer coordination architecture</p>
-          <h2 id="methodHeading">How L1 bridges <strong>policy</strong> and <strong>planner.</strong></h2>
-          <p class="lede">
-            Strict write-authority separation links <strong>L0</strong> (frozen 2.09M-param AnyBody P0),
-            <strong>L1</strong> (50 Hz S¹⁵ tangent adapter + D1 residual monitor + five-state FSM), and
-            <strong>L2</strong> (event-driven Pareto-RCSP or zero-shot LLM planner).
-          </p>
-
-          <div class="story" id="loop">
-            <div class="story-heading">
-              <h3>One shared <strong>S¹⁵ hypersphere</strong> · Three coordinated pillars</h3>
-              <span class="mono">50 Hz · 29-DoF Unitree G1 · Zero base-weight edits</span>
-            </div>
-
-            <div class="turn-story">
-              <article>
-                <div class="pose diagram">
-                  <img
-                    src="media/renders/pillar1_s15_tangent.png"
-                    alt="Schematic of tangent-space adaptation on the unit hypersphere S15 with trust-region cap rho_max = 0.9522 rad and Exp_z(delta_t) mapping from CRUISE to ROBUST"
-                    loading="lazy"
-                  />
-                </div>
-                <div class="step-tag"><span>01</span> Tangent Adapter on S¹⁵</div>
-                <p>
-                  A <b>144,656-param MLP</b> predicts a tangent step on <b>T<sub>z</sub>S¹⁵</b>, clips its geodesic
-                  norm at <b>ρ<sub>max</sub> = 0.9522 rad</b>, and maps back via Exp<sub>z</sub>(δ<sub>t</sub>) to
-                  modulate between efficient <b>CRUISE</b> and high-clearance <b>ROBUST</b> without editing P0.
-                </p>
-              </article>
-
-              <article>
-                <div class="pose diagram">
-                  <img
-                    src="media/renders/pillar2_d1_monitor.png"
-                    alt="Real 50 Hz s402 causal D1 whitened residual traces for 0 kg nominal versus 5.0 kg load crossing split-conformal thresholds tau_shift = 3.61 and tau_hold = 3.43 over 75 ticks into HOLD"
-                    loading="lazy"
-                  />
-                </div>
-                <div class="step-tag"><span>02</span> Causal D1 Monitor &amp; FSM</div>
-                <p>
-                  A <b>five-head nominal ensemble</b> predicts 64-D proprioception s<sub>t+1</sub> without force
-                  sensors. Variance-equalized <b>0.10 s / 1.50 s</b> signed residuals are Ledoit–Wolf whitened and
-                  scored against four-regime split-conformal quantiles (<b>τ<sub>shift</sub>, τ<sub>hold</sub></b>).
-                </p>
-              </article>
-
-              <article>
-                <div class="pose diagram">
-                  <img
-                    src="media/renders/pillar3_l2_replan.png"
-                    alt="Top-down B1-proc Fork 0 blueprint with real s402 trajectories showing 0 kg CRUISE taking the 4x10 cm stair shortcut versus 5.0 kg pausing at HOLD and detouring via L2 onto the 10.08 deg ramp"
-                    loading="lazy"
-                  />
-                </div>
-                <div class="step-tag"><span>03</span> Event-Driven L2 Replanning</div>
-                <p>
-                  After <b>75 ticks (1.50 s)</b> above τ<sub>hold</sub> off stairs/inclines, the FSM enters
-                  <b>HOLD</b> and escalates to <b>L2</b>—swapping exact <b>Pareto-RCSP (&lt; 1 ms)</b> with ten local
-                  or cloud LLMs behind a deterministic validator and RCSP fallback.
-                </p>
-              </article>
-            </div>
-          </div>
-
-          <!-- Live Zero-Retraining S^15 Geodesic SLERP Triptych -->
-          <div class="slerp-stage" id="slerpDemo">
-            <div class="slerp-head">
+            <!-- Architectural 3-Column Headline Ledger -->
+            <dl class="hero-ledger" aria-label="Headline experimental results">
               <div>
-                <span class="mono">Continuous S¹⁵ Geodesic SLERP · Locked Studio Camera · 1.0× Real Time</span>
-                <h3>One frozen policy, <strong>smooth clearance shaping</strong> from α = 0 to 1.</h3>
+                <dt>Confirmatory Success</dt>
+                <dd class="num-accent">81.5%</dd>
+                <dd class="ledger-note">vs 68.8% Always-ROBUST A9 (+12.76 pp, p = 0.00010)</dd>
               </div>
-              <button class="pill small" id="slerpPlay" aria-label="Pause SLERP demo">Pause</button>
+              <div>
+                <dt>Paired Unloaded CoT</dt>
+                <dd class="num-teal">−18.8%</dd>
+                <dd class="ledger-note">0.678 vs 0.835 at 0 kg (n = 92 matched pairs)</dd>
+              </div>
+              <div>
+                <dt>Base Weight Edits</dt>
+                <dd>0</dd>
+                <dd class="ledger-note">2.09M frozen P0 · 0 mid-stride flips in 6,144 runs</dd>
+              </div>
+            </dl>
+          </div>
+
+          <!-- Right Interactive Coordinate-Framed Specimen Stage -->
+          <div class="specimen-stage">
+            <div class="specimen-topbar">
+              <span class="mono">G1-29DOF · 50 HZ PHYSX</span>
+              <div class="specimen-controls">
+                <button class="chip-btn" id="heroZoom" type="button" aria-pressed="false">Close-up</button>
+                <button class="chip-btn" id="heroLang" type="button">中文</button>
+                <button class="chip-btn" id="heroAboutBtn" type="button" aria-expanded="false" aria-controls="heroAboutPanel">Provenance</button>
+              </div>
             </div>
-            <div class="slerp-frame">
+
+            <div class="specimen-viewport" id="specimenViewport">
+              <!-- Engineering corner crosshairs -->
+              <span class="tick tl" aria-hidden="true"></span>
+              <span class="tick tr" aria-hidden="true"></span>
+              <span class="tick bl" aria-hidden="true"></span>
+              <span class="tick br" aria-hidden="true"></span>
+
+              <canvas id="scene" width="960" height="720" aria-label="Interactive 120-frame Unitree G1 50 Hz PhysX specimen viewer. Drag horizontally to scrub."></canvas>
+              <noscript><img src="media/hero/42.webp" alt="Unitree G1 ascending stairs on frozen P0" /></noscript>
+
+              <div class="specimen-hud-bottom">
+                <button class="play-sq" id="heroPlay" type="button" aria-label="Pause specimen loop">
+                  <svg><use href="#ic-pause" /></svg>
+                </button>
+                <input id="heroScrub" type="range" min="0" max="119" step="1" value="0" aria-label="Scrub 120-frame PhysX loop" />
+                <span class="mono frame-counter" id="heroCounter">001 / 120</span>
+              </div>
+
+              <!-- Provenance Drawer -->
+              <div class="provenance-drawer" id="heroAboutPanel" hidden>
+                <div class="prov-head">
+                  <strong>Exact 50 Hz Isaac Lab PhysX Trajectories</strong>
+                  <button type="button" id="heroAboutClose" aria-label="Close provenance">×</button>
+                </div>
+                <p>
+                  Every frame renders recorded PhysX pelvis poses (<code>root_pos_w</code>, <code>root_quat_wxyz</code>)
+                  and 29-DoF joint angles directly onto Unitree G1 meshes with zero synthetic odometry or foot skating.
+                </p>
+                <p>
+                  This specimen viewer and the Locomotion Filmstrip show upright single-seed (<code>s401</code>)
+                  gait-adapted S¹⁵ rollouts on frozen <code>P0''''</code>; the S¹⁵ Lab video shows paired upright
+                  Unitree G1 Rev 1.0 geodesic SLERP; quantitative benchmark metrics report three-seed
+                  (<code>s401–s403</code>) Paper 2 aggregates. Hardware transfer is future work.
+                </p>
+              </div>
+            </div>
+
+            <!-- Live State Caption -->
+            <div class="specimen-readout">
+              <span class="state-badge" id="heroPhaseBadge">01 · FLAT CRUISE</span>
+              <p id="heroPhaseDesc">Nominal flat walk at 0.45 m/s · Frozen P0 + S¹⁵ adapter (−18.81% paired unloaded CoT).</p>
+            </div>
+
+            <!-- 4-Regime Rectangular Selector Strip -->
+            <div class="regime-strip" id="heroRegimes" role="group" aria-label="Select locomotion regime">
+              <button type="button" data-frame="12" aria-pressed="true">
+                <span class="mono">01</span>
+                <strong>Flat 0.45 m/s</strong>
+              </button>
+              <button type="button" data-frame="42" aria-pressed="false">
+                <span class="mono">02</span>
+                <strong>6×16 cm Stairs</strong>
+              </button>
+              <button type="button" data-frame="75" aria-pressed="false">
+                <span class="mono">03</span>
+                <strong>5.0 kg Load</strong>
+              </button>
+              <button type="button" data-frame="105" aria-pressed="false">
+                <span class="mono">04</span>
+                <strong>7.0 kg OOD</strong>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== BAND 2: DARK OBSIDIAN S^15 GEODESIC MANIFOLD LAB ==================== -->
+      <section class="band-dark" id="slerp-lab" aria-labelledby="labHeading">
+        <div class="container">
+          <div class="band-head dark-head">
+            <div>
+              <p class="kicker-mono">01 // INTERACTIVE INSTRUMENT · S¹⁵ HYPERSPHERE</p>
+              <h2 id="labHeading">One frozen policy, <em>continuous geodesic shaping.</em></h2>
+            </div>
+            <p class="band-summary">
+              Without retraining or editing any base weight, moving a single scalar
+              <code>α ∈ [0, 1]</code> along the unit-sphere great circle
+              <code>z′(α) = Exp<sub>z₀</sub>(α δ<sub>t</sub>)</code> smoothly trades energy efficiency for
+              swing-foot clearance and payload margin.
+            </p>
+          </div>
+
+          <!-- Interactive Geodesic Visualizer + Real 3-Seed Paper 2 Probe Dashboard -->
+          <div class="lab-grid">
+            <!-- Left: Live Interactive SVG S^15 Sphere & Geodesic Arc -->
+            <div class="lab-panel sphere-panel">
+              <div class="panel-header">
+                <span class="mono">GEODESIC OPERATOR · Exp<sub>z</sub>(α δ<sub>t</sub>)</span>
+                <span class="mono geo-val" id="geoReadout">α = 0.75 · θ = 0.210 rad</span>
+              </div>
+
+              <div class="sphere-canvas-wrap">
+                <svg id="s15Svg" viewBox="0 0 420 260" role="img" aria-label="Interactive S15 hypersphere geodesic interpolation diagram">
+                  <defs>
+                    <radialGradient id="sphereGrad" cx="38%" cy="32%" r="65%">
+                      <stop offset="0%" stop-color="#2A3342" stop-opacity="0.92" />
+                      <stop offset="70%" stop-color="#171D27" stop-opacity="0.96" />
+                      <stop offset="100%" stop-color="#0E1218" stop-opacity="1" />
+                    </radialGradient>
+                    <filter id="glowV">
+                      <feGaussianBlur stdDeviation="3.5" result="b" />
+                      <feMerge>
+                        <feMergeNode in="b" />
+                        <feMergeNode in="SourceGraphic" />
+                      </feMerge>
+                    </filter>
+                  </defs>
+
+                  <!-- Base Unit Sphere S^15 -->
+                  <circle cx="200" cy="138" r="96" fill="url(#sphereGrad)" stroke="#3D495C" stroke-width="1.4" />
+                  <!-- Latitude & Longitude Wire Meridians -->
+                  <ellipse cx="200" cy="138" rx="96" ry="30" fill="none" stroke="#2D3748" stroke-width="1" stroke-dasharray="4 4" />
+                  <ellipse cx="200" cy="138" rx="44" ry="96" fill="none" stroke="#2D3748" stroke-width="1" stroke-dasharray="3 5" />
+                  <ellipse cx="200" cy="138" rx="96" ry="62" fill="none" stroke="#252E3C" stroke-width="0.9" />
+
+                  <!-- Tangent Plane T_z S^15 at z_0 (CRUISE) -->
+                  <polygon points="82,196 158,150 242,174 166,220" fill="#28A99E" fill-opacity="0.10" stroke="#28A99E" stroke-opacity="0.45" stroke-width="1" />
+                  <text x="174" y="236" fill="#7FD1C8" font-family="IBM Plex Mono, monospace" font-size="11">T<tspan dy="3" font-size="9">z₀</tspan><tspan dy="-3">S¹⁵ tangent plane</tspan></text>
+
+                  <!-- Full Geodesic Track z_0 -> z_1 (subtle rail) -->
+                  <path id="geoTrack" d="M 142 184 Q 204 82 278 96" fill="none" stroke="#475569" stroke-width="2" stroke-dasharray="4 4" />
+                  <!-- Active Swept Geodesic Arc -->
+                  <path id="geoArc" d="M 142 184 Q 204 82 278 96" fill="none" stroke="#E05A33" stroke-width="3.4" stroke-linecap="round" filter="url(#glowV)" />
+
+                  <!-- Tangent Step Vector from z_0 -->
+                  <line id="tanVec" x1="142" y1="184" x2="210" y2="128" stroke="#28A99E" stroke-width="1.8" stroke-dasharray="3 2" />
+
+                  <!-- Endpoints -->
+                  <circle cx="142" cy="184" r="5.5" fill="#94A3B8" stroke="#101318" stroke-width="2" />
+                  <text x="14" y="182" fill="#CBD5E1" font-family="IBM Plex Mono, monospace" font-size="11.5">z₀ · CRUISE</text>
+                  <text x="14" y="197" fill="#8C97A8" font-family="IBM Plex Mono, monospace" font-size="10.5">(α = 0.00)</text>
+
+                  <circle cx="278" cy="96" r="5.5" fill="#28A99E" stroke="#101318" stroke-width="2" />
+                  <text x="290" y="92" fill="#7FD1C8" font-family="IBM Plex Mono, monospace" font-size="11.5">z₁ · ROBUST</text>
+                  <text x="290" y="106" fill="#8C97A8" font-family="IBM Plex Mono, monospace" font-size="10.5">(α = 1.00)</text>
+
+                  <!-- Active Geodesic Cursor z'(alpha) -->
+                  <circle id="geoCursorHalo" cx="242" cy="108" r="12" fill="#E05A33" fill-opacity="0.22" />
+                  <circle id="geoCursor" cx="242" cy="108" r="6.2" fill="#E05A33" stroke="#FFFFFF" stroke-width="2" />
+                  <text id="geoCursorLbl" x="218" y="80" fill="#FFFFFF" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600">z′(0.75)</text>
+
+                  <!-- Norm Cap Annotation -->
+                  <text x="16" y="26" fill="#94A3B8" font-family="IBM Plex Mono, monospace" font-size="11">‖δₜ‖₂ ≤ ρₘₐₓ = 0.9522 rad</text>
+                  <text x="16" y="42" fill="#7FD1C8" font-family="IBM Plex Mono, monospace" font-size="11">Local ID ≈ 4.8 · Spearman ρₛ = 0.9821</text>
+                </svg>
+              </div>
+
+              <!-- 5-Stop Discrete + Slider Geodesic Controller -->
+              <div class="alpha-ctrl">
+                <div class="alpha-stops" id="alphaStops" role="group" aria-label="Select geodesic SLERP weight alpha">
+                  <button type="button" data-idx="0">0.00</button>
+                  <button type="button" data-idx="1">0.25</button>
+                  <button type="button" data-idx="2">0.50</button>
+                  <button type="button" data-idx="3" aria-pressed="true">0.75</button>
+                  <button type="button" data-idx="4">1.00</button>
+                </div>
+                <input id="alphaRange" type="range" min="0" max="4" step="1" value="3" aria-label="Geodesic alpha index" />
+              </div>
+            </div>
+
+            <!-- Right: Audited 3-Seed Paper 2 Probe Gauges -->
+            <div class="lab-panel metrics-panel">
+              <div class="panel-header">
+                <span class="mono">PAPER 2 · 3-SEED NATIVE PHYSX PROBES (n = 144 / CELL)</span>
+                <span class="mono tag-sweet" id="alphaRegimeTag">SWEET SPOT · PEAK 10 CM STAIRS</span>
+              </div>
+
+              <div class="probe-cards">
+                <div class="probe-card">
+                  <div class="probe-top">
+                    <span>10 cm Stairs · 0 kg Pass</span>
+                    <strong class="mono" id="mStair0">94.4%</strong>
+                  </div>
+                  <div class="gauge"><i id="gStair0" style="width: 94.4%"></i></div>
+                  <small id="sStair0">3-seed SD ±5.2% · CoT 0.836 (vs 91.0% @ α = 1.00)</small>
+                </div>
+
+                <div class="probe-card">
+                  <div class="probe-top">
+                    <span>10 cm Stairs · 4 kg Load</span>
+                    <strong class="mono teal-txt" id="mStair4">70.8%</strong>
+                  </div>
+                  <div class="gauge teal-g"><i id="gStair4" style="width: 70.8%"></i></div>
+                  <small id="sStair4">Monotonic lift from 32.6% (α=0) to 81.2% (α=1)</small>
+                </div>
+
+                <div class="probe-card">
+                  <div class="probe-top">
+                    <span>Swing-Foot Clearance (Flat)</span>
+                    <strong class="mono" id="mClr">8.08 cm</strong>
+                  </div>
+                  <div class="gauge"><i id="gClr" style="width: 80.8%"></i></div>
+                  <small id="sClr">Smooth shaping from 5.60 cm (CRUISE) → 9.76 cm (ROBUST)</small>
+                </div>
+
+                <div class="probe-card">
+                  <div class="probe-top">
+                    <span>Flat Mechanical CoT · 100% Pass</span>
+                    <strong class="mono teal-txt" id="mCot">0.591</strong>
+                  </div>
+                  <div class="gauge teal-g"><i id="gCot" style="width: 59.1%"></i></div>
+                  <small id="sCot">Geodesic shift from CRUISE: 0.210 rad · 100.0% flat pass</small>
+                </div>
+              </div>
+
+              <div class="lab-note-box">
+                <span class="mono">MECHANICAL INTERPRETATION</span>
+                <p id="alphaNote">
+                  At α = 0.75, zero-retraining geodesic interpolation reaches the highest unloaded 10 cm stair
+                  completion (94.4%, lower CoT than α = 1.00), demonstrating that intermediate coordinates on S¹⁵
+                  yield physically executable, non-degenerate gaits.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Full-Width Unitree G1 Rev 1.0 Locked-Camera 1.0x Real-Time SLERP Video -->
+          <div class="slerp-theatre">
+            <div class="slerp-bar">
+              <div>
+                <span class="mono">LOCKED STUDIO CAMERA · UNITREE G1 REV 1.0 · 1.0× REAL TIME</span>
+                <h3>Paired 50 Hz PhysX Geodesic SLERP on 4×10 cm Stairs</h3>
+              </div>
+              <button class="btn btn-dark-outline btn-sm" id="slerpPlay" type="button" aria-label="Pause SLERP triptych">Pause</button>
+            </div>
+
+            <div class="slerp-video-box">
               <video
                 id="slerpVideo"
                 muted
@@ -393,276 +421,406 @@
                 aria-label="Locked-camera 1.0x real-time Unitree G1 Rev 1.0 S15 geodesic SLERP stair ascent at alpha 0.00, 0.75, and 1.00"
               ></video>
             </div>
-            <div class="slerp-cols">
-              <div>
-                <b>α = 0.00 · Base Prior / CRUISE</b>
-                <span>Paper 2: 5.60 cm clearance · CoT 0.678 (3-seed) · video: trips on riser 2 without S¹⁵ step</span>
+
+            <div class="slerp-sync-cols" id="slerpCols">
+              <div data-match="0">
+                <span class="mono">α = 0.00 · BASE PRIOR</span>
+                <p>Zero S¹⁵ step (<code>θ = 0</code>) · catches riser 2 on 4×10 cm stairs (0/4 pass); Paper 2 CRUISE CoT 0.678.</p>
               </div>
-              <div class="peak">
-                <b>α = 0.75 · Geodesic SLERP</b>
-                <span>Paper 2 peak: 94.4% 3-seed pass on 10 cm stairs (vs 91.0% at α = 1.00) · video: 4/4 brisk ascent</span>
+              <div data-match="3" class="is-highlighted">
+                <span class="mono">α = 0.75 · GEODESIC SLERP</span>
+                <p>Zero-retraining blend clears all 4×10 cm stairs briskly upright (4/4 pass); Paper 2 3-seed peak 94.4%.</p>
               </div>
-              <div>
-                <b>α = 1.00 · Full S¹⁵ / ROBUST</b>
-                <span>Paper 2: 9.76 cm clearance · 81.2% on 4 kg terrain (3-seed) · video: 4/4 high-knee ascent</span>
+              <div data-match="4">
+                <span class="mono">α = 1.00 · FULL S¹⁵ ADAPTER</span>
+                <p>Higher knee flexion (88.9° vs 85.9°) upright ascent (4/4 pass); Paper 2 ROBUST 81.2% on 4 kg stairs.</p>
               </div>
             </div>
-            <p class="result-footnote">
-              Visual rollout: paired 50 Hz PhysX geodesic SLERP (<code>Exp<sub>z₀</sub>(α δ<sub>t</sub>)</code>) on the
-              upright gait-regularized S¹⁵ adapter (<code>stage2_v33 s401</code>, frozen <code>P0''''</code> decoder,
-              rendered with Unitree G1 Rev 1.0 meshes) climbing 4×10 cm stairs at 0.45 m/s from bit-identical initial
-              states (<code>3.92 s @ 1.0×</code> real time, locked world camera across all three panels). Quantitative
-              Paper 2 CRUISE↔ROBUST metrics above are three-seed (<code>s401–s403</code>) aggregates
-              (n = 144 envs/cell; Fig. 3).
+
+            <p class="dark-footnote">
+              Visual rollout provenance: paired 50 Hz PhysX geodesic SLERP (<code>Exp<sub>z₀</sub>(α δ<sub>t</sub>)</code>)
+              on the upright gait-regularized S¹⁵ adapter (<code>stage2_v33 s401</code>, frozen <code>P0''''</code>
+              decoder, rendered with Unitree G1 Rev 1.0 meshes) from bit-identical initial states
+              (<code>max_abs_diff = 0.0</code>, <code>3.92 s @ 1.0×</code>). Quantitative dashboard gauges above report
+              Paper 2 three-seed (<code>s401–s403</code>) CRUISE↔ROBUST aggregates (n = 144 envs/cell; Fig. 3).
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== BAND 3: INTERACTIVE 3-LAYER ARCHITECTURE BLUEPRINT ==================== -->
+      <section class="band-paper" id="architecture" aria-labelledby="archHeading">
+        <div class="container">
+          <div class="band-head">
+            <div>
+              <p class="kicker-mono">02 // THREE-LAYER SYSTEM ARCHITECTURE</p>
+              <h2 id="archHeading">Strict write-authority separation across <em>L0, L1, and L2.</em></h2>
+            </div>
+            <p class="band-summary">
+              Select any module in the control stack to inspect its exact mathematical contract, runtime frequency, and
+              recorded signal or trajectory figure.
             </p>
           </div>
 
-          <div class="mechanism">
-            <div>
-              <h3>Stance-gated modulation &amp; SLERP</h3>
-              <p>
-                Mode shifts execute strictly at stance-foot transitions after a 2-step dwell (requiring 6 clear stance
-                steps to return to CRUISE), producing <strong>zero mid-stride flips</strong> across all 18,072
-                executions. Geodesic SLERP smoothly shapes swing-foot clearance from <strong>5.60 cm</strong> to
-                <strong>9.76 cm</strong> without retraining, cutting switching jump J<sub>sw</sub> from
-                <strong>4.07</strong> (two-adapter A11) to <strong>1.95</strong> in 155/166 matched pairs.
-              </p>
-            </div>
-            <div>
-              <h3>Five-state coordination FSM</h3>
-              <p>
-                Fast balance stabilization stays isolated from slow semantic planning. Hard guard faults latch
-                <strong>FALLBACK</strong> (unit-tested only; never triggered in live runs), while a 150-tick (3.0 s)
-                HOLD timeout ensures escalation even if planar speed does not settle below 0.08 m/s.
-              </p>
-              <p class="fsm-flow" aria-label="Five FSM states">
-                <span>CRUISE (g=0)</span> → <strong class="accent">ROBUST (g=1)</strong> → <span>HOLD (v=0)</span> →
-                <strong class="accent">ESCALATE → L2</strong> · <span>FALLBACK</span>
-              </p>
-            </div>
-          </div>
+          <div class="arch-explorer">
+            <!-- Left Interactive Stack -->
+            <div class="stack-col" id="archStack" role="tablist" aria-label="Three-layer system modules">
+              <button class="stack-card" role="tab" aria-selected="true" data-layer="0" type="button">
+                <div class="stack-top">
+                  <span class="layer-code">L1 · ADAPT</span>
+                  <span class="mono">50 Hz · 144,656 params</span>
+                </div>
+                <h3>Tangent Adapter on S¹⁵</h3>
+                <p>
+                  Predicts a tangent step on <code>T<sub>z</sub>S¹⁵</code>, clips its geodesic norm at
+                  <code>ρ<sub>max</sub> = 0.9522 rad</code>, and maps back via <code>Exp<sub>z</sub>(δ<sub>t</sub>)</code>
+                  to switch between CRUISE and ROBUST at stance transitions without modifying P0.
+                </p>
+              </button>
 
-          <details class="figure" open>
-            <summary>Figure 1 — Three-layer coordination architecture &amp; B1-proc course</summary>
-            <div class="fig-body">
-              <img
-                src="media/figures/fig1_architecture.png"
-                alt="Three-layer coordination architecture linking L2 planner, L1 50 Hz S15 adapter and D1 monitor, and L0 frozen P0."
-                loading="lazy"
-              />
-              <figcaption>
-                <strong>Fig. 1.</strong> L2 chooses branches and target modes via Pareto-RCSP (A4) or a tool-grounded
-                LLM (A8). L1 couples the 144,656-param S¹⁵ tangent adapter, five-head D1 monitor, and five-state FSM at
-                50 Hz. L0 (frozen 2.09M-param P0) decodes [z′<sub>t</sub>, p̃<sub>t</sub>] to 29-DoF joint targets.
-              </figcaption>
-            </div>
-          </details>
+              <button class="stack-card" role="tab" aria-selected="false" data-layer="1" type="button">
+                <div class="stack-top">
+                  <span class="layer-code">L1 · MONITOR</span>
+                  <span class="mono">50 Hz · 5-head 64-D ensemble</span>
+                </div>
+                <h3>Causal D1 Residual Monitor &amp; FSM</h3>
+                <p>
+                  Predicts next-step 64-D proprioception without force sensors. Variance-equalized 0.10 s / 1.50 s signed
+                  residuals are Ledoit–Wolf whitened and scored against four-regime split-conformal quantiles
+                  (<code>τ<sub>shift</sub> = 3.61</code>, <code>τ<sub>hold</sub> = 3.43</code>).
+                </p>
+              </button>
 
-          <details class="figure">
-            <summary>Figure 3 — Continuous SLERP modulation &amp; local latent geometry on S¹⁵</summary>
-            <div class="fig-body">
-              <img
-                src="media/figures/fig3_s15_manifold.png"
-                alt="SLERP success curves, CoT versus swing-foot clearance, and TwoNN/PCA participation ratio local dimension estimates."
-                loading="lazy"
-              />
-              <figcaption>
-                <strong>Fig. 3.</strong> Without retraining (n = 144 envs/cell, 3 seeds), SLERP reaches 94.4% on 10 cm
-                unloaded stairs at α = 0.75 (above α = 1.00 at 91.0% with lower CoT), lifts 4 kg success from 32.6% to
-                81.2%, and exhibits local level-ground dimension near 4.8 (decoder Spearman ρ<sub>S</sub> = 0.9821).
-              </figcaption>
-            </div>
-          </details>
-        </div>
-      </section>
+              <button class="stack-card" role="tab" aria-selected="false" data-layer="2" type="button">
+                <div class="stack-top">
+                  <span class="layer-code">L2 · REPLAN</span>
+                  <span class="mono">Event-driven · &lt; 1 ms RCSP / 10 LLMs</span>
+                </div>
+                <h3>Event-Driven Pareto-RCSP &amp; LLM Planner</h3>
+                <p>
+                  After 75 ticks (1.50 s) above <code>τ<sub>hold</sub></code> off stairs/inclines, the FSM enters HOLD and
+                  escalates to L2—interchanging exact Pareto-RCSP with ten local or cloud LLMs behind a deterministic
+                  validator and RCSP fallback.
+                </p>
+              </button>
 
-      <!-- ==================== CHAPTER 03: MONUMENTAL RESULTS ==================== -->
-      <section id="results" class="chapter tinted" aria-labelledby="resultsHeading">
-        <div class="wrap">
-          <p class="kicker"><b>03</b> Results</p>
-          <h2 id="resultsHeading">Does shared-latent <strong>coordination</strong> help?</h2>
-          <p class="lede">
-            Across <strong>6,144 confirmatory episodes</strong> (3 seeds, 18,072 total executions across all studies),
-            uniting S¹⁵ dual-mode adaptation, D1 residual monitoring, and L2 replanning raises mission reliability while
-            preserving nominal energy efficiency.
-          </p>
-
-          <div class="pair" aria-label="Paired confirmatory study, n=384 episodes per controller">
-            <div>
-              <span class="mono">Always-ROBUST baseline (A9)</span>
-              <div class="value">68.8%<span>264/384</span></div>
-              <p class="pair-sub">3-seed SD ±14.32 pp · Loaded 61.50% · Paired unloaded CoT 0.835</p>
-              <div class="dots" data-n="33" data-total="48"></div>
-            </div>
-            <div>
-              <span class="mono">Shared-Latent Coordination (A4)</span>
-              <div class="value">81.5%<span>313/384</span></div>
-              <p class="pair-sub">3-seed SD ±6.64 pp · Loaded 78.62% · Paired unloaded CoT 0.678 (−18.81%)</p>
-              <div class="dots" data-n="39" data-total="48"></div>
-            </div>
-          </div>
-
-          <div class="caption">
-            <span>Each circle represents 8 paired confirmatory episodes (48 circles = 384 trials across 3 seeds).</span>
-            <a href="paper/main.pdf#page=4" target="_blank" rel="noopener">Table I &amp; Fig. 2 ↗</a>
-          </div>
-
-          <div class="endpoints-strip" aria-label="Co-primary endpoints">
-            <div class="endpoint-card">
-              <span class="mono">P1 · Overall Success</span>
-              <strong>+12.76 pp</strong>
-              <small>95% CI [+7.29, +18.23], p = 0.00010</small>
-            </div>
-            <div class="endpoint-card">
-              <span class="mono">P2 · Loaded Success</span>
-              <strong>+17.12 pp</strong>
-              <small>78.62% vs 61.50% (n = 258), p = 0.00010</small>
-            </div>
-            <div class="endpoint-card">
-              <span class="mono">P3 · Unloaded CoT</span>
-              <strong>−18.81%</strong>
-              <small>0.678 vs 0.835 (n = 92 pairs), p = 0.00010</small>
-            </div>
-            <div class="endpoint-card">
-              <span class="mono">OOD Heavy Generalization</span>
-              <strong>93.23%</strong>
-              <small>+61.98 pp vs A9 (31.25%), near A7 (97.40%)</small>
-            </div>
-          </div>
-
-          <div class="results-box">
-            <div class="results-header">
-              <span class="mono">Benchmark studies</span>
-              <div id="studies" role="group" aria-label="Select result study" class="toggle">
-                <button aria-pressed="true">Confirmatory</button>
-                <button aria-pressed="false">Replan-Matched</button>
-                <button aria-pressed="false">SLERP &amp; Geometry</button>
-                <button aria-pressed="false">10-Model LLM</button>
+              <div class="foundation-bar">
+                <span class="layer-code muted-code">L0 · FROZEN BASE</span>
+                <div>
+                  <strong>29-DoF AnyBody P0</strong>
+                  <span class="mono">2.09M params · 50 Hz · ZERO weight edits</span>
+                </div>
               </div>
             </div>
-            <div id="result" aria-live="polite"></div>
-          </div>
 
-          <details class="figure">
-            <summary>Figure 2 — Confirmatory success, generalization, attribution &amp; switching jumps</summary>
-            <div class="fig-body">
-              <img
-                src="media/figures/fig2_conf_and_attribution.png"
-                alt="Confirmatory success, generalization, replanning-matched comparison, and switching jump boxplots across 3 seeds."
-                loading="lazy"
-              />
-              <figcaption>
-                <strong>Fig. 2.</strong> Bars show 3-seed means ± 1 SD. (a) Nominal &amp; Mid-Episode Payload
-                (n = 384/controller). (b) Load Reversal (95.3%), Closure &amp; Tight Budget (70.3%), and OOD Heavy
-                (93.2%). (c) Replanning-matched L2 comparison. (d) Max switching action jump J<sub>sw</sub>: 1.95 (A4)
-                vs 4.07 (A11), lower in 155/166 matched pairs.
-              </figcaption>
+            <!-- Right Large Figure & Spec Viewer -->
+            <div class="arch-viewer">
+              <div class="viewer-bar">
+                <span class="mono" id="archBadge">MODULE 01 / 03 · TANGENT ADAPTER ON S¹⁵</span>
+                <span class="mono viewer-eq" id="archEq">z′ = Exp_z(clip(δ_t, 0.9522))</span>
+              </div>
+              <button class="viewer-img-btn" id="archZoomBtn" type="button" aria-label="Zoom module figure">
+                <img
+                  id="archImg"
+                  src="media/renders/pillar1_s15_tangent.png"
+                  alt="Unit hypersphere S15 tangent-space modulation showing Exp_z(delta_t) bounded by rho_max = 0.9522 rad"
+                  width="960"
+                  height="600"
+                />
+              </button>
+              <div class="viewer-caption">
+                <p id="archCap">
+                  Geodesic tangent modulation on S¹⁵: a 144,656-parameter MLP shifts the base prior z₀ along T_z S¹⁵
+                  within geodesic radius ρ_max = 0.9522 rad, gating mode transitions cleanly at stance-foot switches
+                  (0 mid-stride flips across 6,144 confirmatory episodes).
+                </p>
+                <button class="chip-btn viewer-zoom-cta" id="archZoomBtn2" type="button">Enlarge figure ↗</button>
+              </div>
             </div>
-          </details>
-
-          <details class="figure">
-            <summary>Figure 4 — Ten-model local-to-cloud L2 scaling &amp; 50 Hz latency trade-offs</summary>
-            <div class="fig-body">
-              <img
-                src="media/figures/fig4_llm_scaling_latency.png"
-                alt="Ten-model local-to-cloud LLM L2 comparison across Standard Mission, Five-Constraint Suite, and Tight-Budget Latency."
-                loading="lazy"
-              />
-              <figcaption>
-                <strong>Fig. 4.</strong> Across 6,264 runs and 16,143 uncached calls (0 mid-stride flips), full L1
-                lifts all ten LLMs on Standard Mission (+14.58 to +29.17 pp, p ≤ 0.0336). Cloud models reach up to
-                85.83% Success &amp; Comply, whereas fast local models (Qwen2.5-7B/14B: 54.17%) outperform slow cloud
-                models (20.83%–22.92%) under tight-budget 50 Hz latency charging.
-              </figcaption>
-            </div>
-          </details>
-
-          <div class="faq" id="faq">
-            <h3>Questions</h3>
-            <details>
-              <summary>Why adapt inside the frozen S¹⁵ latent space instead of fine-tuning P0 or using two adapters?</summary>
-              <p>
-                Fine-tuning base weights risks forgetting nominal balance (Load-DR A10 dropped to 1.04% success).
-                Training two separate specialist S¹⁵ adapters (A11, 2× parameters and 2× PPO transitions) produced
-                large switching action jumps (mean J<sub>sw</sub> = 4.07 vs 1.95 for A4 in 155/166 matched pairs) and
-                dropped to 23.44% Standard success. One shared 144,656-param adapter with stance-gated switching
-                preserves nominal efficiency and smooth intermediate gaits.
-              </p>
-            </details>
-            <details>
-              <summary>How does D1 detect unexpected payloads without force or torque sensors?</summary>
-              <p>
-                D1 runs a five-head nominal transition ensemble trained solely on unloaded rollouts to predict next
-                64-D proprioception s<sub>t+1</sub>. Variance-equalized 0.10 s and 1.50 s signed residuals attenuate
-                cyclic stride noise while retaining persistent load drift, are Ledoit–Wolf whitened and
-                context-normalized, and are scored against four-regime split-conformal quantiles
-                (τ<sub>shift</sub>, τ<sub>hold</sub>).
-              </p>
-            </details>
-            <details>
-              <summary>When replanning is matched (A4 vs A9_L2), what does dual-mode adaptation still add?</summary>
-              <p>
-                On standard-load suites, matched replanning drives most survival (A4 exceeds A9_L2 by 2.08–4.69 pp,
-                p ≥ 0.219). Dual-mode control still cuts paired unloaded CoT by 16.21% on Standard and 19.98% on Load
-                Reversal, eliminates Standard unloaded false replans (0 vs 6; Load Reversal 1 vs 10), and lifts OOD
-                Heavy survival from 77.60% to 90.10% (p = 0.0004, concentrated mainly in one seed).
-              </p>
-            </details>
-            <details>
-              <summary>How does cloud LLM latency affect tight-budget missions?</summary>
-              <p>
-                Waiting in HOLD consumes time budget needed for walking. Under simulated 50 Hz latency charging on
-                Closure &amp; Tight Budget, zero-wait exact RCSP (A4) reached 68.75%, fast local and sub-second cloud
-                models led among LLM replanners at 52.08%–54.17%, and the two slowest cloud models (4.68–5.25 s mean
-                call) dropped to 20.83%–22.92% with zero tight-budget completions.
-              </p>
-            </details>
-            <details>
-              <summary>What are the current limitations and hardware-transfer boundaries?</summary>
-              <p>
-                All experiments ran in Isaac Lab (PhysX) simulation on one two-fork course conditional on three policy
-                seeds. Five boundaries guide physical Unitree G1 transfer: (1) D1 requires unloaded hardware
-                recalibration under sensor noise; (2) four safety paths (FALLBACK, HOLD timeout settling, second-fork
-                fallback, validator budget checks) remain unexercised or relaxed; (3) unadapted zero-parameter P0 and
-                direct 29-D joint action residuals were outside this confirmatory suite (A0/A1/A3 lock the S¹⁵ adapter
-                in CRUISE; A6 tests matched KP5 goal residuals), Load-DR used half A4's transitions, and flat TwoNN
-                probes do not prove global predictability; (4) single-threaded latency tests motivate fast onboard or
-                asynchronous planning on hardware.
-              </p>
-            </details>
           </div>
         </div>
       </section>
 
-      <!-- ==================== CHAPTER 04: CITATION & FOOTER ==================== -->
-      <section id="cite" class="chapter" aria-labelledby="citeHeading">
-        <div class="wrap">
-          <p class="kicker"><b>04</b> Paper &amp; citation</p>
-          <div class="cite-head">
-            <h2 id="citeHeading">BibTeX<span>.</span></h2>
-            <button class="pill" id="copy" aria-live="polite">Copy BibTeX</button>
+      <!-- ==================== BAND 4: FULL-BLEED LOCOMOTION FILMSTRIP ==================== -->
+      <section class="band-stone" id="locomotion" aria-labelledby="locoHeading">
+        <div class="container">
+          <div class="band-head">
+            <div>
+              <p class="kicker-mono">03 // WHOLE-BODY LOCOMOTION REEL · 1.0× REAL TIME</p>
+              <h2 id="locoHeading">Supplementary upright adaptation <em>in motion.</em></h2>
+            </div>
+            <div class="loco-head-right">
+              <p class="band-summary">
+                Five continuous 1.0× real-time 50 Hz PhysX clips (<code>s401</code> upright S¹⁵ adapter on frozen
+                <code>P0''''</code>, fixed camera azimuth) spanning flat cruising, brisk 6×16 cm stairs, and 5 kg / 7 kg
+                loaded stair descent.
+              </p>
+              <div class="lang-switch" id="simLang" role="group" aria-label="Filmstrip language">
+                <button type="button" lang="en" aria-pressed="true">EN</button>
+                <button type="button" lang="zh-Hans" aria-pressed="false">中文</button>
+              </div>
+            </div>
           </div>
-          <pre id="bib">@article{jiang2026sharedlatent,
+
+          <!-- Wide 16:9 Cinema Frame -->
+          <div class="cinema-shell">
+            <div class="cinema-screen">
+              <video
+                id="simulationFilm"
+                muted
+                playsinline
+                preload="metadata"
+                poster="media/simulation.jpg"
+                src="media/simulation.mp4"
+                aria-label="Clean 1.0x real-time Unitree G1 supplementary locomotion reel across flat, stairs, and 5 kg / 7 kg payloads"
+              ></video>
+              <button class="cinema-overlay-play" id="simPlay" type="button" aria-label="Play locomotion reel">
+                <svg><use href="#ic-play" /></svg>
+              </button>
+              <button class="cinema-expand" id="expand" type="button" aria-label="Expand video fullscreen">
+                <svg><use href="#ic-expand" /></svg>
+              </button>
+            </div>
+
+            <div class="cinema-scrub">
+              <span class="mono" id="simNow">0:00</span>
+              <input id="simSeek" type="range" step="0.05" min="0" max="30" value="0" aria-label="Seek locomotion reel" />
+              <span class="mono" id="simDur">0:30</span>
+            </div>
+
+            <!-- 5-Column Horizontal Filmstrip Rail with Per-Segment Live Progress -->
+            <div class="filmstrip" id="cues" role="group" aria-label="Select locomotion segment">
+              <button type="button" data-at="0" data-dur="6" data-en="Nominal Flat" data-cn="平地节能巡航" data-sub-en="0.45 m/s · 0 kg" data-sub-cn="0.45 m/s · 空载" aria-pressed="true">
+                <span class="seg-prog"><i></i></span>
+                <span class="mono seg-idx">01 · 0:00</span>
+                <strong class="seg-title">Nominal Flat</strong>
+                <small class="seg-sub">0.45 m/s · 0 kg</small>
+              </button>
+              <button type="button" data-at="6" data-dur="6" data-en="Brisk Flat" data-cn="平地快速行进" data-sub-en="0.60 m/s · 0 kg" data-sub-cn="0.60 m/s · 空载" aria-pressed="false">
+                <span class="seg-prog"><i></i></span>
+                <span class="mono seg-idx">02 · 0:06</span>
+                <strong class="seg-title">Brisk Flat</strong>
+                <small class="seg-sub">0.60 m/s · 0 kg</small>
+              </button>
+              <button type="button" data-at="12" data-dur="6" data-en="Stair Ascent" data-cn="快速登阶" data-sub-en="0.60 m/s · 6×16 cm" data-sub-cn="0.60 m/s · 6×16 cm" aria-pressed="false">
+                <span class="seg-prog"><i></i></span>
+                <span class="mono seg-idx">03 · 0:12</span>
+                <strong class="seg-title">Stair Ascent</strong>
+                <small class="seg-sub">0.60 m/s · 6×16 cm</small>
+              </button>
+              <button type="button" data-at="18" data-dur="6" data-en="5 kg Descent" data-cn="5 kg 负重下阶" data-sub-en="Torso load · 6×16 cm" data-sub-cn="躯干负重 · 6×16 cm" aria-pressed="false">
+                <span class="seg-prog"><i></i></span>
+                <span class="mono seg-idx">04 · 0:18</span>
+                <strong class="seg-title">5 kg Descent</strong>
+                <small class="seg-sub">Torso load · 6×16 cm</small>
+              </button>
+              <button type="button" data-at="24" data-dur="6" data-en="7 kg OOD Descent" data-cn="7 kg 重载下阶" data-sub-en="Heavy load · 6×16 cm" data-sub-cn="超分布重载 · 6×16 cm" aria-pressed="false">
+                <span class="seg-prog"><i></i></span>
+                <span class="mono seg-idx">05 · 0:24</span>
+                <strong class="seg-title">7 kg OOD Descent</strong>
+                <small class="seg-sub">Heavy load · 6×16 cm</small>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== BAND 5: QUANTITATIVE EVIDENCE, PAPER FIGURES & BOOKTABS LEDGER ==================== -->
+      <section class="band-paper" id="results" aria-labelledby="resultsHeading">
+        <div class="container">
+          <div class="band-head">
+            <div>
+              <p class="kicker-mono">04 // AUDITED EMPIRICAL EVIDENCE · 18,072 EXECUTIONS</p>
+              <h2 id="resultsHeading">Quantitative results <em>&amp;</em> paper figures.</h2>
+            </div>
+            <p class="band-summary">
+              All co-primary endpoints (<code>n = 384</code> paired episodes/controller across 3 seeds; 6,144 confirmatory
+              runs total) pass intersection-union and Holm tests at <code>p = 0.00010</code> with zero mid-stride flips.
+            </p>
+          </div>
+
+          <!-- 4-Column Typographic Evidence Strip -->
+          <div class="scorecard-strip">
+            <article>
+              <span class="mono">PRIMARY ENDPOINT P1</span>
+              <strong class="sc-num vermilion-txt">81.51%</strong>
+              <p>A4 overall success vs <strong>68.75%</strong> Always-ROBUST A9 (<code>+12.76 pp</code>, 95% CI [+7.29, +18.23]).</p>
+            </article>
+            <article>
+              <span class="mono">LOADED ENDPOINT P2</span>
+              <strong class="sc-num teal-txt">+17.12 pp</strong>
+              <p>Loaded success <strong>78.62%</strong> vs 61.50% A9 (<code>n = 258</code> loaded episodes; 93.23% on OOD Heavy).</p>
+            </article>
+            <article>
+              <span class="mono">EFFICIENCY ENDPOINT P3</span>
+              <strong class="sc-num">−18.81%</strong>
+              <p>Paired unloaded CoT <strong>0.678</strong> vs 0.835 A9; still <strong>−16.21%</strong> even vs replanning-matched A9_L2.</p>
+            </article>
+            <article>
+              <span class="mono">TEN-MODEL L2 SCALING</span>
+              <strong class="sc-num vermilion-txt">85.83%</strong>
+              <p>Cloud LLM 5-Constraint Success &amp; Comply (vs 45.83% proxy A4, <code>p &lt; 10⁻⁶</code>); full L1 lifts all 10 models.</p>
+            </article>
+          </div>
+
+          <!-- Visible 2x2 Zoomable Paper Figure Atlas -->
+          <div class="sub-block">
+            <div class="sub-head">
+              <h3>Official Paper Figures (Fig. 1 – Fig. 4)</h3>
+              <span class="mono">Click any figure for high-resolution inspection</span>
+            </div>
+
+            <div class="fig-atlas">
+              <figure class="atlas-card">
+                <button type="button" class="atlas-trigger" data-zoom-src="media/figures/fig1_architecture.png" data-zoom-cap="Fig. 1 — Three-layer coordination architecture (L0 frozen P0, L1 S¹⁵ tangent adapter + causal D1 monitor + FSM, L2 exact Pareto-RCSP / LLM planner) and B1-proc two-fork course.">
+                  <img src="media/figures/fig1_architecture.png" alt="Fig. 1 Three-layer coordination architecture and B1-proc course" />
+                </button>
+                <figcaption><strong>Fig. 1</strong> — Three-layer architecture &amp; B1-proc two-fork terrain layout.</figcaption>
+              </figure>
+
+              <figure class="atlas-card">
+                <button type="button" class="atlas-trigger" data-zoom-src="media/figures/fig2_conf_and_attribution.png" data-zoom-cap="Fig. 2 — Confirmatory 10-controller benchmark (n = 384/arm) and replanning-matched 4-suite component attribution separating dual-mode S¹⁵ adaptation from L2 replanning.">
+                  <img src="media/figures/fig2_conf_and_attribution.png" alt="Fig. 2 Confirmatory benchmark and replanning-matched component attribution" />
+                </button>
+                <figcaption><strong>Fig. 2</strong> — Confirmatory benchmark &amp; replanning-matched component attribution.</figcaption>
+              </figure>
+
+              <figure class="atlas-card">
+                <button type="button" class="atlas-trigger" data-zoom-src="media/figures/fig3_s15_manifold.png" data-zoom-cap="Fig. 3 — Zero-retraining S¹⁵ geodesic SLERP sweep across α ∈ [0, 1] (n = 144 envs/cell, 3 seeds), mechanical CoT vs clearance proxy, and TwoNN / PCA PR local dimension near 4.8.">
+                  <img src="media/figures/fig3_s15_manifold.png" alt="Fig. 3 Zero-retraining S15 geodesic SLERP modulation and local manifold dimension" />
+                </button>
+                <figcaption><strong>Fig. 3</strong> — Zero-retraining S¹⁵ SLERP sweep, CoT–clearance trade-off &amp; local dimension.</figcaption>
+              </figure>
+
+              <figure class="atlas-card">
+                <button type="button" class="atlas-trigger" data-zoom-src="media/figures/fig4_llm_scaling_latency.png" data-zoom-cap="Fig. 4 — Ten-model local (1.5B–14B) to cloud LLM scaling behind the unified L2 interface: standard mission lift (+14.6 to +29.2 pp), 5-Constraint compliance scaling, and tight-budget inference latency costs.">
+                  <img src="media/figures/fig4_llm_scaling_latency.png" alt="Fig. 4 Ten-model local-to-cloud LLM scaling and inference latency trade-offs" />
+                </button>
+                <figcaption><strong>Fig. 4</strong> — Ten-model local-to-cloud L2 scaling, 5-Constraint compliance &amp; latency limits.</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <!-- Booktabs Audited Benchmark Ledger -->
+          <div class="sub-block">
+            <div class="sub-head">
+              <h3>Audited Benchmark Tables</h3>
+              <div class="tab-bar" id="studies" role="tablist" aria-label="Select benchmark table">
+                <button type="button" role="tab" aria-selected="true">I · Confirmatory</button>
+                <button type="button" role="tab" aria-selected="false">II · Attribution</button>
+                <button type="button" role="tab" aria-selected="false">III · SLERP &amp; Geometry</button>
+                <button type="button" role="tab" aria-selected="false">IV · 10-Model LLMs</button>
+              </div>
+            </div>
+
+            <div class="ledger-panel" id="result" aria-live="polite"></div>
+          </div>
+
+          <!-- Open 2x2 Technical Discussion Grid -->
+          <div class="sub-block">
+            <div class="sub-head">
+              <h3>Key Design Decisions &amp; Scope Boundaries</h3>
+              <span class="mono">Direct answers from the audited study</span>
+            </div>
+
+            <div class="qa-grid">
+              <article class="qa-card">
+                <span class="mono qa-num">Q1</span>
+                <h4>Why freeze P0 instead of end-to-end load fine-tuning?</h4>
+                <p>
+                  Fine-tuning base weights risks catastrophic forgetting of nominal balance (Load-DR A10 collapsed to
+                  <strong>1.04%</strong> success). Adapting only a 144,656-parameter tangent residual on
+                  <code>S¹⁵</code> keeps nominal locomotion intact and guarantees zero weight drift.
+                </p>
+              </article>
+
+              <article class="qa-card">
+                <span class="mono qa-num">Q2</span>
+                <h4>Why use dual-mode S¹⁵ instead of Always-ROBUST + L2?</h4>
+                <p>
+                  With identical D1 monitoring and L2 replanning, A4 cuts paired 0 kg CoT by <strong>16.21%</strong>
+                  (Standard) and <strong>19.98%</strong> (Load Reversal) vs A9_L2, eliminates unloaded false alarms
+                  (<strong>0 vs 6</strong>), and raises OOD Heavy survival from 77.60% to <strong>90.10%</strong>.
+                </p>
+              </article>
+
+              <article class="qa-card">
+                <span class="mono qa-num">Q3</span>
+                <h4>How does cloud LLM latency affect tight-budget missions?</h4>
+                <p>
+                  Charging inference latency as 50 Hz HOLD steps rewards fast local models (<code>0.77–1.80 s</code>,
+                  52.08%–54.17%), whereas the slowest cloud planners (<code>4.68–5.25 s</code>) drop to 20.83%–22.92%
+                  and complete zero tight-budget trials—motivating fast onboard or asynchronous planning.
+                </p>
+              </article>
+
+              <article class="qa-card">
+                <span class="mono qa-num">Q4</span>
+                <h4>What remains before physical Unitree G1 deployment?</h4>
+                <p>
+                  All experiments are in 50 Hz Isaac Lab PhysX. Physical G1 transfer requires unloaded D1 recalibration
+                  under real IMU/encoder noise, closing four unexercised safety paths (FALLBACK, HOLD timeout settling,
+                  second-fork fallback, validator budget checks), and asynchronous onboard planning.
+                </p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== BAND 6: DARK OBSIDIAN CITATION COLOPHON ==================== -->
+      <section class="colophon" id="cite" aria-labelledby="citeHeading">
+        <div class="container">
+          <div class="colophon-grid">
+            <div>
+              <p class="kicker-mono">05 // PAPER &amp; CITATION</p>
+              <h2 id="citeHeading">Cite this work.</h2>
+              <p class="colophon-text">
+                Preprint PDF and full audited tables are available directly from this page. Code release is in
+                preparation.
+              </p>
+              <div class="colophon-actions">
+                <a class="btn btn-vermilion" href="paper/main.pdf" target="_blank" rel="noopener">
+                  Download PDF <svg><use href="#ic-out" /></svg>
+                </a>
+                <button class="btn btn-dark-outline" id="copy" type="button" aria-live="polite">Copy BibTeX</button>
+              </div>
+            </div>
+
+            <pre class="bib-block" id="bib">@article{jiang2026sharedlatent,
   title   = {Capability-Aware Humanoid Locomotion and Mission Planning via Shared Latent Adaptation},
   author  = {Jiang, Xincheng and Liu, Duo and Zhang, Zexi and Liu, Han and Liu, Hongwei and Sun, Shilong},
   journal = {arXiv preprint},
   year    = {2026},
   note    = {Harbin Institute of Technology}
 }</pre>
-          <footer>
-            <a class="brand" href="#top">Shared Latent Adaptation<span>.</span></a>
-            <a href="paper/main.pdf" target="_blank" rel="noopener">Paper ↗</a>
-            <a href="mailto:sunshilong@hit.edu.cn">Contact ↗</a>
-            <span>Code coming soon</span>
-            <a href="#top">Back to top ↑</a>
+          </div>
+
+          <footer class="site-footer">
+            <span>Shared Latent Adaptation · Harbin Institute of Technology</span>
+            <div class="footer-links">
+              <a href="paper/main.pdf" target="_blank" rel="noopener">Paper PDF ↗</a>
+              <a href="mailto:sunshilong@hit.edu.cn">Contact ↗</a>
+              <a href="#top">Back to top ↑</a>
+            </div>
           </footer>
         </div>
       </section>
     </main>
 
-    <dialog id="cinema" aria-label="Expanded simulation video">
-      <button aria-label="Close video player" id="close">×</button>
+    <!-- Fullscreen Video Lightbox -->
+    <dialog class="modal" id="cinema" aria-label="Expanded locomotion video">
+      <button class="modal-close" aria-label="Close video player" id="close" type="button">×</button>
       <video controls playsinline preload="none" id="feature"></video>
+    </dialog>
+
+    <!-- High-Resolution Figure Lightbox -->
+    <dialog class="modal fig-modal" id="figModal" aria-label="High-resolution figure preview">
+      <button class="modal-close" aria-label="Close figure preview" id="figModalClose" type="button">×</button>
+      <div class="fig-modal-body">
+        <img id="figModalImg" src="" alt="" />
+        <p id="figModalCap"></p>
+      </div>
     </dialog>
   </body>
 </html>

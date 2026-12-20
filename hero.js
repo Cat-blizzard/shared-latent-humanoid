@@ -6,16 +6,19 @@
   if (!canvas) return;
 
   const ctx = canvas.getContext("2d");
-  const focusBtn = byId("focus");
-  const rail = document.querySelector(".rail");
-  const stops = Array.from(document.querySelectorAll(".stops button"));
-  const anchors = stops.map((b) => Number(b.dataset.frame));
-  const slider = byId("scrub");
-  const playBtn = byId("running");
-  const aboutBtn = byId("aboutBtn");
-  const aboutBox = byId("aboutScene");
-  const explainClose = byId("explainClose");
-  const translateBtn = byId("translate");
+  const viewport = byId("specimenViewport");
+  const playBtn = byId("heroPlay");
+  const slider = byId("heroScrub");
+  const counterEl = byId("heroCounter");
+  const zoomBtn = byId("heroZoom");
+  const langBtn = byId("heroLang");
+  const aboutBtn = byId("heroAboutBtn");
+  const aboutPanel = byId("heroAboutPanel");
+  const aboutClose = byId("heroAboutClose");
+  const badgeEl = byId("heroPhaseBadge");
+  const descEl = byId("heroPhaseDesc");
+  const regimeBtns = Array.from(document.querySelectorAll("#heroRegimes button"));
+  const anchors = regimeBtns.map((b) => Number(b.dataset.frame));
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   const totalFrames = Number(slider.max); // 119
@@ -25,35 +28,31 @@
   const phases = [
     {
       from: 0,
-      kind: "cruise",
-      reqEn: "Flat nominal · <strong>0.45 m/s</strong>",
-      reqZh: "平地节能巡航 · <strong>0.45 m/s</strong>",
-      stEn: "Frozen P0 + S¹⁵ adapter · −18.81% paired unloaded CoT.",
-      stZh: "冻结 P0 + S¹⁵ 适配器 · 配对空载能耗降低 18.81%。",
+      badgeEn: "01 · FLAT CRUISE",
+      badgeZh: "01 · 平地巡航",
+      descEn: "Nominal flat walk at 0.45 m/s · Frozen P0 + S¹⁵ adapter (−18.81% paired unloaded CoT).",
+      descZh: "平地 0.45 m/s 节能巡航 · 冻结底座 P0 + S¹⁵ 适配器（配对空载 CoT −18.81%）。",
     },
     {
       from: 30,
-      kind: "stair",
-      reqEn: "Stair ascent · <strong>6×16 cm</strong>",
-      reqZh: "高抬脚登阶 · <strong>6×16 cm</strong>",
-      stEn: "Upright high-clearance steps · 0 mid-stride flips.",
-      stZh: "直立高抬脚攀爬 · 全实验 0 次步中模式跳变。",
+      badgeEn: "02 · STAIR ASCENT",
+      badgeZh: "02 · 高抬脚登阶",
+      descEn: "6×16 cm upright stair ascent · High swing-foot clearance with 0 mid-stride flips.",
+      descZh: "6×16 cm 直立高抬脚登阶 · 步态平滑切换，全实验 0 次步中跳变。",
     },
     {
       from: 60,
-      kind: "alert",
-      reqEn: "Loaded gait · <strong>5.0 kg</strong>",
-      reqZh: "负重稳态行走 · <strong>5.0 kg</strong>",
-      stEn: "Stable balance under torso load · +17.12 pp vs A9.",
-      stZh: "5.0 kg 躯干负载稳态平衡 · 负重成功率 +17.12 pp。",
+      badgeEn: "03 · 5.0 KG LOAD",
+      badgeZh: "03 · 5.0 KG 负重",
+      descEn: "Loaded 5.0 kg torso balance · +17.12 pp loaded success over Always-ROBUST A9.",
+      descZh: "5.0 kg 躯干负载稳态平衡 · 负重任务成功率较 Always-ROBUST A9 提升 +17.12 pp。",
     },
     {
       from: 90,
-      kind: "done",
-      reqEn: "OOD heavy · <strong>7.0 kg</strong>",
-      reqZh: "超分布重载 · <strong>7.0 kg</strong>",
-      stEn: "Beyond 6 kg training ceiling · 93.23% OOD Heavy.",
-      stZh: "超越 6 kg 训练上限 · OOD 重载成功率 93.23%。",
+      badgeEn: "04 · 7.0 KG OOD",
+      badgeZh: "04 · 7.0 KG 超分布重载",
+      descEn: "Beyond 6 kg training ceiling · 93.23% OOD Heavy payload completion across 3 seeds.",
+      descZh: "超越 6 kg 训练上限 · 三随机种子 OOD 重载套件成功率 93.23%。",
     },
   ];
 
@@ -99,54 +98,28 @@
     }
   }
 
-  function currentPhase(f) {
-    let p = phases[0];
-    for (const item of phases) {
-      if (f >= item.from) p = item;
-    }
-    return p;
-  }
-
-  function syncPlayButton() {
-    playBtn.setAttribute("aria-label", playing ? "Pause motion" : "Play motion");
-    playBtn.querySelector("use").setAttribute("href", playing ? "#pause" : "#play");
+  function syncPlayBtn() {
+    playBtn.setAttribute("aria-label", playing ? "Pause specimen loop" : "Play specimen loop");
+    playBtn.querySelector("use").setAttribute("href", playing ? "#ic-pause" : "#ic-play");
   }
 
   function syncReadout(force = false) {
     if (!force && lastReadout === frame) return;
     lastReadout = frame;
 
-    const ratio = frame / totalFrames;
-    const elapsedSec = (frame / fps).toFixed(2);
-    byId("elapsed").textContent = elapsedSec;
     slider.value = String(frame);
-    rail.style.setProperty("--ratio", `${(ratio * 100).toFixed(2)}%`);
+    counterEl.textContent = `${String(frame + 1).padStart(3, "0")} / 120`;
 
-    const arc = byId("arc");
-    const needle = byId("needle");
-    if (arc) arc.setAttribute("stroke-dasharray", `${ratio.toFixed(4)} 1`);
-    if (needle) needle.setAttribute("transform", `rotate(${(ratio * 360).toFixed(2)} 300 300)`);
-
-    const activeStop = Math.min(stops.length - 1, Math.floor(frame / 30));
-    stops.forEach((btn, i) => {
-      if (i === activeStop) btn.setAttribute("aria-current", "step");
-      else btn.removeAttribute("aria-current");
-      btn.classList.toggle("past", anchors[i] <= frame);
+    const activeIdx = Math.min(regimeBtns.length - 1, Math.floor(frame / 30));
+    regimeBtns.forEach((btn, i) => {
+      btn.setAttribute("aria-pressed", String(i === activeIdx));
     });
 
-    const p = currentPhase(frame);
-    const reqEl = byId("request");
-    reqEl.innerHTML = zh ? p.reqZh : p.reqEn;
-    reqEl.lang = zh ? "zh-Hans" : "en";
-    const statusEl = byId("status");
-    statusEl.textContent = zh ? p.stZh : p.stEn;
-    const dec = statusEl.parentElement;
-    dec.classList.toggle("alert", p.kind === "alert");
-    dec.classList.toggle("done", p.kind === "done");
-
-    byId("languageTitle").textContent = zh ? "闭环运动状态" : "Locomotion state";
-    translateBtn.textContent = zh ? "EN" : "中文";
-    slider.setAttribute("aria-valuetext", `${elapsedSec} seconds. ${statusEl.textContent}`);
+    const p = phases[activeIdx] || phases[0];
+    badgeEl.textContent = zh ? p.badgeZh : p.badgeEn;
+    descEl.textContent = zh ? p.descZh : p.descEn;
+    descEl.lang = zh ? "zh-Hans" : "en";
+    langBtn.textContent = zh ? "EN" : "中文";
     preloadWindow();
   }
 
@@ -171,8 +144,7 @@
     const iw = imgToDraw.naturalWidth || 960;
     const ih = imgToDraw.naturalHeight || 720;
 
-    // Fit cleanly on pure white canvas + smooth 1.42x optical loupe zoom on torso/stride
-    const scaleBase = Math.min(cw / iw, ch / ih) * 1.04;
+    const scaleBase = Math.min(cw / iw, ch / ih) * 1.03;
     const scale = scaleBase * (1 + 0.42 * zoomVal);
     const dw = iw * scale;
     const dh = ih * scale;
@@ -227,20 +199,20 @@
 
   playBtn.addEventListener("click", () => {
     playing = !playing;
-    syncPlayButton();
+    syncPlayBtn();
     if (playing) kick();
   });
 
   slider.addEventListener("input", () => {
     playing = false;
-    syncPlayButton();
+    syncPlayBtn();
     frame = Number(slider.value);
     clockMs = (frame / totalFrames) * durationMs;
     syncReadout(true);
     renderCanvas();
   });
 
-  stops.forEach((btn) => {
+  regimeBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
       frame = Number(btn.dataset.frame);
       clockMs = (frame / totalFrames) * durationMs;
@@ -250,44 +222,67 @@
     });
   });
 
-  focusBtn.addEventListener("click", () => {
-    const active = focusBtn.getAttribute("aria-pressed") === "true";
-    focusBtn.setAttribute("aria-pressed", String(!active));
+  zoomBtn.addEventListener("click", () => {
+    const active = zoomBtn.getAttribute("aria-pressed") === "true";
+    zoomBtn.setAttribute("aria-pressed", String(!active));
     zoomTarget = active ? 0 : 1;
-    focusBtn.querySelector(".lens span").textContent = active ? "Close-up" : "Full view";
+    zoomBtn.textContent = active ? "Close-up" : "Full view";
     kick();
   });
 
-  translateBtn.addEventListener("click", () => {
+  langBtn.addEventListener("click", () => {
     zh = !zh;
     syncReadout(true);
   });
 
-  if (aboutBtn && aboutBox && explainClose) {
-    aboutBtn.addEventListener("click", () => {
-      const open = !aboutBox.hidden;
-      aboutBox.hidden = open;
-      aboutBtn.setAttribute("aria-expanded", String(!open));
-    });
-    explainClose.addEventListener("click", () => {
-      aboutBox.hidden = true;
-      aboutBtn.setAttribute("aria-expanded", "false");
-    });
+  function setAbout(open) {
+    aboutPanel.hidden = !open;
+    aboutBtn.setAttribute("aria-expanded", String(open));
   }
+  aboutBtn.addEventListener("click", () => setAbout(aboutPanel.hidden));
+  aboutClose.addEventListener("click", () => setAbout(false));
+
+  // Direct horizontal drag-to-scrub on specimen canvas
+  let dragging = false;
+  let dragStartX = 0;
+  let dragStartFrame = 0;
+  canvas.addEventListener("pointerdown", (e) => {
+    dragging = true;
+    dragStartX = e.clientX;
+    dragStartFrame = frame;
+    playing = false;
+    syncPlayBtn();
+    canvas.setPointerCapture(e.pointerId);
+  });
+  canvas.addEventListener("pointermove", (e) => {
+    if (!dragging) return;
+    const dx = e.clientX - dragStartX;
+    const deltaFrames = Math.round((dx / Math.max(160, viewport.clientWidth)) * totalFrames);
+    frame = ((dragStartFrame + deltaFrames) % (totalFrames + 1) + (totalFrames + 1)) % (totalFrames + 1);
+    clockMs = (frame / totalFrames) * durationMs;
+    syncReadout(true);
+    renderCanvas();
+  });
+  canvas.addEventListener("pointerup", () => {
+    dragging = false;
+  });
+  canvas.addEventListener("pointercancel", () => {
+    dragging = false;
+  });
 
   new IntersectionObserver(
     ([entry]) => {
       visible = entry.isIntersecting;
       if (visible && playing) kick();
     },
-    { threshold: 0.15 },
-  ).observe(canvas);
+    { threshold: 0.1 },
+  ).observe(viewport);
 
   document.addEventListener("visibilitychange", () => {
-    if (!document.hidden && playing && visible) kick();
+    if (!document.hidden && visible && playing) kick();
   });
 
-  syncPlayButton();
+  syncPlayBtn();
   syncReadout(true);
   renderCanvas();
   if (playing) kick();
