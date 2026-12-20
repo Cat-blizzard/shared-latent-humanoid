@@ -453,7 +453,7 @@
           <div class="slerp-stage" id="slerpDemo">
             <div class="slerp-head">
               <div>
-                <span class="mono">Continuous S¹⁵ Geodesic SLERP · Locked Side-Elevation Camera · 1.0× Real Time</span>
+                <span class="mono">Continuous S¹⁵ Geodesic SLERP · Locked Studio Camera · 1.0× Real Time</span>
                 <h3>One frozen policy, <strong>smooth clearance shaping</strong> from α = 0 to 1.</h3>
               </div>
               <button class="pill small" id="slerpPlay" aria-label="Pause SLERP demo">Pause</button>
@@ -466,27 +466,29 @@
                 playsinline
                 preload="metadata"
                 src="media/clips/slerp_triptych.mp4"
-                aria-label="Locked-camera 1.0x real-time S15 geodesic SLERP stair ascent at alpha 0.00, 0.75, and 1.00"
+                aria-label="Locked-camera 1.0x real-time Unitree G1 Rev 1.0 S15 geodesic SLERP stair ascent at alpha 0.00, 0.75, and 1.00"
               ></video>
             </div>
             <div class="slerp-cols">
               <div>
-                <b>α = 0.00 · CRUISE</b>
-                <span>5.60 cm mean clearance (3-seed) · lowest nominal CoT (0.678)</span>
+                <b>α = 0.00 · Base Prior / CRUISE</b>
+                <span>Paper 2: 5.60 cm clearance · CoT 0.678 (3-seed) · video: trips on riser 2 without S¹⁵ step</span>
               </div>
               <div class="peak">
                 <b>α = 0.75 · Geodesic SLERP</b>
-                <span>94.4% 3-seed aggregate pass on 10 cm stairs (vs 91.0% at α = 1.00)</span>
+                <span>Paper 2 peak: 94.4% 3-seed pass on 10 cm stairs (vs 91.0% at α = 1.00) · video: 4/4 brisk ascent</span>
               </div>
               <div>
-                <b>α = 1.00 · ROBUST</b>
-                <span>9.76 cm mean clearance (3-seed) · 81.2% on 4 kg loaded terrain</span>
+                <b>α = 1.00 · Full S¹⁵ / ROBUST</b>
+                <span>Paper 2: 9.76 cm clearance · 81.2% on 4 kg terrain (3-seed) · video: 4/4 high-knee ascent</span>
               </div>
             </div>
             <p class="result-footnote">
-              Representative single-seed (<code>s402</code>) rollout spatially aligned at Fork 0 stair entry
-              (<code>x = 5.20 m</code>, 3.6 s @ 1.0× real time) with identical locked fixed world camera across all
-              three panels; quantitative pass rates above are three-seed (<code>s401–s403</code>) aggregates
+              Visual rollout: paired 50 Hz PhysX geodesic SLERP (<code>Exp<sub>z₀</sub>(α δ<sub>t</sub>)</code>) on the
+              upright gait-regularized S¹⁵ adapter (<code>stage2_v33 s401</code>, frozen <code>P0''''</code> decoder,
+              rendered with Unitree G1 Rev 1.0 meshes) climbing 4×10 cm stairs at 0.45 m/s from bit-identical initial
+              states (<code>3.92 s @ 1.0×</code> real time, locked world camera across all three panels). Quantitative
+              Paper 2 CRUISE↔ROBUST metrics above are three-seed (<code>s401–s403</code>) aggregates
               (n = 144 envs/cell; Fig. 3).
             </p>
           </div>
